@@ -48,7 +48,7 @@ test('Bilingual editorial content is substantial, including every prompt and hea
    assert.ok(s.prompt[lang]?.length>=30,item.id+' prompt '+i+' '+lang);
   }
   assert.ok(item.steps.length>=1&&item.steps.length<=3,item.id);
-  if(item.channel==='social')assert.ok(['post-eco.svg','post-print.svg'].includes(item.post));
+  if(item.channel==='social'){assert.match(item.post,/^post-[a-z0-9-]+\.svg$/);assert.ok(fs.existsSync(new URL('assets/'+item.post,root)),item.post)}
  }
 });
 
@@ -73,6 +73,14 @@ test('Shared world: exactly 12 new customers, 12 orders and 12 real VFS evidence
   assert.ok(D.clients[item.client],item.id);
   assert.equal(D.orders[item.order]?.client,item.client,item.id);
  }
+});
+
+test('Editorial review: correct customer/company attribution and varied social visuals',()=>{
+ const complain=collection.find(c=>c.id==='a21-unitats-no-conformes');
+ assert.ok(complain.steps[0].incoming.es.includes('para Taller Tramunt'));
+ assert.ok(!complain.steps[0].incoming.es.includes('al Taller Tramunt'));
+ assert.ok(new Set(collection.filter(c=>c.channel==='social').map(c=>c.post)).size>=4);
+ assert.match(read('js/views.js'),/postAsset\(d\.post\)/);
 });
 
 test('Multichannel saga has complete prerequisite chain and identical case file',()=>{

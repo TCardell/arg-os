@@ -149,7 +149,7 @@
       "es": "Pregunta pública sobre papeles",
       "ca": "Pregunta pública sobre papers"
     },
-    "post": "post-print.svg",
+    "post": "post-tipografia.svg",
     "steps": [
       {
         "incoming": {

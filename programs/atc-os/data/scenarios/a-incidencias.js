@@ -27,7 +27,7 @@
     "steps": [
       {
         "incoming": {
-          "es": "Buenos días. Pedimos 350 dípticos al Taller Tramunt, pero nos dicen que solo hay 330 conformes. ¿Nos habéis enviado menos de lo acordado? Necesitamos una explicación.",
+          "es": "Buenos días. Encargamos 350 dípticos para Taller Tramunt, pero nos dicen que solo hay 330 conformes. ¿Nos habéis enviado menos de lo acordado? Necesitamos una explicación.",
           "ca": "Bon dia. Vàrem demanar 350 díptics per a Taller Tramunt, però ens diuen que només n'hi ha 330 de conformes. N'heu enviat menys dels acordats? Necessitam una explicació."
         },
         "prompt": {
@@ -147,7 +147,7 @@
       "es": "Comentario crítico sobre el envío",
       "ca": "Comentari crític sobre l'enviament"
     },
-    "post": "post-print.svg",
+    "post": "post-embalatge.svg",
     "steps": [
       {
         "incoming": {
@@ -405,7 +405,7 @@
       "es": "Saga: comentario público sobre el plazo",
       "ca": "Saga: comentari públic sobre el termini"
     },
-    "post": "post-print.svg",
+    "post": "post-event.svg",
     "steps": [
       {
         "incoming": {

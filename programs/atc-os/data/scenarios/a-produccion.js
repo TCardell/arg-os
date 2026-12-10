@@ -220,7 +220,7 @@
       "es": "Fecha pública de un pedido",
       "ca": "Data pública d'una comanda"
     },
-    "post": "post-print.svg",
+    "post": "post-event.svg",
     "steps": [
       {
         "incoming": {
@@ -379,7 +379,7 @@
       "es": "Datos personales en comentario público",
       "ca": "Dades personals en un comentari públic"
     },
-    "post": "post-print.svg",
+    "post": "post-acabats.svg",
     "steps": [
       {
         "incoming": {
