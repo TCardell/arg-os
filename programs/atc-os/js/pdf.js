@@ -66,7 +66,7 @@ AtCOS.PDF=(()=>{
    rule();
   });
   if(state.fileActions?.length){heading(state.lang==='ca'?'Gestió de fitxers':'Gestión de archivos');for(const f of state.fileActions)paragraph(`${f.at} · ${f.type}: ${f.name}`,{size:8,color:'#536575',after:2})}
-  room(40);paragraph(`${state.session} · ${state.lang==='ca'?'Informe generat en el navegador, sense enviar dades.':'Informe generado en el navegador sin enviar datos.'}`,{size:7.6,color:'#6a7d8b'});
+  room(40);paragraph(`${state.session} · ${state.lang==='ca'?'Registre de gestions de la jornada.':'Registro de gestiones de la jornada.'}`,{size:7.6,color:'#6a7d8b'});
   parts.push(cmd.join('\n'));
   const enc=new TextEncoder(),obj=[],pages=[];const add=s=>(obj.push(s),obj.length);
   const root=add(''),tree=add(''),f1=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'),f2=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
