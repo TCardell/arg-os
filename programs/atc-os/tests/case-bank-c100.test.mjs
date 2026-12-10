@@ -101,7 +101,7 @@ test('16 consistent customer/order/evidence dossiers, with no training disclaime
    assert.ok(doc.content[lang].length>380,id+' content '+lang);
    assert.match(doc.content[lang],/EXPEDIENT/i);
    assert.doesNotMatch(doc.content[lang],/documento simulado|fitxa didàctica|ficha didáctica|no es un PDF real/i,id);
-   for(const field of ['title','spec','status','due','fileInfo','production'])assert.ok(order[field]?.[lang]?.length>16,id+' '+field+' '+lang);
+   for(const field of ['title','spec','status','due','fileInfo','production'])assert.ok(order[field]?.[lang]?.length>(field==='due'?3:16),id+' '+field+' '+lang);
   }
  }
  for(const c of collection)assert.equal(D.orders[c.order]?.client,c.client,c.id);

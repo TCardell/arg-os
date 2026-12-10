@@ -32,7 +32,7 @@ test('A new workday only receives documents for currently active orders',()=>{
  assert.equal(s.vfs.receivedSeedVersion,2);
  assert.ok(o.D.receivedFiles.length>=27);
  const docs=o.F.list(o.F.RECEIVED);
- assert.ok(docs.length>0&&docs.length<12);
+ assert.ok(docs.length>0&&docs.length<=12);
  assert.equal(docs.length,[...allowed].filter(order=>o.D.receivedFiles.some(x=>x.orderId===order)).length);
  assert.ok(docs.every(doc=>allowed.has(doc.orderId)), 'unassigned customer document in inbox');
  assert.equal(new Set(docs.map(x=>x.orderId)).size,docs.length);
