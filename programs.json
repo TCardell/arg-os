@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "folders": [
+    {
+      "id": "fpgb",
+      "color": "cyan",
+      "name": {
+        "ca": "FPGB · Acabats i Magatzem",
+        "es": "FPGB · Acabados y Almacén"
+      },
+      "items": []
+    },
+    {
+      "id": "fpgm",
+      "color": "magenta",
+      "name": {
+        "ca": "FPGM · Atenció al client",
+        "es": "FPGM · Atención al cliente"
+      },
+      "items": [
+        {
+          "id": "atc-os",
+          "kind": "app",
+          "name": {
+            "ca": "AtC/OS · Oficina virtual",
+            "es": "AtC/OS · Oficina virtual"
+          },
+          "entry": "programs/atc-os/index.html",
+          "version": "0.9.2"
+        }
+      ]
+    },
+    {
+      "id": "serigrafia",
+      "color": "yellow",
+      "name": {
+        "ca": "Certificat Professional en Serigrafia",
+        "es": "Certificado Profesional en Serigrafía"
+      },
+      "items": []
+    },
+    {
+      "id": "altres",
+      "color": "lavender",
+      "name": {
+        "ca": "Altres / Informació",
+        "es": "Otros / Información"
+      },
+      "items": []
+    }
+  ]
+}

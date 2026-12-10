@@ -1,4 +1,4 @@
-name: Verify AtC/OS
+name: Verify ARG/OS and AtC/OS
 on:
   pull_request:
   push:

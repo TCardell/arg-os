@@ -1,32 +1,13 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import vm from 'node:vm';
-const root=path.resolve(import.meta.dirname,'..');
-const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-const scripts=[...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/g)].map(m=>m[1]);
-const styles=[...html.matchAll(/<link\b[^>]*\bhref="([^"]+\.css)"[^>]*>/g)].map(m=>m[1]);
-const problems=[];
-for(const rel of [...scripts,...styles])if(!fs.existsSync(path.join(root,rel)))problems.push(`Resource missing: ${rel}`);
-// Analiza TODOS los scripts de la interfaz, no solo los módulos de datos.
-for(const rel of scripts){const file=path.join(root,rel);if(!fs.existsSync(file))continue;try{new vm.Script(fs.readFileSync(file,'utf8'),{filename:rel})}catch(e){problems.push(`Invalid JavaScript ${rel}: ${e.message}`)}}
-if(scripts.length<10)problems.push('Unexpected script count');
-const sandbox={window:{},console};
-sandbox.window.AtCOS={};sandbox.AtCOS=sandbox.window.AtCOS;
-for(const rel of scripts){if(!rel.startsWith('data/'))break;try{vm.runInNewContext(fs.readFileSync(path.join(root,rel),'utf8'),sandbox,{filename:rel})}catch(e){problems.push(`${rel}: ${e.message}`)}}
-const data=sandbox.AtCOS.Data;
-if(!data?.cases?.length)problems.push('No scenarios registered');
-else if(typeof data.audit!=='function')problems.push('Scenario bank audit is missing');
-else problems.push(...data.audit());
-// Validate image references for every content pack, not just the pilot.
-for(const scenario of data?.cases||[]){
- if(!scenario.post)continue;
- if(path.basename(scenario.post)!==scenario.post||!fs.existsSync(path.join(root,'assets',scenario.post)))
-  problems.push('Image missing or unsafe path: '+scenario.id+' / '+scenario.post);
-}
-// Prevent README/version drift when shipping a patch release.
-const pkg=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
-const readme=fs.readFileSync(path.join(root,'README.md'),'utf8');
-if(!readme.includes('**v'+pkg.version+'**'))problems.push('README version does not match package.json: '+pkg.version);
-if(!html.includes('AtC/OS')||!html.includes('id="taskbar"'))problems.push('Brand or taskbar missing');
-if(problems.length){console.error(problems.map(p=>'✗ '+p).join('\n'));process.exit(1)}
-console.log(`✓ AtC/OS assets loaded: ${scripts.length} scripts, ${styles.length} styles, ${data.cases.length} scenarios, ${Object.keys(data.clients).length} clients`);
+import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';
+const root=path.resolve(import.meta.dirname,'..'),cat=JSON.parse(fs.readFileSync(path.join(root,'programs.json'),'utf8')),errors=[],ids=new Set();
+if(cat.schemaVersion!==1)errors.push('Unknown catalog schema');
+if(JSON.stringify(cat.folders.map(f=>f.id))!==JSON.stringify(['fpgb','fpgm','serigrafia','altres']))errors.push('Expected four folders');
+for(const folder of cat.folders){if(!folder.name?.ca||!folder.name?.es)errors.push('Folder missing language: '+folder.id);
+ for(const item of folder.items){if(ids.has(item.id))errors.push('Duplicate: '+item.id);ids.add(item.id);if(!item.name?.ca||!item.name?.es)errors.push('App missing language: '+item.id);
+ if(!item.entry||item.entry.startsWith('/')||item.entry.includes('..')||/^[a-z]+:/i.test(item.entry))errors.push('Unsafe entry: '+item.id);
+ else if(!fs.existsSync(path.join(root,item.entry)))errors.push('Missing: '+item.entry);
+ }}
+if(!ids.has('atc-os'))errors.push('AtC/OS not registered');
+for(const f of ['index.html','system/host.css','system/host.js','programs/atc-os/package.json'])if(!fs.existsSync(path.join(root,f)))errors.push('Missing '+f);
+new vm.Script(fs.readFileSync(path.join(root,'system/host.js'),'utf8'));
+if(errors.length){console.error(errors.join('\n'));process.exit(1)}console.log('ARG/OS verified, apps: '+ids.size);

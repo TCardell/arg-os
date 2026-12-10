@@ -1,12 +1,12 @@
 {
-  "name": "atc-os",
-  "version": "0.9.2",
+  "name": "arg-os",
+  "version": "0.1.0",
   "private": true,
-  "description": "AtC/OS — simulador educativo de atencion al cliente con escritorio virtual",
+  "description": "ARG/OS educational desktop portal",
   "scripts": {
-    "check": "node scripts/validate.mjs",
-    "test": "node --test tests/*.test.mjs",
-    "build": "node scripts/build.mjs",
+    "check": "node scripts/validate.mjs && npm --prefix programs/atc-os run check",
+    "test": "node --test tests/*.test.mjs && npm --prefix programs/atc-os test",
+    "build": "npm --prefix programs/atc-os run build && node scripts/build.mjs",
     "ci": "npm run check && npm test && npm run build"
   },
   "engines": {
