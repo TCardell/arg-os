@@ -1,3 +1,16 @@
+## v0.11.0 — Auditoría de calidad y segunda colección del banco (10-12-2026)
+
+- Revisión técnica y editorial de la colección A. Corrección de la atribución de un encargo en el diálogo de Taller Tramunt.
+- Instagram: imágenes SVG temáticas originales y soporte seguro para imágenes adicionales, verificadas al compilar.
+- **30 casos nuevos y completos en colección B** (54 intervenciones bilingües), más los treinta de A y cinco pilotos: **65 en total**.
+- **12 nuevos clientes, pedidos y fichas de expediente** de la colección B (24 expedientes nuevos sumando A y B).
+- Temáticas con mayor variedad: encuadernación, foliación, QR, tintas directas, risografía, hendido, accesibilidad, corrección lingüística, cantidades, atención positiva y protección en transporte.
+- Catálogo interno ampliado con siete orientaciones técnicas bilingües; metadatos educativos `objective` y `evidence` para los treinta nuevos casos.
+- Nueva saga de lectura fácil correo → teléfono → Instagram; selección con dependencias completas.
+- Pruebas sobre integridad, traducciones, datos, imágenes, 700 semillas reproducibles, archivos virtuales y preservación de sesiones piloto.
+- No se ha modificado la interpretación libre de mensajes, los cuatro canales ni la descarga física reservada al PDF final.
+- Pendiente de prueba manual en navegador y pilotaje didáctico antes de publicar la versión.
+
 ## v0.10.0 — Primera colección de casos de atención al cliente (10-12-2026)
 
 - **30 casos reales de contenido** (55 intervenciones bilingües) en tres paquetes temáticos; se mantienen los cinco pilotos sin editar.

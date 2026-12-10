@@ -17,13 +17,13 @@ const primaryOrders=Object.entries(D.orders).filter(([id])=>id.startsWith('A-'))
 const newClients=Object.entries(D.clients).filter(([id])=>['lia','andreu','mar','nora','eric','aina','ot','vera','joan','iris','pau','mai'].includes(id));
 const channels=['email','messages','phone','social'];
 
-test('35 coherent cases, including all 5 unchanged pilot and 30 collection A',()=>{
- assert.equal(D.cases.length,35);
+test('65 coherent cases, including 5 unchanged pilot and both collections',()=>{
+ assert.equal(D.cases.length,65);
  assert.equal(D.cases.filter(c=>c.pack==='pilot').length,5);
  assert.equal(collection.length,30);
- assert.equal(D.packs.length,4);
+ assert.equal(D.packs.length,7);
  assert.deepEqual(Array.from(D.audit()),[]);
- assert.equal(new Set(D.cases.map(c=>c.id)).size,35);
+ assert.equal(new Set(D.cases.map(c=>c.id)).size,65);
  assert.equal(new Set(collection.map(c=>c.id)).size,30);
  for(const id of ['email01','messages01','phone01','phone02','social01'])assert.ok(D.cases.some(c=>c.id===id));
 });
@@ -118,19 +118,19 @@ test('Deterministic 12-case sessions start immediately, balance four channels an
  assert.ok(signatures.size>=20,'insufficient day-to-day variety');
 });
 
-test('VFS receives the same 15 fictional documents on a new session and does not recreate deleted files',()=>{
+test('VFS receives the same 27 fictional documents on a new session and does not recreate deleted files',()=>{
  if(!sandbox.AtCOS.ScenarioSelector)load('js/scenario-selector.js');
  sandbox.AtCOS.Store={save:()=>true,validate:()=>true};
  load('js/engine.js');load('js/vfs.js');
  const E=sandbox.AtCOS.Engine,V=sandbox.AtCOS.VFS;
  const session=E.create({student:'Alumna de prueba',company:'Empresa ficticia',lang:'es',theme:'multi',mode:'dark'});
  V.init();
- assert.equal(V.list(V.RECEIVED).length,15);
+ assert.equal(V.list(V.RECEIVED).length,27);
  const doc=V.receivedForOrder('A-4103');
  assert.ok(doc&&doc.name==='fullets_ona_v1.pdf');
  assert.ok(V.fileContent(doc).includes('A-4103'));
  assert.equal(session.vfs.receivedSeedVersion,1);
- V.init();assert.equal(V.list(V.RECEIVED).length,15,'duplicate after second init');
+ V.init();assert.equal(V.list(V.RECEIVED).length,27,'duplicate after second init');
  // Existing state must never be refilled just because new packages are loaded.
  session.vfs.nodes=session.vfs.nodes.filter(n=>n.id!==doc.id);
  V.init();

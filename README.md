@@ -6,7 +6,7 @@ ARG/OS es el futuro escritorio educativo de TC. **Estado: edición artística R2
 
 - **index.html + system/**: ARG/OS visual retroeditorial, bootstrap simulado, nueve iconos distribuidos por el escritorio (diez aplicaciones en total, con CAOS agrupado), catálogo CA/ES, gestor de ventanas, menú Inicio y barra de tareas.
 - **programs.json**: catálogo CA/ES de carpetas y aplicaciones.
-- **programs/atc-os/**: AtC/OS v0.9.2 completo e independiente, incluyendo sus CSS, JS, datos, documentación, tests y scripts.
+- **programs/atc-os/**: AtC/OS v0.11.0 completo e independiente (65 casos, pendiente de fusionar), incluyendo sus CSS, JS, datos, documentación, tests y scripts.
 - **scripts/** y **tests/**: compilación y validación del portal.
 - **.github/workflows/**: CI y GitHub Pages.
 

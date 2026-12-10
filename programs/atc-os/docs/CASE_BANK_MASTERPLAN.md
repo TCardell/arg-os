@@ -1,9 +1,9 @@
 # AtC/OS — Plan director del banco de casos
 *Propuesta pedagógica y editorial · Diciembre de 2026*
 
-> **Estado: planificación original con primera colección implementada en la rama de desarrollo.** Los 30 casos nuevos ya se han añadido en v0.10.0; las etapas posteriores siguen planificadas. Los cinco casos piloto permanecen intactos. Este documento amplía la visión de CASE_BANK.md; no sustituye los contratos técnicos de CASE_BANK.md, ARCHITECTURE.md ni PRODUCT_DECISIONS.md.
+> **Estado: planificación con dos colecciones implementadas en ramas de revisión.** Ya existen 60 casos nuevos (30 A + 30 B), además de cinco pilotos. El objetivo de 120 nuevos continúa pendiente. Los cinco casos piloto permanecen intactos. Este documento amplía la visión de CASE_BANK.md; no sustituye los contratos técnicos de CASE_BANK.md, ARCHITECTURE.md ni PRODUCT_DECISIONS.md.
 
-> **Actualización 10-12-2026 — Primera colección implementada:** la rama de desarrollo de AtC/OS v0.10.0 ya contiene **30 casos nuevos (55 intervenciones en ES/CA)**, además de los cinco pilotos, distribuidos en tres paquetes. Hay **12 expedientes** con clientes, pedidos y fichas de archivo ficticios. El contenido sigue pendiente de pruebas didácticas en aula. Las 60–120 situaciones posteriores siguen siendo objetivos y NO están implementadas. Ver [COLLECTION_A_EDITORIAL.md](COLLECTION_A_EDITORIAL.md).
+> **Historial 10-12-2026 — Primera colección implementada:** la rama de desarrollo de AtC/OS v0.10.0 ya contiene **30 casos nuevos (55 intervenciones en ES/CA)**, además de los cinco pilotos, distribuidos en tres paquetes. Hay **12 expedientes** con clientes, pedidos y fichas de archivo ficticios. El contenido sigue pendiente de pruebas didácticas en aula. La colección B de otros 30 casos está implementada en la rama v0.11.0. El resto, hasta alcanzar 120 casos nuevos, sigue pendiente. Ver [COLLECTION_A_EDITORIAL.md](COLLECTION_A_EDITORIAL.md) y [COLLECTION_B_EDITORIAL.md](COLLECTION_B_EDITORIAL.md).
 
 ## 1. Objetivo
 
@@ -30,7 +30,7 @@ La calidad es prioritaria: **120 situaciones distintas** no significan 120 mensa
 | B · Ampliación | **60 acumulados** | Nuevos clientes, encargos y episodios multicanal. |
 | C · Colección extensa | **120 acumulados** | Diversidad suficiente para muchas jornadas y revisiones. |
 
-Los 120 son un horizonte editorial. La primera colección de 30 ya se ha codificado y debe probarse con docentes/alumnado antes de publicar o ampliar. Debemos decidir si los cinco casos piloto participan en jornadas de clase o permanecen en una colección de demostración.
+Los 120 son un horizonte editorial. Las colecciones A y B, con 60 casos nuevos, ya están codificadas en ramas de revisión. Deben probarse con docentes/alumnado antes de publicarse o ampliarse. Debemos decidir si los cinco casos piloto participan en jornadas de clase o permanecen en una colección de demostración.
 
 **Las jornadas siguen siendo de hasta doce situaciones:** así funciona actualmente el selector reproducible del motor. Aumentar el banco no significa aumentar el trabajo del alumno por jornada.
 
@@ -172,6 +172,6 @@ Antes de publicar una colección:
 
 ## 11. Primer paso
 
-**Definir 10–12 expedientes maestros** (clientes, pedidos, historial y evidencias) para nutrir los primeros 30 casos; después redactar y validar un primer paquete de 6–8 situaciones completas antes de ampliar el resto.
+**Pilotar las dos colecciones implementadas (60 casos nuevos) con docentes y alumnado**, revisar tiempos, variedad, claridad lingüística y resultados de aprendizaje; después crear la colección C con expedientes propios, sin repetir situaciones de A y B.
 
 El diseño del banco debe preceder a la escritura masiva de código.
