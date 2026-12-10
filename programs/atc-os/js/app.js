@@ -12,9 +12,9 @@ AtCOS.App=(()=>{
  function locale(){const s=D.labels[setup.lang];for(const k of ['introPhrase','introTag','introTitle','introDescription','lblName','lblCompany','lblLang','lblAppearance','lblColor'])$(k).textContent=s[k];
   $('lblEmoji').textContent=tr('Logotipo de la empresa','Logotip de l’empresa');$('logoHint').textContent=tr('Elige uno de los 12 símbolos. Vuelve a pulsar el seleccionado para usar △.','Tria un dels 12 símbols. Torna a prémer el seleccionat per usar △.');
   $('mockPilotText').textContent=tr('Hasta 12 gestiones por jornada','Fins a 12 gestions per jornada');$('randomLabel').textContent=tr('Nombre al azar','Nom a l’atzar');$('randomCompanyBtn').title=tr('Generar nombre de empresa','Generar nom d’empresa');
-  $('studentInput').placeholder=tr('Escribe tu nombre completo','Escriu el teu nom complet');$('companyInput').placeholder=tr('Ej.: Prisma Gràfic','P. ex.: Prisma Gràfic');$('startBtn').innerHTML=V.escape(s.start)+' <span>→</span>';$('resumeBtn').textContent=s.resume;$('privacyText').textContent=tr('Guardado automático local. No se envían tus respuestas a servidores.','Desament automàtic local. No s’envien les teves respostes a servidors.');
+  $('studentInput').placeholder=tr('Escribe tu nombre completo','Escriu el teu nom complet');$('companyInput').placeholder=tr('Ej.: Prisma Gràfic','P. ex.: Prisma Gràfic');$('startBtn').innerHTML=V.escape(s.start)+' <span>→</span>';$('resumeBtn').textContent=s.resume;$('powerMenu').querySelector('[data-power="shutdown"]').textContent=tr('Finalizar → Informe PDF → Apagar','Finalitzar → Informe PDF → Apagar');$('privacyText').textContent=tr('Guardado automático local. No se envían tus respuestas a servidores.','Desament automàtic local. No s’envien les teves respostes a servidors.');
   $('setupNext').textContent=tr('Continuar →','Continuar →');$('setupBack').textContent=tr('← Volver','← Tornar');$('setupStyleLabel').textContent=tr('PASO 2 DE 2 · PERSONALIZACIÓN','PAS 2 DE 2 · PERSONALITZACIÓ');$('setupStyleTitle').textContent=tr('Personaliza tu oficina','Personalitza la teva oficina');$('setupStyleDescription').textContent=tr('Elige el idioma, la apariencia y la identidad de tu empresa.','Tria l’idioma, l’aparença i la identitat de la teva empresa.');
-  $('startScreen').querySelector('.welcome-brand > span:last-child').innerHTML='AtC/OS<br><small>OFICINA VIRTUAL · v0.11</small>';setMode(setup.mode);emojiPicker();
+  $('startScreen').querySelector('.welcome-brand > span:last-child').innerHTML='AtC/OS<br><small>OFICINA VIRTUAL · v0.11.1</small>';setMode(setup.mode);emojiPicker();
  }
  function toast(msg){const el=$('toast');el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,4800)}
  function fillColors(){$('colorSwatches').innerHTML=Object.entries(D.names).map(([id,hex])=>`<button class="swatch" data-color="${id}" type="button" style="background:${hex}" aria-label="${id}" title="${id}"></button>`).join('')}
@@ -24,9 +24,21 @@ AtCOS.App=(()=>{
  function randomCompany(){for(let n=0;n<6;n++){const a=FIRST[Math.floor(Math.random()*FIRST.length)],b=LAST[Math.floor(Math.random()*LAST.length)],suffix=Math.random()<.21?' S.L.':'';const name=`${a} ${b}${suffix}`;if(name!==lastName){lastName=name;$('companyInput').value=name;updateReady();return}}}
  function applyAppearance(){const s=E.get();if(!s)return;setup={lang:s.lang,theme:s.theme||'multi',mode:s.mode||'dark',emoji:s.emoji==='△'?null:s.emoji||null};colors(setup.theme);setMode(setup.mode);$('appShell').dataset.wallpaper=s.wallpaper||'aurora';AtCOS.ThemeManager.apply(s.uiTheme||'modern');document.documentElement.lang=s.lang;}
  function enter(){const s=E.get();$('startScreen').hidden=true;$('loginScreen').hidden=true;$('bootScreen').hidden=true;$('appShell').hidden=false;AtCOS.VFS.init();applyAppearance();OS.start();toast(tr('Bienvenido a AtC/OS. Abre una aplicación para empezar.','Benvingut a AtC/OS. Obre una aplicació per començar.'))}
- function showLogin(){if($('loginScreen').hidden){$('bootScreen').hidden=true;$('loginScreen').hidden=false;}const saved=S.get();$('savedProfile').hidden=!saved;if(saved)$('savedProfile').textContent=tr('Continuar como ','Continuar com a ')+saved.student+' · '+saved.company}
+ function showLogin(){if($('loginScreen').hidden){$('bootScreen').hidden=true;$('loginScreen').hidden=false;}const saved=S.get();$('savedProfile').hidden=!saved;if(saved)$('savedProfile').textContent=tr('Continuar como ','Continuar com a ')+saved.student+' · '+saved.company+' · '+saved.cases.length+tr(' casos guardados',' casos desats')}
  function proceedLogin(){const name=$('loginName').value.trim();if(name.length<2){$('loginName').focus();return}$('studentInput').value=name;$('loginScreen').hidden=true;$('startScreen').hidden=false;setSetupPage(1);updateReady();$('companyInput').focus()}
- function shutdown(){if(!window.confirm(tr('¿Finalizar la jornada y preparar el informe PDF? Revisa el informe antes de cerrar la página.','Finalitzar la jornada i preparar l’informe PDF? Revisa l’informe abans de tancar la pàgina.')))return;E.finish();OS.closeOverlays();$('powerMenu').hidden=true;OS.open('report');toast(tr('Jornada finalizada. Descarga el informe antes de salir.','Jornada finalitzada. Baixa l’informe abans de sortir.'))}
+ function shutdown(){
+   const s=E.get();if(!s)return;
+   if(!s.finalized&&!window.confirm(tr('¿Finalizar la jornada? Se preparará el informe con todas las respuestas, incluso si hay casos pendientes. Después podrás descargarlo y apagar el sistema.','Vols finalitzar la jornada? Es prepararà l’informe amb totes les respostes, encara que hi hagi casos pendents. Després el podràs descarregar i apagar el sistema.')))return;
+   E.finish();
+   // Only the report remains on screen: it is now an ended, read-only workday.
+   OS.start();$('powerMenu').hidden=true;OS.open('report');
+   toast(tr('Jornada finalizada. Descarga el PDF y después apaga el sistema.','Jornada finalitzada. Descarrega el PDF i després apaga el sistema.'));
+  }
+  function closeFinishedSession(){
+   const s=E.get();if(!s?.finalized||!s.reportDownloadRequested)return;
+   if(!window.confirm(tr('¿Apagar AtC/OS y volver al inicio? Se eliminará esta jornada guardada de este navegador. Comprueba que has descargado el PDF: el archivo descargado NO se borrará.','Vols apagar AtC/OS i tornar a l’inici? S’eliminarà aquesta jornada desada del navegador. Comprova que has descarregat el PDF: l’arxiu descarregat NO s’esborrarà.')))return;
+   S.clear();location.reload();
+  }
  function reboot(){if(!window.confirm(tr('¿Reiniciar toda la partida? Se perderán las respuestas y los archivos virtuales.','Reiniciar tota la partida? Es perdran les respostes i els fitxers virtuals.')))return;if(!window.confirm(tr('Confirmar reinicio: esta acción es irreversible.','Confirmar el reinici: aquesta acció és irreversible.')))return;S.clear();location.reload()}
  
  function create(){const student=$('studentInput').value.trim(),company=$('companyInput').value.trim();if(student.length<2||company.length<2)return;const saved=S.get();if(saved&&!window.confirm(tr('Ya existe una jornada guardada. ¿Quieres sustituirla?','Ja hi ha una jornada desada. La vols substituir?')))return;E.create({...setup,student,company,emoji:setup.emoji||'△'});startBoot(enter)}
@@ -41,6 +53,12 @@ AtCOS.App=(()=>{
   if(el.id==='randomCompanyBtn'){randomCompany();return}
   if(el.id==='themeModeBtn'){setup.mode=setup.mode==='dark'?'light':'dark';setMode(setup.mode);return}
   if(el.id==='skipBoot'){bootSkipAction?.();return}
+   if(el.id==='pdfDownloadLink'){
+    // Do not re-render or revoke its object URL during the native download click.
+    const s=E.get();if(s?.finalized){s.reportDownloadRequested=true;E.save();const button=document.querySelector('[data-close-finished]');if(button)button.hidden=false;const hint=document.querySelector('[data-report-next]');if(hint)hint.textContent=E.label('reportDownloadStarted');}
+    return;
+   }
+   if(el.hasAttribute('data-close-finished')){closeFinishedSession();return;}
   if(el.id==='loginProceed'){proceedLogin();return}
   if(el.id==='savedProfile'){resume();return}
   if(el.id==='setupNext'){if(!el.disabled){setSetupPage(2);$('langSelect').focus()}return}if(el.id==='setupBack'){setSetupPage(1);$('companyInput').focus();return}if(el.id==='startBtn'){create();return}if(el.id==='resumeBtn'){resume();return}
@@ -64,18 +82,18 @@ AtCOS.App=(()=>{
   if(el.id==='startHelpBtn'){OS.closeOverlays();help();return}
   if(el.id==='helpClose'){$('helpDialog').close();return}
   if(el.dataset.windowAction){OS.control(el.dataset.windowAction,el.dataset.win);return}
-  if(el.dataset.osOpen){const id=el.dataset.osOpen,caseId=el.dataset.osCase;OS.open(id);if(caseId){E.select(caseId);OS.open(id)}return}
+  if(el.dataset.osOpen){const id=el.dataset.osOpen,caseId=el.dataset.osCase;if(E.get()?.finalized&&id!=='report'){OS.open('report');return}OS.open(id);if(caseId){E.select(caseId);OS.open(id)}return}
   if(el.dataset.mailCompose){V.setMailCompose(el.dataset.mailCompose,true);OS.open('email');document.querySelector(`[data-draft="${el.dataset.mailCompose}"]`)?.focus();return}
   if(el.dataset.mailComposeClose){V.setMailCompose(el.dataset.mailComposeClose,false);OS.open('email');return}
   if(el.dataset.mailFolder){V.setMailFolder(el.dataset.mailFolder);OS.open('email');return}
   if(el.dataset.dirFolder){V.setDirectoryFolder(el.dataset.dirFolder);OS.open('directory');return}
   if(el.hasAttribute('data-dir-preview')){V.setDirectoryPreview(el.dataset.dirPreview||null);OS.open('directory');return}
-  if(el.dataset.view){OS.open(el.dataset.view);return}
+  if(el.dataset.view){OS.open(E.get()?.finalized?'report':el.dataset.view);return}
   if(el.dataset.action){const result=E.action(el.dataset.id,el.dataset.action);V.render();if(result)toast(E.label(el.dataset.action==='catalog'?'catalog':el.dataset.action));return}
-  if(el.dataset.case){E.select(el.dataset.case);OS.open(E.caseData(el.dataset.case).channel);return}
+  if(el.dataset.case){if(E.get()?.finalized){OS.open('report');return}E.select(el.dataset.case);OS.open(E.caseData(el.dataset.case).channel);return}
   if(el.dataset.send){const id=el.dataset.send,ta=document.querySelector(`[data-draft="${id}"]`),sent=E.send(id,ta?.value||E.caseState(id)?.draft);if(!sent.ok){toast(sent.message||'No se pudo enviar');return}if(E.caseData(id)?.channel==='email')V.setMailCompose(id,false);V.render();toast(sent.arrivals?.length?(E.get().lang==='ca'?'Assumptes nous: ':'Nuevos asuntos: ')+sent.arrivals.map(id=>E.loc(E.caseData(id).title)).join(' · '):E.label('answered'));return}
-  if(el.hasAttribute('data-finish')){if(!window.confirm(E.label('closeConfirm')))return;E.finish();OS.open('report');return}
-  if(el.hasAttribute('data-unfinish')){E.unfinish();OS.open('dashboard');return}
+  if(el.hasAttribute('data-finish')){shutdown();return}
+  if(el.hasAttribute('data-unfinish')){OS.open('report');return}
   if(el.hasAttribute('data-restart')){reboot();return}
  }
  function setupEvents(){document.addEventListener('click',onClick);
