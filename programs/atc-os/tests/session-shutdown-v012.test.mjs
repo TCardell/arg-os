@@ -99,5 +99,6 @@ test('shutdown implementation requires explicit confirmation after the PDF is re
  assert.match(app,/S\.clear\(\);location\.reload\(\)/);
  assert.match(app,/OS\.start\(\);\$\('powerMenu'\)\.hidden=true;OS\.open\('report'\)/);
  assert.match(app,/if\(el\.hasAttribute\('data-finish'\)\)\{shutdown\(\);return\}/);
+ assert.match(app,/if\(s\.finalized\)\{OS\.open\('report'\)/);
  assert.match(read('css/app.css'),/\.report-close-panel \[hidden\]/);
 });
