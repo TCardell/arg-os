@@ -2,7 +2,7 @@
 
 **Simulador educativo de atención al cliente en una empresa de artes gráficas.** El alumnado trabaja en un escritorio virtual con correo, mensajería, teléfono, comentarios de Instagram, archivos y tareas. Todas las respuestas son redactadas libremente y se recogen en un informe PDF para revisión del profesorado. No hay evaluación semántica automática.
 
-**Estado:** **v0.11.2**, banco docente de **65 casos (5 piloto + 30 colección A + 30 colección B)**, con 24 nuevos expedientes completos (clientes, pedidos y documentos ficticios). Jornadas reproducibles de hasta doce situaciones en correo, mensajería, teléfono e Instagram. Sin atención presencial y sin evaluación semántica automática: las respuestas se redactan libremente y el profesorado las revisa en el informe PDF.
+**Estado:** **v0.12.0 — banco principal cerrado en 100 casos** (cinco piloto + treinta A + treinta B + treinta y cinco C), con 40 expedientes añadidos (clientes, pedidos y evidencias) y cuatro canales: correo, mensajería, teléfono e Instagram. Cada jornada asigna hasta doce gestiones. Respuestas libres, sin evaluación semántica automática; informe PDF para revisión docente.
 
 **Vista de AtC/OS dentro de ARG/OS:** https://tcardell.github.io/arg-os/programs/atc-os/ (ruta publicada al integrar esta versión en `main`).
 
@@ -94,7 +94,7 @@ Actualización de compatibilidad **sin cambios visuales ni nuevos canales**: blo
 - Los casos se registran en **paquetes versionados y atómicos**: una situación mal definida no deja un paquete instalado a medias. `AtCOS.Data.audit()` examina coherencia de clientes, pedidos, traducciones, archivos y dependencias entre paquetes.
 - `ScenarioSelector.choose()` selecciona hasta 12 casos por jornada mediante una semilla reproducible, intentando representar los cuatro canales y respetando **cadenas de requisitos completas**. No añade casos que no puedan empezar o desbloquearse razonablemente en esa jornada.
 - Una jornada nueva conserva la relación con las versiones de paquetes usadas. Las partidas antiguas **no reciben casos nuevos automáticamente**; si una definición de caso falta temporalmente, su redacción se conserva en `parkedCases` y se recupera cuando regresa el mismo ID.
-- Se añaden pruebas con un banco simulado de 32 situaciones, sin insertar nuevas situaciones en la interfaz. **Seguimos con los cinco casos piloto.**
+- Se añaden pruebas con un banco simulado de 32 situaciones, sin insertar nuevas situaciones en la interfaz. **Esta sección describe el estado histórico de v0.9.2; el catálogo actual tiene 100 casos.**
 
 Guía para crear el banco real: **[docs/CASE_BANK.md](docs/CASE_BANK.md)**.
 
@@ -111,7 +111,7 @@ La primera colección contiene **30 situaciones nuevas bilingües** (ocho correo
 - **Documentos:** el VFS recibe fichas didácticas ficticias de expediente; las pruebas de diseño originales no están incluidas. Solo el informe PDF del alumno puede descargarse del entorno virtual.
 - **Control de calidad:** \`npm run ci\` revisa scripts, relaciones, traducciones, dependencias, más de cien semillas de jornada, documentación y restauración sin regenerar archivos eliminados.
 - **Guía editorial y criterios docentes:** [docs/COLLECTION_A_EDITORIAL.md](docs/COLLECTION_A_EDITORIAL.md).
-- **Plan de ampliación:** [docs/CASE_BANK_MASTERPLAN.md](docs/CASE_BANK_MASTERPLAN.md). El objetivo a largo plazo de 120 situaciones no está implementado.
+- **Plan de ampliación:** [docs/CASE_BANK_MASTERPLAN.md](docs/CASE_BANK_MASTERPLAN.md). El objetivo editorial definitivo se ha fijado en 100 casos y está implementado en la colección C.
 
 **Nota de implantación docente:** revisar el contenido y ejecutar una sesión de prueba con cada canal antes de utilizarlo en una actividad evaluable. Las fechas, empresas, documentos y pedidos son ficción didáctica.
 
@@ -148,3 +148,17 @@ Como siempre, los archivos PDF simulados del VFS son fichas internas; **solo el 
 - **Transparencia:** el aviso sobre almacenamiento **local** y la descarga de informe se conserva porque explica una característica real que el usuario debe conocer.
 - **Límites:** las vistas previas de estos documentos están basadas en contenido textual de la ficha; no se han generado nuevos artes finales gráficos PDF. El banco conserva 65 casos y el informe PDF descargable sigue funcionando.
 - **Próximas dinámicas:** [Plan de expansión de estados de pedido, pruebas, acciones y colección C](docs/NEXT_MECHANICS.md). Las mecánicas futuras están propuestas, no implementadas.
+
+
+## v0.12.0 — Banco final de 100 casos
+
+- **35 nuevos casos de la colección C**, con **64 intervenciones** bilingües, sumados a 5 pilotos, 30 de la colección A y 30 de la B.
+- **16 nuevos clientes, pedidos y expedientes**. Total de 40 expedientes añadidos entre A/B/C, con documentación contextual y llegada ligada a casos activos.
+- **Cobertura docente prioritaria:** más situaciones de RA1 (escucha, preguntas, público y tono) y RA4 (reclamaciones formales, evidencias, alternativas y coordinación). Se conservan venta, información al cliente, albaranes, entrega, conformidad, posventa y asesoramiento técnico de Artes Gráficas.
+- **Dos nuevas sagas:** Ona Viva (correo → llamada → mensajería) y Llibreria Estiu (teléfono → correo), sin cambios mágicos de pedidos basados en la respuesta escrita.
+- Los casos C incorporan `criteria` (criterios específicos RA1–RA4 que se pueden **practicar**) además de objetivo ES/CA y acciones de consulta sugeridas. Los campos no se interpretan ni puntúan de forma automática.
+- **Guía final:** [Colección C y correspondencia curricular](docs/COLLECTION_C_EDITORIAL.md). Referente: módulo 3005 del RD 356/2014; la competencia oral y la imagen profesional presencial requieren actividades complementarias.
+- **Banco cerrado:** las mejoras posteriores deben centrarse en depuración, accesibilidad, mecánicas útiles y revisión docente, no en aumentar el número por rutina.
+- **Control de calidad:** `npm run ci` en la raíz y en AtC/OS, auditoría de datos, traducciones, dependencias, 700 semillas reproducibles, archivos vinculados y restauración de guardados anteriores.
+
+La aplicación continúa con **cuatro canales**; no se ha introducido atención presencial ni un sistema que pretenda comprender automáticamente respuestas libres.

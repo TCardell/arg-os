@@ -1,13 +1,13 @@
-# Guía de incorporación del banco de casos — AtC/OS v0.11.0
+# Guía de incorporación del banco de casos — AtC/OS v0.12.0
 
 Esta es la **referencia para añadir contenido nuevo** sin alterar el escritorio ni el motor.
 
-**Plan editorial de ampliación:** [CASE_BANK_MASTERPLAN.md](CASE_BANK_MASTERPLAN.md) propone una colección inicial de 30 situaciones y un horizonte de 120, con una matriz de variedad, expedientes y control de calidad. Es un plan editorial: las colecciones A y B ya están implementadas en la rama v0.11.0; la ampliación hasta 120 sigue pendiente. Consultar además [PRODUCT_DECISIONS.md](PRODUCT_DECISIONS.md) antes de introducir paquetes o canales.
+**Banco principal completado: 100 casos (5 piloto, 30 A, 30 B y 35 C).** La [guía de C](COLLECTION_C_EDITORIAL.md) documenta cada situación y su relación con el módulo 3005. El [plan director histórico](CASE_BANK_MASTERPLAN.md) conserva el recorrido editorial inicial de 120 casos, que fue sustituido por el acuerdo de cerrar el banco en 100. Consultar también [PRODUCT_DECISIONS.md](PRODUCT_DECISIONS.md).
 
 ## Objetivo docente y estado
 
-- **Ahora:** cinco situaciones piloto conservadas y **60 casos nuevos activos en las colecciones A y B** (65 en total), a través de cuatro canales.
-- **Objetivo futuro:** consolidar las colecciones A y B con pilotaje didáctico y ampliarlas progresivamente hasta 120 situaciones nuevas. Cada jornada selecciona **hasta 12 casos** de manera reproducible; la colección total no se asigna de golpe.
+- **Ahora:** cinco casos piloto conservados, treinta A, treinta B y treinta y cinco C: **100 casos** en los cuatro canales existentes.
+- **Objetivo futuro:** consolidar las tres colecciones con pilotaje didáctico y mejorar mecánicas, accesibilidad y evaluación docente, sin ampliar por defecto los 100 casos. Cada jornada selecciona **hasta 12 casos** de manera reproducible; la colección total no se asigna de golpe.
 - **Canales permitidos:** `email`, `messages`, `phone`, `social`. **No reintroducir atención presencial.**
 - Las respuestas del alumno se redactan libremente y se conservan literalmente en el informe. **No existe evaluación semántica automática.** El motor solo puede verificar acciones y estados explícitos.
 - La selección evita casos sin requisito previo y prefiere diversidad de canales; si el banco o el límite no permiten cubrir los cuatro, el sistema selecciona los que sean viables.
@@ -27,13 +27,17 @@ data/
     b-asesoramiento.js    # colección B, casos 01–10
     b-control.js          # colección B, casos 11–20
     b-experiencias.js     # colección B, casos 21–30
+    c-comunicacion.js     # colección C, casos 01–09
+    c-entrega.js          # colección C, casos 10–18
+    c-seguimiento.js      # colección C, casos 19–27
+    c-sagas.js            # colección C, casos 28–35
     consultas.js           # ejemplo de futuro paquete, aún no creado
     incidencias.js         # ejemplo de futuro paquete, aún no creado
     entregas.js            # ejemplo de futuro paquete, aún no creado
 ```
 
 
-**Expedientes y evidencias de la colección A:** `data/clients-casebank-a.js`, `data/orders-casebank-a.js` y `data/received-files-casebank-a.js`, cargados después de los datos piloto correspondientes. Ver [COLLECTION_A_EDITORIAL.md](COLLECTION_A_EDITORIAL.md) y [COLLECTION_B_EDITORIAL.md](COLLECTION_B_EDITORIAL.md) para los inventarios completos, la distribución de casos y la revisión docente. Los datos B se cargan desde `data/clients-casebank-b.js`, `data/orders-casebank-b.js` y `data/received-files-casebank-b.js`.
+**Expedientes y evidencias de la colección A:** `data/clients-casebank-a.js`, `data/orders-casebank-a.js` y `data/received-files-casebank-a.js`, cargados después de los datos piloto correspondientes. Ver [COLLECTION_A_EDITORIAL.md](COLLECTION_A_EDITORIAL.md), [COLLECTION_B_EDITORIAL.md](COLLECTION_B_EDITORIAL.md) y [COLLECTION_C_EDITORIAL.md](COLLECTION_C_EDITORIAL.md) para los inventarios completos, la distribución de casos y la revisión docente. Los datos B se cargan desde `data/clients-casebank-b.js`, `data/orders-casebank-b.js` y `data/received-files-casebank-b.js`.
 
 Cada archivo de situaciones registra un **paquete versionado**. Al crear uno, añadir su `<script defer src="data/scenarios/..."></script>` en `index.html` **después de los datos de clientes/pedidos y antes de `js/scenario-selector.js`**. No es necesaria una API ni servicio externo.
 
@@ -102,3 +106,5 @@ npm run ci
 El validador comprueba scripts, imágenes, relaciones entre pedidos y clientes, traducciones y dependencias. Los tests cubren registros atómicos, elecciones de un catálogo sintético grande, cadenas de requisitos y restauración. Al añadir un paquete, ampliar los tests con su contenido, continuidad entre canales, acciones, documentos, flujos de conversación e informes PDF. Probar **ES y CA** y recuperar una partida anterior antes de fusionar.
 
 La validación en navegador, en GitHub Pages y **dentro de Google Sites** sigue siendo necesaria cuando activemos el banco definitivo.
+
+**Datos compartidos C:** `data/clients-casebank-c.js`, `data/orders-casebank-c.js` y `data/received-files-casebank-c.js`. Los nuevos campos `criteria` y `objective` son metadatos docentes, sin calificación automática ni garantía de dominio curricular.

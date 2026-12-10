@@ -78,11 +78,11 @@
             "es": "AtC/OS · Oficina virtual"
           },
           "entry": "programs/atc-os/index.html",
-          "version": "0.11.2",
+          "version": "0.12.0",
           "glyph": "AtC",
           "description": {
-            "ca": "Simulador d'atenció al client amb correu, missatgeria, telèfon i xarxes socials. 65 situacions en el banc, amb jornades de fins a 12 casos.",
-            "es": "Simulador de atención al cliente con correo, mensajería, teléfono y redes sociales. Banco de 65 situaciones con jornadas de hasta 12 casos."
+            "ca": "Oficina virtual d'atenció al client en arts gràfiques. Banc de 100 situacions en quatre canals i jornades de fins a 12 casos.",
+            "es": "Oficina virtual de atención al cliente en artes gráficas. Banco de 100 situaciones en cuatro canales y jornadas de hasta 12 casos."
           },
           "accent": "magenta"
         },

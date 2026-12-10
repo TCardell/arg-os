@@ -107,7 +107,7 @@ test('Legacy documents are displayed without meta-disclaimers in ES and CA',()=>
   assert.ok(source.content[lang].length>70,source.id+' '+lang);
   assert.doesNotMatch(source.content[lang],/Ficha didáctica|Fitxa didàctica|Documento simulado|Document simulat|EXPEDIENTE DIDÁCTICO|ARXIU DIDÀCTIC/i,source.id+' '+lang);
  }
- assert.equal(o.D.receivedFiles.length,27);
+ assert.equal(o.D.receivedFiles.length,43);
 });
 
 test('In-world language and regression contracts remain valid',()=>{

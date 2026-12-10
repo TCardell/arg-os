@@ -18,12 +18,12 @@ const newClients=Object.entries(D.clients).filter(([id])=>['lia','andreu','mar',
 const channels=['email','messages','phone','social'];
 
 test('65 coherent cases, including 5 unchanged pilot and both collections',()=>{
- assert.equal(D.cases.length,65);
+ assert.equal(D.cases.length,100);
  assert.equal(D.cases.filter(c=>c.pack==='pilot').length,5);
  assert.equal(collection.length,30);
- assert.equal(D.packs.length,7);
+ assert.equal(D.packs.length,11);
  assert.deepEqual(Array.from(D.audit()),[]);
- assert.equal(new Set(D.cases.map(c=>c.id)).size,65);
+ assert.equal(new Set(D.cases.map(c=>c.id)).size,100);
  assert.equal(new Set(collection.map(c=>c.id)).size,30);
  for(const id of ['email01','messages01','phone01','phone02','social01'])assert.ok(D.cases.some(c=>c.id===id));
 });
