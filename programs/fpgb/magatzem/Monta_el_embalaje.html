@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monta el embalaje · V2.6 · PDF para Sites</title>
+<style>
+:root{
+  --navy:#12204e;--navy2:#1c3272;--orange:#f5bd60;--orange2:#fff0ce;
+  --bg:#fbf8f2;--panel:#ffffff;--panel2:#f4f6fa;--blue:#dceef8;--green:#e4f3df;
+  --red:#f7ddda;--warn:#fff2d8;--line:#ddd6c9;--text:#12204e;--muted:#6d7480;
+  --shadow:0 10px 28px rgba(18,32,78,.12)
+}
+body.dark{
+  --bg:#101522;--panel:#171e2e;--panel2:#20283a;--blue:#23364c;--green:#1f3a2a;
+  --red:#402626;--warn:#43361f;--line:#334056;--text:#edf2ff;--muted:#aeb7c9;
+  --orange2:#473817;--shadow:0 10px 28px rgba(0,0,0,.28)
+}
+*{box-sizing:border-box}html{scroll-behavior:auto;overflow-anchor:none;overscroll-behavior:contain}body{margin:0;overflow-anchor:none;overscroll-behavior:contain;background:radial-gradient(circle at 10% 0,rgba(245,189,96,.17) 0,transparent 27%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh;transition:.2s background,.2s color}
+button,input,select{font:inherit}.hidden{display:none!important}.app{max-width:1480px;margin:auto;padding:16px 22px 42px}
+.top{position:sticky;top:8px;z-index:10;display:grid;grid-template-columns:1fr auto auto auto auto;gap:10px;align-items:center;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:20px;padding:12px 15px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+h1{font-size:24px;margin:0}.sub{color:var(--muted);font-size:12px}.stat{min-width:88px;text-align:center;background:var(--panel2);border-radius:13px;padding:7px 11px}.stat small{display:block;color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase}.stat b{font-size:20px}
+.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:850;cursor:pointer;transition:.15s transform,.15s filter}.btn:hover{transform:translateY(-1px);filter:brightness(.98)}.primary{background:var(--navy);color:#fff}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:#a54843;color:white}.smallbtn{padding:9px 11px}
+.togglebar{display:flex;gap:7px;align-items:center}.chipbtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:8px 10px;font-weight:800;cursor:pointer}
+.situation{margin-top:16px;display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;background:var(--orange2);border:1px solid #d9b66f;border-radius:20px;padding:15px 18px;box-shadow:var(--shadow)}.situation .icon{width:62px;height:62px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-size:34px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:900;color:#916b20}.situation h2{margin:2px 0 4px;font-size:24px}.situation p{margin:0;color:var(--muted)}.tag{font-size:12px;font-weight:900;background:var(--panel);border:1px solid var(--line);padding:8px 11px;border-radius:999px}
+.title{display:flex;justify-content:space-between;align-items:end;margin:20px 2px 9px;gap:10px}.title h3{margin:0;font-size:19px}.title span{font-size:12px;color:var(--muted);text-align:right}.products{display:grid;grid-template-columns:1fr 1fr;gap:12px}.product,.card{background:var(--panel);border:2px solid transparent;border-radius:17px;box-shadow:0 7px 18px rgba(18,32,78,.09);cursor:pointer;transition:.15s}.product:hover,.card:hover{transform:translateY(-2px)}.product{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:center;padding:14px;position:relative}.product.selected{border-color:var(--orange);background:color-mix(in srgb,var(--orange2) 55%,var(--panel))}.picon{width:54px;height:54px;border-radius:15px;background:var(--panel2);display:grid;place-items:center;font-size:29px}.product h4,.card h4{margin:0 0 5px}.needs{display:flex;gap:5px;flex-wrap:wrap}.need{font-size:10px;background:var(--panel2);color:var(--muted);padding:4px 7px;border-radius:999px;font-weight:700}.challengeBadge{font-size:10px;color:#9a6610;font-weight:900}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.card{padding:12px;min-height:140px;position:relative;display:flex;flex-direction:column}.card.selected{border-color:var(--text);background:color-mix(in srgb,var(--blue) 40%,var(--panel))}.card.selected:after{content:attr(data-order);position:absolute;top:8px;right:8px;width:24px;height:24px;background:var(--text);color:var(--panel);border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:11px}.cicon{font-size:28px;margin-bottom:7px}.kind{margin-top:auto;display:inline-block;width:max-content;font-size:9px;font-weight:900;padding:4px 6px;border-radius:999px;text-transform:uppercase}.primaryk{background:#e5f1ff;color:#2d67a8}.secondaryk{background:#efe6ff;color:#7550ab}.tertiaryk{background:#e3f3df;color:#3e7d3a}.protectork{background:#fff0cf;color:#926515}
+.features{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px;margin-bottom:8px}
+.feature{font-size:9px;line-height:1.15;background:var(--panel2);color:var(--muted);padding:4px 6px;border-radius:999px;font-weight:700;border:1px solid var(--line)}
+.card{min-height:168px}
+.combo{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}.flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;min-height:48px}.item{background:var(--panel2);border-radius:12px;padding:9px 11px;font-weight:800;font-size:12px}.item.prod{background:var(--orange2)}.arrow{color:var(--muted)}.actions{display:flex;justify-content:flex-end;gap:9px;margin-top:12px;flex-wrap:wrap}.hint{color:var(--muted);font-size:13px}.discard{display:none;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px}.discard.show{display:block}.discard .card.on{border-color:#c95048;background:color-mix(in srgb,var(--red) 60%,var(--panel))}.remainProduct{display:inline-block;background:var(--panel2);border:2px solid transparent;border-radius:12px;padding:9px 12px;margin:5px 0 12px;cursor:pointer}.remainProduct.on{border-color:#c95048;background:var(--red)}
+.overlay{position:fixed;inset:0;background:#0d173b88;display:none;align-items:center;justify-content:center;z-index:30;padding:18px}.overlay.show{display:flex}.modal{width:min(820px,96vw);max-height:92vh;overflow:auto;background:var(--panel);border-radius:22px;padding:22px;box-shadow:0 25px 80px #0005}.head{display:flex;align-items:center;gap:20px}.head h2{margin:2px 0}.big{margin-left:auto;width:92px;height:92px;border-radius:50%;background:var(--orange);color:#12204e;display:grid;place-items:center;font-size:28px;font-weight:1000}.break{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:16px 0}.cell{background:var(--panel2);border-radius:12px;text-align:center;padding:9px}.cell b{display:block;font-size:19px}.cell span{font-size:9px;color:var(--muted);font-weight:900}.fb{padding:9px 11px;border-radius:11px;margin:6px 0;font-size:12px;line-height:1.35}.good{background:var(--green)}.warn{background:var(--warn)}.bad{background:var(--red)}
+.achievement{margin-top:12px;padding:10px 12px;border:1px solid #e0bd6a;background:var(--orange2);border-radius:12px;font-weight:850;font-size:13px}.reaction{font-size:15px;font-weight:800;margin:8px 0 2px;color:var(--text)}
+.start{min-height:100vh;display:grid;place-items:center;padding:25px}.startCard{width:min(850px,96vw);background:var(--panel);border:1px solid var(--line);border-radius:28px;box-shadow:0 25px 70px rgba(18,32,78,.16);overflow:hidden}.startHero{padding:30px;background:linear-gradient(135deg,var(--orange2),var(--panel));display:grid;grid-template-columns:100px 1fr;gap:20px;align-items:center}.startHero .bigIcon{width:94px;height:94px;border-radius:24px;background:var(--orange);display:grid;place-items:center;font-size:52px}.startHero h1{font-size:36px}.startBody{padding:26px 30px 30px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:900;color:var(--muted);margin:0 0 5px}.field input,.field select{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);outline:none}.modeCards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.modeCard{border:2px solid var(--line);border-radius:15px;padding:13px;cursor:pointer;background:var(--panel2)}.modeCard.on{border-color:var(--orange);background:var(--orange2)}.modeCard b{display:block;margin-bottom:4px}.modeCard span{font-size:12px;color:var(--muted)}
+.langChoice{display:flex;gap:8px;flex-wrap:wrap}
+.langBtn{
+  flex:1;min-width:110px;border:1px solid var(--line);background:var(--panel2);color:var(--text);
+  padding:10px 12px;border-radius:12px;font-weight:850;cursor:pointer;transition:.15s ease;
+}
+.langBtn:hover{transform:translateY(-1px);border-color:var(--orange)}
+.langBtn.active{background:var(--orange);border-color:var(--orange);color:#12204e;box-shadow:0 4px 12px rgba(245,189,96,.28)}
+.startActions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}.startActions .toggles{display:flex;gap:8px;flex-wrap:wrap}
+.report{padding:6px}.reportHeader{text-align:center;padding:8px 0 14px}.reportHeader .score{font-size:42px;font-weight:1000}.reportGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}.reportBox{background:var(--panel2);border-radius:12px;padding:10px;text-align:center}.reportBox b{font-size:20px;display:block}.reportBox span{font-size:10px;color:var(--muted);font-weight:850}.reportText{display:grid;grid-template-columns:1fr 1fr;gap:10px}.reportPanel{padding:12px;border-radius:13px;background:var(--panel2)}.reportPanel h4{margin:0 0 7px}.reportPanel ul{margin:0;padding-left:18px;font-size:12px;line-height:1.5}table{border-collapse:collapse;width:100%;font-size:12px;margin-top:14px}th,td{padding:7px;border-bottom:1px solid var(--line);text-align:center}th{font-size:10px;text-transform:uppercase;color:var(--muted)}
+.pdfExportHelp{margin-top:13px;background:var(--panel2);border:1px solid var(--line);padding:11px 13px;border-radius:12px;display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--muted);line-height:1.4}
+.pdfExportHelp a{color:var(--text);font-weight:900;text-decoration:underline;align-self:flex-start}
+.rules{margin-top:20px;color:var(--muted);font-size:11px;border:1px dashed var(--line);border-radius:14px;padding:10px 13px;background:color-mix(in srgb,var(--panel) 84%,transparent)}
+@media(max-width:950px){.cards{grid-template-columns:repeat(3,1fr)}.top{grid-template-columns:1fr auto auto}.top .stat:nth-of-type(3),.tag{display:none}.formgrid{grid-template-columns:1fr}.startHero{grid-template-columns:80px 1fr}.startHero .bigIcon{width:76px;height:76px}.reportGrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.app{padding:10px}.top{position:static;grid-template-columns:1fr auto}.stat{display:none}.products{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.break{grid-template-columns:repeat(2,1fr)}.situation{grid-template-columns:55px 1fr;padding:13px}.situation .icon{width:52px;height:52px;font-size:28px}.startHero{grid-template-columns:1fr;text-align:center}.startHero .bigIcon{margin:auto}.startHero h1{font-size:29px}.modeCards,.reportText{grid-template-columns:1fr}}
+@media print{
+  body{background:#fff!important;color:#111!important}.start,#gameScreen,.overlay{display:none!important}#printReport{display:block!important}.printReport{font-family:Arial,sans-serif;color:#111;padding:10mm}.printReport h1{font-size:22pt}.printReport table{font-size:9pt}.printReport .summary{display:grid;grid-template-columns:repeat(5,1fr);gap:5mm;margin:6mm 0}.printReport .box{border:1px solid #aaa;padding:4mm;text-align:center}.printReport .box b{display:block;font-size:16pt}.printReport .notes{display:grid;grid-template-columns:1fr 1fr;gap:6mm}.printReport .notes>div{border:1px solid #bbb;padding:4mm}.noPrint{display:none!important}
+}
+</style>
+</head>
+<body>
+<section id="startScreen" class="start">
+  <div class="startCard">
+    <div class="startHero"><div class="bigIcon">📦</div><div><div class="eyebrow" data-i18n="subtitle">Juego individual · Magatzem</div><h1 data-i18n="title">Monta el embalaje</h1><p class="sub" data-i18n="startDesc">Selecciona un producto, elige una solución de envasado y adapta tu pedido a situaciones reales de almacén y transporte.</p></div></div>
+    <div class="startBody">
+      <div class="formgrid">
+        <div class="field"><label data-i18n="student">Nombre del alumno/a</label><input id="studentName" placeholder="Nombre y apellidos" data-i18n-placeholder="studentPlaceholder"></div>
+        <div class="field"><label data-i18n="group">Grupo / clase</label><input id="studentGroup" placeholder="Ej. ARG11-A" data-i18n-placeholder="groupPlaceholder"></div>
+        <div class="field"><label data-i18n="rounds">Número de rondas</label><select id="roundCount"><option value="4">4</option><option value="6" selected>6</option><option value="8">8</option></select></div>
+        <div class="field">
+  <label data-i18n="language">Idioma</label>
+  <div class="langChoice" role="group" aria-label="Idioma">
+    <button type="button" id="startLangEs" class="langBtn active" onclick="setLang('es')">Castellano</button>
+    <button type="button" id="startLangCa" class="langBtn" onclick="setLang('ca')">Català</button>
+  </div>
+</div>
+      </div>
+      <div class="modeCards">
+        <div id="modeNormal" class="modeCard on" onclick="setMode('normal')"><b data-i18n="normalMode">Modo normal</b><span data-i18n="normalDesc">El producto muestra sus necesidades principales. Ideal para practicar.</span></div>
+        <div id="modeChallenge" class="modeCard" onclick="setMode('challenge')"><b data-i18n="challengeMode">Modo reto</b><span data-i18n="challengeDesc">Las necesidades del producto y las características de los envases y embalajes están ocultas. Debes deducirlas.</span></div>
+      </div>
+      <div class="startActions"><div class="toggles"><button class="chipbtn" onclick="toggleTheme()">🌙 <span data-i18n="darkMode">Modo oscuro</span></button></div><button class="btn primary" onclick="startGame()" data-i18n="start">Empezar partida</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="gameScreen" class="hidden">
+<div class="app">
+<header class="top"><div><h1>📦 <span data-i18n="title">Monta el embalaje</span></h1><div class="sub"><span id="playerLabel"></span> · <span id="modeLabel"></span></div></div><div class="stat"><small data-i18n="round">Ronda</small><b id="round">1/6</b></div><div class="stat"><small data-i18n="points">Puntos</small><b id="score">0</b></div><div class="stat"><small data-i18n="maximum">Máximo</small><b id="maxScore">48</b></div><div class="togglebar"><button class="chipbtn smallbtn" onclick="toggleLang()">🌐 <span id="langChip">CA</span></button><button class="chipbtn smallbtn" onclick="toggleTheme()">◐</button><button class="btn primary smallbtn" onclick="confirmReset()" data-i18n="restart">Reiniciar</button></div></header>
+<section class="situation"><div class="icon" id="sIcon"></div><div><div class="eyebrow" data-i18n="roundSituation">Situación de esta ronda</div><h2 id="sTitle"></h2><p id="sDesc"></p></div><div class="tag" data-i18n="adapt">Adapta tu solución</div></section>
+<div class="title"><h3 data-i18n="chooseProduct">1. Elige un producto</h3><span data-i18n="chooseProductHelp">Prepararás uno de los dos.</span></div><div id="products" class="products"></div>
+<div class="title"><h3 data-i18n="choosePackaging">2. Elige envases, embalajes y protectores</h3><span data-i18n="choosePackagingHelp">Pulsa en el orden en que los colocarías desde el producto hacia fuera.</span></div><div id="cards" class="cards"></div>
+<div class="title"><h3 data-i18n="yourCombo">3. Tu combinación</h3><span data-i18n="comboHelp">Usa solo lo que tenga sentido.</span></div><section class="combo"><div id="flow" class="flow"><span class="hint" data-i18n="flowHint">Elige un producto y después sus cartas.</span></div><div class="actions"><button class="btn secondary" onclick="clearSelection()" data-i18n="removePackaging">Quitar embalajes</button><button class="btn primary" onclick="evaluateRound()" data-i18n="prepareOrder">Preparar pedido</button></div></section>
+<section id="discard" class="discard"><h3 data-i18n="beforeNext">Antes de la siguiente ronda</h3><p class="sub" data-i18n="discardHelp">Las cartas usadas se gastan. Puedes descartar hasta 3 cartas que te quedan y, si quieres, el producto no utilizado. Después recuperarás 10 cartas + 2 productos.</p><div id="remainProduct"></div><div id="discardCards" class="cards"></div><div class="actions"><button class="btn primary" onclick="nextRound()" data-i18n="refillContinue">Reponer y continuar</button></div></section>
+<div class="rules"><b data-i18n="autoScore">Puntuación automática:</b> <span data-i18n="scoreRule">necesidades del producto 0–3 · situación 0–2 · orden lógico 0–1 · sin elementos innecesarios 0–1 · eficiencia 0–1. Varias soluciones pueden ser válidas.</span></div>
+</div>
+</section>
+
+<div id="overlay" class="overlay"><div id="modal" class="modal"></div></div>
+<div id="printReport" class="hidden printReport"></div>
+
+<script>
+let lang='es', theme='light', gameMode='normal', MAX=6;
+const T={
+ es:{title:'Monta el embalaje',subtitle:'Juego individual · Magatzem',startDesc:'Selecciona un producto, elige una solución de envasado y adapta tu pedido a situaciones reales de almacén y transporte.',student:'Nombre del alumno/a',studentPlaceholder:'Nombre y apellidos',group:'Grupo / clase',groupPlaceholder:'Ej. ARG11-A',rounds:'Número de rondas',language:'Idioma',normalMode:'Modo normal',normalDesc:'Se muestran las necesidades del producto y las características de los envases y embalajes. Ideal para practicar.',challengeMode:'Modo reto',challengeDesc:'Las necesidades del producto y las características de los envases y embalajes están ocultas. Debes deducirlas.',darkMode:'Modo oscuro',start:'Empezar partida',round:'Ronda',points:'Puntos',maximum:'Máximo',restart:'Reiniciar',roundSituation:'Situación de esta ronda',adapt:'Adapta tu solución',chooseProduct:'1. Elige un producto',chooseProductHelp:'Prepararás uno de los dos.',choosePackaging:'2. Elige envases, embalajes y protectores',choosePackagingHelp:'Pulsa en el orden en que los colocarías desde el producto hacia fuera.',yourCombo:'3. Tu combinación',comboHelp:'Usa solo lo que tenga sentido.',flowHint:'Elige un producto y después sus cartas.',discardFlow:'Ronda terminada. Decide qué conservar antes de reponer.',removePackaging:'Quitar embalajes',prepareOrder:'Preparar pedido',beforeNext:'Antes de la siguiente ronda',discardHelp:'Las cartas usadas se gastan. Puedes descartar hasta 3 cartas que te quedan y, si quieres, el producto no utilizado. Después recuperarás 10 cartas + 2 productos.',refillContinue:'Reponer y continuar',autoScore:'Puntuación automática:',scoreRule:'necesidades del producto 0–3 · situación 0–2 · orden lógico 0–1 · sin elementos innecesarios 0–1 · eficiencia 0–1. Varias soluciones pueden ser válidas.',normal:'Normal',challenge:'Reto',primary:'Primario',secondary:'Secundario',tertiary:'Terciario',protector:'Protección',result:'Resultado de la ronda',continue:'Continuar',product:'Producto',situation:'Situación',order:'Orden',noExtras:'Sin sobras',efficiency:'Eficiencia',gameOver:'Partida terminada',playAgain:'Jugar otra vez',savePdf:'Guardar informe en PDF',openPrintable:'Abrir informe / Imprimir',downloadPdf:'Descargar PDF',backStart:'Volver al inicio',report:'Informe de partida',strengths:'Puntos fuertes',improve:'A mejorar',history:'Historial de rondas',studentReport:'Alumno/a',groupReport:'Grupo',modeReport:'Modo',dateReport:'Fecha',scoreReport:'Puntuación',achievement:'Logro',confirmReset:'¿Seguro que quieres reiniciar la partida?',needChooseProduct:'Primero elige un producto.',needChooseCard:'Elige al menos una carta.',discardMax:'Puedes descartar como máximo 3 cartas.',challengeHidden:'Necesidades ocultas · dedúcelas',analyzing:['Analizando el producto…','Comprobando la protección…','Revisando la situación especial…','Buscando embalajes innecesarios…'],scanning:'Evaluando tu pedido…'},
+ ca:{title:"Munta l’embalatge",subtitle:'Joc individual · Magatzem',startDesc:"Selecciona un producte, tria una solució d’envasament i adapta la comanda a situacions reals de magatzem i transport.",student:"Nom de l’alumne/a",studentPlaceholder:"Nom i llinatges",group:'Grup / classe',groupPlaceholder:'Ex. ARG11-A',rounds:'Nombre de rondes',language:'Idioma',normalMode:'Mode normal',normalDesc:'Es mostren les necessitats del producte i les característiques dels envasos i embalatges. Ideal per practicar.',challengeMode:'Mode repte',challengeDesc:'Les necessitats del producte i les característiques dels envasos i embalatges estan ocultes. Les has de deduir.',darkMode:'Mode fosc',start:'Començar partida',round:'Ronda',points:'Punts',maximum:'Màxim',restart:'Reiniciar',roundSituation:'Situació d’aquesta ronda',adapt:'Adapta la solució',chooseProduct:'1. Tria un producte',chooseProductHelp:'En prepararàs un dels dos.',choosePackaging:'2. Tria envasos, embalatges i protectors',choosePackagingHelp:'Prem en l’ordre en què els col·locaries des del producte cap a fora.',yourCombo:'3. La teva combinació',comboHelp:'Utilitza només allò que tengui sentit.',flowHint:'Tria un producte i després les seves cartes.',discardFlow:'Ronda acabada. Decideix què vols conservar abans de reposar.',removePackaging:'Llevar embalatges',prepareOrder:'Preparar comanda',beforeNext:'Abans de la ronda següent',discardHelp:'Les cartes utilitzades es gasten. Pots descartar fins a 3 cartes que et queden i, si vols, el producte no utilitzat. Després recuperaràs 10 cartes + 2 productes.',refillContinue:'Reposar i continuar',autoScore:'Puntuació automàtica:',scoreRule:'necessitats del producte 0–3 · situació 0–2 · ordre lògic 0–1 · sense elements innecessaris 0–1 · eficiència 0–1. Diverses solucions poden ser vàlides.',normal:'Normal',challenge:'Repte',primary:'Primari',secondary:'Secundari',tertiary:'Terciari',protector:'Protecció',result:'Resultat de la ronda',continue:'Continuar',product:'Producte',situation:'Situació',order:'Ordre',noExtras:'Sense sobrants',efficiency:'Eficiència',gameOver:'Partida acabada',playAgain:'Tornar a jugar',savePdf:'Desar informe en PDF',openPrintable:'Obrir informe / Imprimir',downloadPdf:'Baixar PDF',backStart:"Tornar a l’inici",report:'Informe de partida',strengths:'Punts forts',improve:'A millorar',history:'Historial de rondes',studentReport:'Alumne/a',groupReport:'Grup',modeReport:'Mode',dateReport:'Data',scoreReport:'Puntuació',achievement:'Assoliment',confirmReset:'Segur que vols reiniciar la partida?',needChooseProduct:'Primer tria un producte.',needChooseCard:'Tria almenys una carta.',discardMax:'Pots descartar com a màxim 3 cartes.',challengeHidden:'Necessitats ocultes · dedueix-les',analyzing:['Analitzant el producte…','Comprovant la protecció…','Revisant la situació especial…','Cercant embalatges innecessaris…'],scanning:'Avaluant la teva comanda…'}
+};
+const tr=k=>T[lang][k]||k;
+function bi(es,ca){return {es,ca}}; const tx=v=>typeof v==='string'?v:(v?.[lang]||v?.es||'');
+const NEEDS={
+ orden:bi('mantener ordenado','mantenir ordenat'),no_doblar:bi('no doblar','no doblegar'),limpio:bi('limpieza','neteja'),humedad:bi('humedad','humitat'),no_aplastar:bi('no aplastar','no esclafar'),superficie:bi('proteger superficie','protegir superfície'),peso:bi('peso','pes'),esquinas:bi('proteger esquinas','protegir cantonades'),apilable:bi('apilamiento','apilament'),adhesivo:bi('proteger adhesivo','protegir adhesiu'),movimiento:bi('evitar movimiento','evitar moviment'),espiral:bi('proteger espiral','protegir espiral'),volumen:bi('controlar volumen','controlar volum'),fragil:bi('fragilidad','fragilitat'),golpes:bi('golpes','cops'),presentacion:bi('presentación','presentació'),estabilidad:bi('estabilidad','estabilitat'),temperatura:bi('temperatura','temperatura'),alto_valor:bi('alto valor','alt valor'),identificacion:bi('identificación','identificació'),proteccion:bi('protección','protecció'),agrupacion:bi('agrupación','agrupació'),derrame:bi('evitar derrames','evitar vessaments'),punzante:bi('elementos punzantes','elements punxants'),electrostatica:bi('electricidad estática','electricitat estàtica')
+};
+const PACK_FEATURES={
+ orden:bi('mantiene ordenado','manté ordenat'),
+ no_doblar:bi('evita doblado','evita doblegar'),
+ limpio:bi('protege de suciedad','protegeix de brutor'),
+ humedad:bi('protege de humedad','protegeix de la humitat'),
+ no_aplastar:bi('evita aplastamiento','evita l’esclafament'),
+ superficie:bi('protege la superficie','protegeix la superfície'),
+ peso:bi('soporta peso','suporta pes'),
+ esquinas:bi('protege esquinas','protegeix cantonades'),
+ apilable:bi('permite apilar','permet apilar'),
+ adhesivo:bi('protege el adhesivo','protegeix l’adhesiu'),
+ movimiento:bi('inmoviliza','immobilitza'),
+ espiral:bi('protege la espiral','protegeix l’espiral'),
+ volumen:bi('controla volumen','controla volum'),
+ fragil:bi('protege productos frágiles','protegeix productes fràgils'),
+ golpes:bi('amortigua golpes','amorteix cops'),
+ presentacion:bi('buena presentación','bona presentació'),
+ estabilidad:bi('aporta estabilidad','aporta estabilitat'),
+ temperatura:bi('protección térmica','protecció tèrmica'),
+ alto_valor:bi('adecuado para alto valor','adequat per a alt valor'),
+ identificacion:bi('facilita identificación','facilita la identificació'),
+ proteccion:bi('protección general','protecció general'),
+ agrupacion:bi('agrupa unidades','agrupa unitats'),
+ derrame:bi('evita derrames','evita vessaments'),
+ punzante:bi('protege de elementos punzantes','protegeix d’elements punxants'),
+ electrostatica:bi('protección antiestática','protecció antiestàtica'),
+ low_material:bi('usa poco material','utilitza poc material'),
+ recyclable:bi('reciclable','reciclable'),
+ quick:bi('rápido de usar','ràpid d’utilitzar'),
+ plastic:bi('material plástico','material plàstic'),
+ closed:bi('permite cierre','permet tancament'),
+ reusable:bi('reutilizable','reutilitzable'),
+ compact:bi('solución compacta','solució compacta'),
+ many_units:bi('para muchas unidades','per a moltes unitats'),
+ volume_large:bi('gran capacidad','gran capacitat')
+};
+const products=[
+ ['tarjetas','💳',bi('100 tarjetas de visita','100 targetes de visita'),['orden','no_doblar','limpio']],['folletos','📄',bi('500 folletos A5','500 fullets A5'),['orden','no_doblar','humedad']],['tripticos','📑',bi('50 trípticos plegados','50 tríptics plegats'),['orden','no_aplastar','limpio']],['posterA2','🖼️',bi('Póster A2','Pòster A2'),['no_doblar','humedad','superficie']],['postersA3','📰',bi('10 pósteres A3','10 pòsters A3'),['no_doblar','superficie','limpio']],['libros','📚',bi('20 libros','20 llibres'),['peso','esquinas','apilable']],['revistas','📕',bi('25 revistas','25 revistes'),['superficie','esquinas','orden']],['sobres','✉️',bi('100 sobres impresos','100 sobres impresos'),['no_doblar','limpio','orden']],['etiquetasH','🏷️',bi('250 etiquetas adhesivas en hojas','250 etiquetes adhesives en fulls'),['no_doblar','humedad','adhesivo']],['rollos','🧻',bi('5 rollos de etiquetas','5 rotlles d’etiquetes'),['no_aplastar','movimiento','humedad']],['calendario','📅',bi('Calendario de pared','Calendari de paret'),['no_doblar','esquinas','superficie']],['cuadernos','📓',bi('10 cuadernos de espiral','10 quaderns d’espiral'),['espiral','no_aplastar','orden']],['carpeta','🗂️',bi('Carpeta de cartón personalizada','Carpeta de cartó personalitzada'),['no_doblar','superficie','limpio']],['troquel','📐',bi('Caja de regalo troquelada sin montar','Capsa de regal encunyada sense muntar'),['no_doblar','superficie','orden']],['cajas','📦',bi('20 cajas de cartoncillo montadas','20 capses de cartonet muntades'),['volumen','no_aplastar','apilable']],['lona','🎞️',bi('Lona publicitaria enrollada','Lona publicitària enrotllada'),['no_doblar','superficie','humedad']],['taza','☕',bi('Taza personalizada','Tassa personalitzada'),['fragil','golpes','movimiento']],['perfume','🧴',bi('Botella de perfume','Botella de perfum'),['fragil','golpes','presentacion']],['refrescos','🥤',bi('6 botellas de refresco','6 botelles de refresc'),['peso','movimiento','estabilidad']],['bombones','🍫',bi('Caja de bombones','Capsa de bombons'),['no_aplastar','temperatura','presentacion']],['movil','📱',bi('Teléfono móvil','Telèfon mòbil'),['fragil','golpes','alto_valor']],['bombilla','💡',bi('Bombilla','Bombeta'),['fragil','golpes','movimiento']],['latas','🥫',bi('12 latas de bebida','12 llaunes de beguda'),['peso','estabilidad','agrupacion']],['medicamento','💊',bi('Medicamento en comprimidos','Medicament en comprimits'),['identificacion','proteccion','agrupacion']],
+ ['fotografias','📷',bi('50 fotografías impresas','50 fotografies impreses'),['superficie','humedad','no_doblar']],['vinilos','🎯',bi('10 vinilos adhesivos impresos','10 vinils adhesius impresos'),['superficie','no_doblar','adhesivo']],['rollup','📜',bi('Gráfica de roll-up enrollada','Gràfica de roll-up enrotllada'),['superficie','humedad','no_doblar']],['placa','🪧',bi('Placa rígida impresa','Placa rígida impresa'),['esquinas','superficie','golpes']],['USB','💾',bi('20 memorias USB personalizadas','20 memòries USB personalitzades'),['alto_valor','agrupacion','movimiento']],['ceramica','🏺',bi('Figura cerámica promocional','Figura ceràmica promocional'),['fragil','golpes','movimiento']],['catalogos','📖',bi('30 catálogos gruesos','30 catàlegs gruixats'),['peso','esquinas','orden']],['papelFotografico','🗞️',bi('Paquete de papel fotográfico','Paquet de paper fotogràfic'),['humedad','no_doblar','limpio']],['tintas','🖨️',bi('4 botellas de tinta de impresión','4 botelles de tinta d’impressió'),['derrame','movimiento','identificacion']],['cuchillas','✂️',bi('Cuchillas de recambio','Fulles de recanvi'),['punzante','identificacion','proteccion']],['componentes','🧩',bi('Componentes electrónicos pequeños','Components electrònics petits'),['electrostatica','golpes','movimiento']],['diplomas','📜',bi('25 diplomas impresos','25 diplomes impresos'),['no_doblar','limpio','superficie']]
+].map(x=>({id:x[0],icon:x[1],name:x[2],needs:x[3]}));
+const pack=[
+ ['fajin','➰',bi('Fajín de papel','Faixa de paper'),'protector',0,1,['orden','agrupacion','low_material','recyclable','quick']],['bolsa','🛍️',bi('Bolsa protectora','Bossa protectora'),'primary',1,1,['limpio','humedad','closed','quick','plastic']],['funda','📁',bi('Funda protectora','Funda protectora'),'primary',1,1,['limpio','superficie','humedad','closed','plastic']],['papel','🧻',bi('Papel protector','Paper protector'),'protector',0,1,['superficie','limpio','golpes','recyclable','low_material']],['blister','💊',bi('Blíster','Blíster'),'primary',1,2,['proteccion','movimiento','presentacion','identificacion','closed','plastic']],['frasco','🧴',bi('Botella / frasco','Botella / flascó'),'primary',1,2,['proteccion','presentacion','closed','derrame']],['lataEnv','🥫',bi('Lata','Llauna'),'primary',1,2,['proteccion','apilable','closed','estabilidad']],['bandeja','▤',bi('Bandeja','Safata'),'primary',1,1,['agrupacion','estabilidad','presentacion','quick']],['relleno','☁️',bi('Relleno protector','Farciment protector'),'protector',0,1,['fragil','golpes','movimiento','proteccion']],['separadores','▦',bi('Separadores','Separadors'),'protector',0,1,['golpes','movimiento','estabilidad','agrupacion','fragil','recyclable']],['cartoncillo','🎁',bi('Caja de cartoncillo','Capsa de cartonet'),'secondary',2,2,['presentacion','esquinas','orden','limpio','proteccion','recyclable','closed']],['estuche','🧰',bi('Estuche','Estoig'),'secondary',2,2,['presentacion','limpio','proteccion','closed','reusable']],['cajaIndividual','📦',bi('Caja individual','Capsa individual'),'secondary',2,2,['fragil','golpes','proteccion','presentacion','closed','apilable']],['packCarton','📦',bi('Pack de cartón','Pack de cartó'),'secondary',2,2,['agrupacion','estabilidad','apilable','recyclable']],['sobreRigido','✉️',bi('Sobre rígido','Sobre rígid'),'secondary',2,2,['no_doblar','superficie','compact','limpio','closed','quick']],['carpetaRigida','🗂️',bi('Carpeta rígida','Carpeta rígida'),'secondary',2,2,['no_doblar','superficie','limpio','reusable','compact']],['tubo','🧪',bi('Tubo de cartón','Tub de cartó'),'secondary',2,2,['no_doblar','superficie','compact','recyclable','proteccion','closed']],['cajaOndPeq','📦',bi('Caja ondulada pequeña','Capsa ondulada petita'),'tertiary',3,2,['golpes','apilable','proteccion','closed','recyclable']],['cajaMed','📦',bi('Caja de transporte mediana','Capsa de transport mitjana'),'tertiary',3,2,['golpes','apilable','proteccion','agrupacion','closed','recyclable']],['cajaGrande','📦',bi('Caja de transporte grande','Capsa de transport gran'),'tertiary',3,3,['agrupacion','apilable','proteccion','peso','closed','volume_large','recyclable']],['cajaPlana','🗃️',bi('Caja plana','Capsa plana'),'tertiary',3,2,['no_doblar','apilable','superficie','closed','compact','recyclable']],['palet','🧱',bi('Palet','Palet'),'tertiary',3,3,['peso','estabilidad','many_units','agrupacion','apilable','reusable']],['film','🌀',bi('Film estirable','Film estirable'),'protector',0,1,['humedad','estabilidad','many_units','plastic','closed']],['cantoneras','📐',bi('Cantoneras','Cantoneres'),'protector',0,1,['esquinas','apilable','proteccion','low_material','recyclable']],
+ ['burbuja','🫧',bi('Plástico de burbujas','Plàstic de bombolles'),'protector',0,1,['fragil','golpes','movimiento','plastic','proteccion']],['espuma','🧽',bi('Plancha de espuma','Planxa d’escuma'),'protector',0,2,['fragil','golpes','movimiento','proteccion']],['sobreAcolchado','📨',bi('Sobre acolchado','Sobre encoixinat'),'secondary',2,2,['golpes','compact','closed','quick','proteccion']],['cajaDoble','📦',bi('Caja de doble canal','Capsa de doble canal'),'tertiary',3,3,['golpes','peso','apilable','proteccion','closed']],['bolsaAntiestatica','⚡',bi('Bolsa antiestática','Bossa antiestàtica'),'primary',1,2,['electrostatica','closed','proteccion']],['recipienteEstanco','🪣',bi('Recipiente estanco','Recipient estanc'),'secondary',2,3,['derrame','humedad','closed','reusable','proteccion']]
+].map(x=>({id:x[0],icon:x[1],name:x[2],kind:x[3],level:x[4],cost:x[5],tags:x[6]}));
+const situations=[
+ ['humedad','🌧️',bi('HUMEDAD','HUMITAT'),bi('El pedido puede estar expuesto a humedad durante el transporte.','La comanda pot estar exposada a humitat durant el transport.'),['humedad']],['viaje','🚚',bi('VIAJE LARGO','VIATGE LLARG'),bi('El paquete recorrerá más de 800 km antes de llegar al cliente.','El paquet recorrerà més de 800 km abans d’arribar al client.'),['golpes','proteccion']],['golpes','💥',bi('MUCHOS GOLPES','MOLTS COPS'),bi('El paquete será manipulado muchas veces y puede recibir golpes.','El paquet serà manipulat moltes vegades i pot rebre cops.'),['golpes']],['espacio','📦',bi('POCO ESPACIO','POC ESPAI'),bi('Debes conseguir que el paquete ocupe el menor volumen posible.','Has d’aconseguir que el paquet ocupi el menor volum possible.'),['compact'],'compact'],['eco','♻️',bi('CLIENTE ECOLÓGICO','CLIENT ECOLÒGIC'),bi('El cliente quiere reducir al máximo el plástico y el material innecesario.','El client vol reduir al màxim el plàstic i el material innecessari.'),['recyclable','low_material'],'eco'],['presupuesto','💰',bi('PRESUPUESTO AJUSTADO','PRESSUPOST AJUSTAT'),bi('Debes conseguir una solución correcta usando solo lo realmente necesario.','Has d’aconseguir una solució correcta utilitzant només allò realment necessari.'),['low_material'],'budget'],['almacen','🏢',bi('SOLO ALMACÉN','NOMÉS MAGATZEM'),bi('El producto no se enviará: permanecerá almacenado en el centro.','El producte no s’enviarà: quedarà emmagatzemat al centre.'),['apilable','orden']],['mano','🤝',bi('ENTREGA EN MANO','LLIURAMENT EN MÀ'),bi('El pedido se entregará directamente al cliente; no habrá mensajería.','La comanda es lliurarà directament al client; no hi haurà missatgeria.'),['presentacion','compact']],['mensajeria','📮',bi('MENSAJERÍA','MISSATGERIA'),bi('El pedido debe viajar cerrado y bien protegido por una empresa de transporte.','La comanda ha de viatjar tancada i ben protegida per una empresa de transport.'),['closed','proteccion','golpes']],['almacenLargo','⏳',bi('ALMACENAMIENTO LARGO','EMMAGATZEMATGE LLARG'),bi('El producto permanecerá almacenado durante seis meses.','El producte quedarà emmagatzemat durant sis mesos.'),['limpio','humedad','apilable']],['apilar','🧱',bi('SE APILARÁ','S’APILARÀ'),bi('Habrá otros paquetes colocados encima durante el almacenamiento o transporte.','Hi haurà altres paquets col·locats damunt durant l’emmagatzematge o transport.'),['apilable','no_aplastar','esquinas']],['noDoblar','🚫',bi('NO SE PUEDE DOBLAR','NO ES POT DOBLEGAR'),bi('El producto debe llegar completamente plano o conservar su forma.','El producte ha d’arribar completament pla o conservar la seva forma.'),['no_doblar']],['peso','⚖️',bi('MUCHO PESO','MOLT DE PES'),bi('El conjunto pesa demasiado: busca una forma más segura y práctica de transportarlo.','El conjunt pesa massa: cerca una forma més segura i pràctica de transportar-lo.'),['peso','estabilidad']],['premium','🎁',bi('CLIENTE PREMIUM','CLIENT PREMIUM'),bi('Además de proteger, el envase debe ofrecer una presentación cuidada.','A més de protegir, l’envàs ha d’oferir una presentació cuidada.'),['presentacion','proteccion']],['unidades','📚',bi('MUCHAS UNIDADES','MOLTES UNITATS'),bi('El pedido pasa de 10 unidades a 500. Replantea la forma de agruparlo y transportarlo.','La comanda passa de 10 unitats a 500. Replanteja la manera d’agrupar-la i transportar-la.'),['many_units','agrupacion']],['menos','✂️',bi('MENOS MATERIAL','MENYS MATERIAL'),bi('Debes retirar al menos un elemento sin poner en peligro el producto.','Has de retirar almenys un element sense posar en perill el producte.'),['low_material'],'minimal'],['tienda','🛍️',bi('PRESENTACIÓN EN TIENDA','PRESENTACIÓ A BOTIGA'),bi('El producto se expondrá a la vista del cliente. Debe protegerse y verse bien presentado.','El producte s’exposarà a la vista del client. Ha d’estar protegit i ben presentat.'),['presentacion','proteccion']],['apertura','🔓',bi('APERTURA FRECUENTE','OBERTURA FREQÜENT'),bi('El paquete se abrirá y cerrará varias veces. Conviene una solución cómoda y reutilizable.','El paquet s’obrirà i tancarà diverses vegades. Convindrà una solució còmoda i reutilitzable.'),['reusable','quick']],['urgente','⚡',bi('PEDIDO URGENTE','COMANDA URGENT'),bi('El pedido debe salir inmediatamente. Busca una solución rápida, sencilla y eficaz.','La comanda ha de sortir immediatament. Cerca una solució ràpida, senzilla i eficaç.'),['quick'],'quick'],['valor','💎',bi('PRODUCTO DE ALTO VALOR','PRODUCTE D’ALT VALOR'),bi('El contenido es caro. Un daño o una pérdida tendría un coste importante.','El contingut és car. Un dany o una pèrdua tindria un cost important.'),['proteccion','golpes','closed']],['reutilizable','🔄',bi('EMBALAJE REUTILIZABLE','EMBALATGE REUTILITZABLE'),bi('El cliente quiere conservar el envase o embalaje para volver a utilizarlo.','El client vol conservar l’envàs o embalatge per tornar-lo a utilitzar.'),['reusable']],['comp','🚛',bi('CARGA COMPARTIDA','CÀRREGA COMPARTIDA'),bi('Tu producto viajará junto a otros productos dentro de la misma carga.','El teu producte viatjarà amb altres productes dins la mateixa càrrega.'),['proteccion','movimiento','estabilidad']],['sucio','🛡️',bi('POLVO Y SUCIEDAD','POLS I BRUTOR'),bi('El producto debe llegar limpio, sin manchas, polvo ni roces visibles.','El producte ha d’arribar net, sense taques, pols ni fregades visibles.'),['limpio','closed','superficie']],['inmov','🔒',bi('NO DEBE MOVERSE','NO S’HA DE MOURE'),bi('El producto debe quedar bien inmovilizado dentro del envase durante la manipulación.','El producte ha de quedar ben immobilitzat dins l’envàs durant la manipulació.'),['movimiento','estabilidad']],
+ ['lluvia','🌧️',bi('DESCARGA BAJO LA LLUVIA','DESCÀRREGA SOTA LA PLUJA'),bi('La descarga puede hacerse unos minutos bajo lluvia intensa.','La descàrrega es pot fer uns minuts sota pluja intensa.'),['humedad','closed']],['calor','☀️',bi('MUCHO CALOR','MOLTA CALOR'),bi('El paquete estará unas horas en un vehículo muy caliente.','El paquet estarà unes hores dins un vehicle molt calent.'),['temperatura','proteccion']],['esquinas','📐',bi('ESQUINAS DELICADAS','CANTONADES DELICADES'),bi('Las esquinas del producto no pueden llegar golpeadas ni deformadas.','Les cantonades del producte no poden arribar colpejades ni deformades.'),['esquinas','golpes']],['reparto','🚐',bi('REPARTO CON MUCHAS PARADAS','REPARTIMENT AMB MOLTES ATURADES'),bi('El paquete entrará y saldrá del vehículo varias veces durante el reparto.','El paquet entrarà i sortirà del vehicle diverses vegades durant el repartiment.'),['golpes','quick','closed']],['identifica','🏷️',bi('IDENTIFICACIÓN CLARA','IDENTIFICACIÓ CLARA'),bi('Debe ser fácil reconocer el contenido sin abrir el paquete.','Ha de ser fàcil reconèixer el contingut sense obrir el paquet.'),['identificacion','closed']],['devolver','↩️',bi('POSIBLE DEVOLUCIÓN','POSSIBLE DEVOLUCIÓ'),bi('El cliente podría tener que devolver el producto usando el mismo embalaje.','El client podria haver de retornar el producte utilitzant el mateix embalatge.'),['reusable','closed']]
+].map(x=>({id:x[0],icon:x[1],title:x[2],desc:x[3],req:x[4],custom:x[5]||null}));
+let st={}; const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function setLang(v){
+  if(v!=='es' && v!=='ca') return;
+  lang=v;
+  window.currentGameLanguage=v;
+  document.documentElement.lang=v;
+
+  document.querySelectorAll('[data-i18n]').forEach(e=>{
+    const key=e.dataset.i18n;
+    if(T[v] && T[v][key]!==undefined) e.textContent=tr(key);
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(e=>{
+    const key=e.dataset.i18nPlaceholder;
+    if(T[v] && T[v][key]!==undefined) e.placeholder=tr(key);
+  });
+
+  const esBtn=$('startLangEs'), caBtn=$('startLangCa');
+  if(esBtn) esBtn.classList.toggle('active',v==='es');
+  if(caBtn) caBtn.classList.toggle('active',v==='ca');
+
+  if($('langChip')) $('langChip').textContent=v==='es'?'CA':'ES';
+
+  // Re-render every visible dynamic area in the chosen language.
+  if(st && st.sit){
+    render();
+    if(st.phase==='discard'){
+      renderDiscard();
+      if($('flow')) $('flow').innerHTML=`<span class="hint">${tr('discardFlow')}</span>`;
+    }
+    // If a final report is visible, rebuild it in the selected language.
+    if(st.phase==='end' && $('overlay')?.classList.contains('show')) endGame();
+  }
+}
+function toggleLang(){ setLang((window.currentGameLanguage||'es')==='es'?'ca':'es'); }
+window.setLang=setLang;
+window.toggleLang=toggleLang;
+function toggleTheme(){theme=theme==='light'?'dark':'light';document.body.classList.toggle('dark',theme==='dark')}
+function setMode(m){gameMode=m;$('modeNormal').classList.toggle('on',m==='normal');$('modeChallenge').classList.toggle('on',m==='challenge')}
+function kind(k){return {primary:tr('primary'),secondary:tr('secondary'),tertiary:tr('tertiary'),protector:tr('protector')}[k]}
+function freshPacks(){let d=[];for(let c=1;c<=2;c++)pack.forEach(p=>d.push({...p,uid:p.id+'_'+c}));return shuffle(d)}
+function startGame(){MAX=+$('roundCount').value;const name=$('studentName').value.trim()|| (lang==='es'?'Alumno/a':'Alumne/a');const group=$('studentGroup').value.trim();$('startScreen').classList.add('hidden');$('gameScreen').classList.remove('hidden');st={round:1,total:0,history:[],name,group,mode:gameMode,pDeck:shuffle(products),pDiscard:[],cDeck:freshPacks(),cDiscard:[],pHand:[],cHand:[],prod:null,sel:[],sit:null,usedSit:[],discard:new Set,discardProd:false,phase:'play',breakdown:{needs:0,sit:0,chain:0,waste:0,eff:0},achievements:[]};refillProducts();refillCards();drawSit();$('maxScore').textContent=MAX*8;$('playerLabel').textContent=name+(group?' · '+group:'');$('modeLabel').textContent=gameMode==='normal'?tr('normal'):tr('challenge');render()}
+function refillProducts(){while(st.pHand.length<2){if(!st.pDeck.length){st.pDeck=shuffle(st.pDiscard);st.pDiscard=[]}if(!st.pDeck.length)break;st.pHand.push(st.pDeck.pop())}}
+function refillCards(){while(st.cHand.length<10){if(!st.cDeck.length){st.cDeck=shuffle(st.cDiscard);st.cDiscard=[]}if(!st.cDeck.length)break;st.cHand.push(st.cDeck.pop())}}
+function drawSit(){let a=situations.filter(s=>!st.usedSit.includes(s.id));if(!a.length){st.usedSit=[];a=[...situations]}st.sit=a[Math.floor(Math.random()*a.length)];st.usedSit.push(st.sit.id)}
+function render(){$('round').textContent=st.round+'/'+MAX;$('score').textContent=st.total;$('sIcon').textContent=st.sit.icon;$('sTitle').textContent=tx(st.sit.title);$('sDesc').textContent=tx(st.sit.desc);$('modeLabel').textContent=st.mode==='normal'?tr('normal'):tr('challenge');renderProducts();renderCards();renderFlow()}
+function renderProducts(){$('products').innerHTML='';st.pHand.forEach(p=>{let d=document.createElement('div');d.className='product'+(st.prod?.id===p.id?' selected':'');d.onclick=()=>{if(st.phase==='play'){st.prod=p;renderProducts();renderFlow()}};let needs=st.mode==='normal'?`<div class="needs">${p.needs.map(n=>`<span class="need">${tx(NEEDS[n])}</span>`).join('')}</div>`:`<div class="challengeBadge">🔒 ${tr('challengeHidden')}</div>`;d.innerHTML=`<div class="picon">${p.icon}</div><div><h4>${tx(p.name)}</h4>${needs}</div>`;$('products').appendChild(d)})}
+function renderCards(){$('cards').innerHTML='';st.cHand.forEach(c=>{let i=st.sel.findIndex(x=>x.uid===c.uid),d=document.createElement('div');d.className='card'+(i>=0?' selected':'');if(i>=0)d.dataset.order=i+1;d.onclick=()=>toggle(c.uid);let features=st.mode==='normal'?`<div class="features">${c.tags.slice(0,4).map(t=>`<span class="feature">${tx(PACK_FEATURES[t]||NEEDS[t]||bi(t,t))}</span>`).join('')}</div>`:'';d.innerHTML=`<div class="cicon">${c.icon}</div><h4>${tx(c.name)}</h4>${features}<span class="kind ${c.kind}k">${kind(c.kind)}</span>`;$('cards').appendChild(d)})}
+function toggle(uid){if(st.phase!=='play')return;let i=st.sel.findIndex(x=>x.uid===uid);i>=0?st.sel.splice(i,1):st.sel.push(st.cHand.find(x=>x.uid===uid));renderCards();renderFlow()}
+function renderFlow(){let e=$('flow');e.innerHTML='';if(!st.prod){e.innerHTML=`<span class="hint">${tr('flowHint')}</span>`;return}let p=document.createElement('span');p.className='item prod';p.textContent=st.prod.icon+' '+tx(st.prod.name);e.appendChild(p);st.sel.forEach(c=>{let a=document.createElement('span');a.className='arrow';a.textContent='→';e.appendChild(a);let x=document.createElement('span');x.className='item';x.textContent=c.icon+' '+tx(c.name);x.onclick=()=>toggle(c.uid);e.appendChild(x)})}
+function clearSelection(){if(st.phase==='play'){st.sel=[];renderCards();renderFlow()}}
+function tags(cards){let s=new Set;cards.forEach(c=>c.tags.forEach(t=>s.add(t)));return s}
+function sitScore(s,t,cards){let m=s.req.filter(x=>t.has(x)).length,sc=s.req.length===1?(m?2:0):(m===s.req.length?2:m?1:0),cost=cards.reduce((a,c)=>a+c.cost,0);if(s.custom==='eco'){if(cards.some(c=>c.tags.includes('plastic')))sc=Math.min(sc,1);if(!cards.some(c=>c.tags.includes('plastic'))&&cards.some(c=>c.tags.includes('recyclable')))sc=2}if(s.custom==='budget')sc=cost<=4?2:cost<=7?1:0;if(s.custom==='compact')sc=t.has('compact')&&cards.length<=3?2:(t.has('compact')||cards.length<=2?1:0);if(s.custom==='minimal')sc=cards.length<=2?2:cards.length<=3?1:0;if(s.custom==='quick')sc=t.has('quick')&&cards.length<=3?2:(t.has('quick')||cards.length<=2?1:0);return sc}
+function chain(cards){let l=cards.filter(c=>c.level>0).map(c=>c.level);for(let i=1;i<l.length;i++)if(l[i]<l[i-1])return 0;return 1}
+function waste(prod,s,cards){let rel=new Set([...prod.needs,...s.req,'proteccion','closed','orden','agrupacion','estabilidad','apilable','presentacion','compact','reusable','quick','recyclable']),bad=0;cards.forEach(c=>{if(!c.tags.some(t=>rel.has(t)))bad++});return bad===0&&cards.length<=5?1:0}
+function efficiency(cards,ns,ss){return ((ns>=2&&ss>=1&&cards.length<=3)||(ns===3&&ss===2&&cards.length<=4))?1:0}
+function reaction(total,ns,ss,wa,ef,cards,prod,sit){const many=cards.length>=6, veryFew=cards.length<=2, palette={es:{great:['🎯 ¡Pedido muy bien resuelto!','📦 Esto sí viajaría con tranquilidad.','👌 Buena cabeza de almacén: cada cosa tiene su función.','🚚 Logística fina: protegido y sin exagerar.'],mid:['🙂 Bastante bien, pero todavía puedes afinarlo.','🧐 Funciona… aunque hay margen para hacerlo más limpio.','📦 Pedido aceptable. Revisa un detalle y subiría mucho.'],low:['😬 Yo no cerraría todavía esa caja.','🤔 Algo no termina de encajar en este pedido.','🫣 Ese producto está pidiendo un poco más de cariño.'],over:['🏗️ Sobreembalaje extremo: protegido sí… quizá demasiado.','🪆 Has hecho una muñeca rusa de embalajes. ¿Todo era necesario?'],minimal:['✨ Pocas cartas, mucha lógica. Muy eficiente.','🎯 Solución compacta y con sentido.']},ca:{great:['🎯 Comanda molt ben resolta!','📦 Això sí que viatjaria amb tranquil·litat.','👌 Bona lògica de magatzem: cada element té una funció.','🚚 Logística fina: protegit i sense exagerar.'],mid:['🙂 Bastant bé, però encara ho pots afinar.','🧐 Funciona… encara que es pot fer més net.','📦 Comanda acceptable. Revisa un detall i pujaria molt.'],low:['😬 Jo encara no tancaria aquesta capsa.','🤔 Alguna cosa no acaba d’encaixar en aquesta comanda.','🫣 Aquest producte demana una mica més de cura.'],over:['🏗️ Sobreembalatge extrem: protegit sí… potser massa.','🪆 Has fet una nina russa d’embalatges. Tot era necessari?'],minimal:['✨ Poques cartes, molta lògica. Molt eficient.','🎯 Solució compacta i amb sentit.']}}[lang];let arr=many?palette.over:(ef&&veryFew?palette.minimal:(total>=7?palette.great:total>=5?palette.mid:palette.low));return arr[Math.floor(Math.random()*arr.length)]}
+function feedbackText(ns,ss,ch,wa,ef,missing){let fb=[];if(ns===3)fb.push(['good',lang==='es'?'Has cubierto las tres necesidades principales del producto.':'Has cobert les tres necessitats principals del producte.']);else if(ns===2)fb.push(['warn',(lang==='es'?'Has cubierto 2 de 3 necesidades. Falta: ':'Has cobert 2 de 3 necessitats. Falta: ')+missing.join(', ')+'.']);else fb.push(['bad',(lang==='es'?'La protección del producto es insuficiente. Faltan: ':'La protecció del producte és insuficient. Falten: ')+missing.join(', ')+'.']);if(ss===2)fb.push(['good',lang==='es'?'La combinación se adapta muy bien a la situación.':'La combinació s’adapta molt bé a la situació.']);else if(ss===1)fb.push(['warn',lang==='es'?'La situación está resuelta solo parcialmente.':'La situació està resolta només parcialment.']);else fb.push(['bad',lang==='es'?'La combinación apenas responde a la situación especial.':'La combinació gairebé no respon a la situació especial.']);if(!ch)fb.push(['warn',lang==='es'?'Revisa el orden de primario, secundario y terciario.':'Revisa l’ordre de primari, secundari i terciari.']);if(!wa)fb.push(['warn',lang==='es'?'Hay alguna carta que aporta poco o has utilizado demasiados elementos.':'Hi ha alguna carta que aporta poc o has utilitzat massa elements.']);if(ef)fb.push(['good',lang==='es'?'Solución eficiente: resuelves mucho con pocas cartas.':'Solució eficient: resols molt amb poques cartes.']);return fb}
+function achievementFor(total,cards,sit,ef){if(total===8&&cards.length<=2)return bi('Minimalista: 8/8 con solo dos cartas.','Minimalista: 8/8 amb només dues cartes.');if(total===8)return bi('Pedido perfecto: máxima puntuación.','Comanda perfecta: puntuació màxima.');if(sit.id==='eco'&&total>=7)return bi('Ecoembalador: gran solución con criterio ambiental.','Ecoembalador: gran solució amb criteri ambiental.');if(sit.id==='golpes'&&total>=7)return bi('A prueba de golpes.','A prova de cops.');if(cards.length>=6&&total<=5)return bi('¿Era necesario? Has usado una pequeña fortaleza de embalajes.','Era necessari? Has utilitzat una petita fortalesa d’embalatges.');return null}
+function evaluateRound(){if(!st.prod){alert(tr('needChooseProduct'));return}if(!st.sel.length){alert(tr('needChooseCard'));return}finishEvaluation()}
+function finishEvaluation(){let t=tags(st.sel),ns=st.prod.needs.filter(n=>t.has(n)).length,ss=sitScore(st.sit,t,st.sel),ch=chain(st.sel),wa=waste(st.prod,st.sit,st.sel),ef=efficiency(st.sel,ns,ss),total=ns+ss+ch+wa+ef,missing=st.prod.needs.filter(n=>!t.has(n)).map(n=>tx(NEEDS[n])),fb=feedbackText(ns,ss,ch,wa,ef,missing),react=reaction(total,ns,ss,wa,ef,st.sel,st.prod,st.sit),ach=achievementFor(total,st.sel,st.sit,ef);st.total+=total;st.breakdown.needs+=ns;st.breakdown.sit+=ss;st.breakdown.chain+=ch;st.breakdown.waste+=wa;st.breakdown.eff+=ef;if(ach)st.achievements.push(tx(ach));st.history.push({r:st.round,p:tx(st.prod.name),s:tx(st.sit.title),total,ns,ss,ch,wa,ef,cards:st.sel.map(c=>tx(c.name)).join(' → ')});$('score').textContent=st.total;let verdict=total>=7?(lang==='es'?'¡Excelente solución!':'Solució excel·lent!'):total>=5?(lang==='es'?'Buena solución':'Bona solució'):total>=3?(lang==='es'?'Solución mejorable':'Solució millorable'):(lang==='es'?'Hay que replantearlo':'Cal replantejar-ho');$('modal').innerHTML=`<div class="head"><div><div class="eyebrow">${tr('result')}</div><h2>${verdict}</h2><div class="sub">${tx(st.prod.name)} · ${tx(st.sit.title)}</div></div><div class="big">${total}/8</div></div><div class="reaction">${react}</div><div class="break"><div class="cell"><b>${ns}/3</b><span>${tr('product').toUpperCase()}</span></div><div class="cell"><b>${ss}/2</b><span>${tr('situation').toUpperCase()}</span></div><div class="cell"><b>${ch}/1</b><span>${tr('order').toUpperCase()}</span></div><div class="cell"><b>${wa}/1</b><span>${tr('noExtras').toUpperCase()}</span></div><div class="cell"><b>${ef}/1</b><span>${tr('efficiency').toUpperCase()}</span></div></div>${fb.map(x=>`<div class="fb ${x[0]}">${x[1]}</div>`).join('')}${ach?`<div class="achievement">🏅 ${tr('achievement')}: ${tx(ach)}</div>`:''}<div class="actions"><button class="btn primary" onclick="finishRound()">${tr('continue')}</button></div>`;$('overlay').classList.add('show');st.phase='result'}
+function finishRound(){$('overlay').classList.remove('show');let pid=st.prod.id;st.pHand=st.pHand.filter(p=>p.id!==pid);st.pDiscard.push(st.prod);let used=new Set(st.sel.map(c=>c.uid));st.cHand=st.cHand.filter(c=>!used.has(c.uid));st.sel.forEach(c=>st.cDiscard.push(c));st.prod=null;st.sel=[];st.phase='discard';st.discard=new Set;st.discardProd=false;$('flow').innerHTML=`<span class="hint">${tr('discardFlow')}</span>`;renderDiscard();$('discard').classList.add('show')}
+function renderDiscard(){$('remainProduct').innerHTML='';if(st.pHand.length){let p=st.pHand[0],d=document.createElement('div');d.className='remainProduct'+(st.discardProd?' on':'');d.innerHTML=`${p.icon} <b>${tx(p.name)}</b> · ${st.discardProd?(lang==='es'?'se descartará':'es descartarà'):(lang==='es'?'pulsa para descartar':'prem per descartar')}`;d.onclick=()=>{st.discardProd=!st.discardProd;renderDiscard()};$('remainProduct').appendChild(d)}$('discardCards').innerHTML='';st.cHand.forEach(c=>{let d=document.createElement('div');d.className='card'+(st.discard.has(c.uid)?' on':'');d.onclick=()=>{if(st.discard.has(c.uid))st.discard.delete(c.uid);else if(st.discard.size<3)st.discard.add(c.uid);else alert(tr('discardMax'));renderDiscard()};let features=st.mode==='normal'?`<div class="features">${c.tags.slice(0,4).map(t=>`<span class="feature">${tx(PACK_FEATURES[t]||NEEDS[t]||bi(t,t))}</span>`).join('')}</div>`:'';d.innerHTML=`<div class="cicon">${c.icon}</div><h4>${tx(c.name)}</h4>${features}<span class="kind ${c.kind}k">${kind(c.kind)}</span>`;$('discardCards').appendChild(d)})}
+function nextRound(){if(st.discardProd&&st.pHand.length){st.pDiscard.push(...st.pHand);st.pHand=[]}let keep=[];st.cHand.forEach(c=>st.discard.has(c.uid)?st.cDiscard.push(c):keep.push(c));st.cHand=keep;if(st.round>=MAX){endGame();return}st.round++;st.phase='play';refillProducts();refillCards();drawSit();$('discard').classList.remove('show');render()}
+function reportComments(){const b=st.breakdown,max={needs:MAX*3,sit:MAX*2,chain:MAX,waste:MAX,eff:MAX};let scores=[['needs',b.needs/max.needs],['sit',b.sit/max.sit],['chain',b.chain/max.chain],['waste',b.waste/max.waste],['eff',b.eff/max.eff]].sort((a,b)=>b[1]-a[1]);const names={es:{needs:'protección de las necesidades del producto',sit:'adaptación a situaciones',chain:'orden lógico de los niveles de envase',waste:'selección sin elementos innecesarios',eff:'eficiencia de las soluciones'},ca:{needs:'protecció de les necessitats del producte',sit:'adaptació a situacions',chain:'ordre lògic dels nivells d’envàs',waste:'selecció sense elements innecessaris',eff:'eficiència de les solucions'}}[lang];return {good:scores.slice(0,2).map(x=>(lang==='es'?'Buen rendimiento en ':'Bon rendiment en ')+names[x[0]]+'.'),bad:scores.slice(-2).reverse().map(x=>(lang==='es'?'Conviene mejorar ':'Convé millorar ')+names[x[0]]+'.')}}
+function endGame(){st.phase='end';$('discard').classList.remove('show');let pct=Math.round(st.total/(MAX*8)*100),comments=reportComments(),msg=pct>=85?(lang==='es'?'Dominio excelente de las decisiones de envasado y embalaje.':'Domini excel·lent de les decisions d’envasament i embalatge.'):pct>=65?(lang==='es'?'Buen criterio general. Algunas decisiones todavía pueden optimizarse.':'Bon criteri general. Algunes decisions encara es poden optimitzar.'):pct>=45?(lang==='es'?'Has entendido parte de la lógica, pero conviene revisar protección y selección de materiales.':'Has entès part de la lògica, però convé revisar la protecció i la selecció de materials.'):(lang==='es'?'Conviene repetir la actividad y fijarse más en las necesidades de cada producto.':'Convé repetir l’activitat i fixar-se més en les necessitats de cada producte.');let b=st.breakdown;$('modal').innerHTML=`<div class="report"><div class="reportHeader"><div style="font-size:52px">🏆</div><h2>${tr('gameOver')}</h2><div class="score">${st.total} / ${MAX*8}</div><div class="sub">${pct}% · ${msg}</div></div><div class="reportGrid"><div class="reportBox"><b>${b.needs}/${MAX*3}</b><span>${tr('product').toUpperCase()}</span></div><div class="reportBox"><b>${b.sit}/${MAX*2}</b><span>${tr('situation').toUpperCase()}</span></div><div class="reportBox"><b>${b.chain}/${MAX}</b><span>${tr('order').toUpperCase()}</span></div><div class="reportBox"><b>${b.waste}/${MAX}</b><span>${tr('noExtras').toUpperCase()}</span></div><div class="reportBox"><b>${b.eff}/${MAX}</b><span>${tr('efficiency').toUpperCase()}</span></div></div><div class="reportText"><div class="reportPanel"><h4>✅ ${tr('strengths')}</h4><ul>${comments.good.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="reportPanel"><h4>🔧 ${tr('improve')}</h4><ul>${comments.bad.map(x=>`<li>${x}</li>`).join('')}</ul></div></div><table><thead><tr><th>${tr('round')}</th><th>${tr('product')}</th><th>${tr('situation')}</th><th>${tr('points')}</th></tr></thead><tbody>${st.history.map(h=>`<tr><td>${h.r}</td><td>${h.p}</td><td>${h.s}</td><td><b>${h.total}/8</b></td></tr>`).join('')}</tbody></table><div class="actions"><button class="btn secondary" onclick="openPrintableReport()">🖨️ ${tr('openPrintable')}</button><button class="btn secondary" onclick="printGameReport()">⬇️ ${tr('downloadPdf')}</button><button class="btn secondary" onclick="backToStart()">↩ ${tr('backStart')}</button><button class="btn primary" onclick="playAgain()">${tr('playAgain')}</button></div></div>`;$('overlay').classList.add('show')}
+function buildPrintReport(){let b=st.breakdown,comments=reportComments(),date=new Date().toLocaleDateString(lang==='es'?'es-ES':'ca-ES');$('printReport').innerHTML=`<h1>📦 ${tr('report')} · ${tr('title')}</h1><p><b>${tr('studentReport')}:</b> ${escapeHtml(st.name)} &nbsp; <b>${tr('groupReport')}:</b> ${escapeHtml(st.group||'—')} &nbsp; <b>${tr('modeReport')}:</b> ${st.mode==='normal'?tr('normal'):tr('challenge')} &nbsp; <b>${tr('dateReport')}:</b> ${date}</p><h2>${tr('scoreReport')}: ${st.total}/${MAX*8} (${Math.round(st.total/(MAX*8)*100)}%)</h2><div class="summary"><div class="box"><b>${b.needs}/${MAX*3}</b>${tr('product')}</div><div class="box"><b>${b.sit}/${MAX*2}</b>${tr('situation')}</div><div class="box"><b>${b.chain}/${MAX}</b>${tr('order')}</div><div class="box"><b>${b.waste}/${MAX}</b>${tr('noExtras')}</div><div class="box"><b>${b.eff}/${MAX}</b>${tr('efficiency')}</div></div><div class="notes"><div><h3>${tr('strengths')}</h3><ul>${comments.good.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3>${tr('improve')}</h3><ul>${comments.bad.map(x=>`<li>${x}</li>`).join('')}</ul></div></div><h3>${tr('history')}</h3><table><thead><tr><th>${tr('round')}</th><th>${tr('product')}</th><th>${tr('situation')}</th><th>${tr('points')}</th><th>${lang==='es'?'Combinación':'Combinació'}</th></tr></thead><tbody>${st.history.map(h=>`<tr><td>${h.r}</td><td>${h.p}</td><td>${h.s}</td><td>${h.total}/8</td><td>${h.cards}</td></tr>`).join('')}</tbody></table><p style="margin-top:8mm;font-size:9pt">${lang==='es'?'Actividad de aplicación práctica de los contenidos de envasado y embalaje del módulo Operaciones de Magatzem.':'Activitat d’aplicació pràctica dels continguts d’envasament i embalatge del mòdul Operacions de Magatzem.'}</p>`}
+
+
+/* Printing via a real new tab, independent of the Google Sites iframe. */
+function openPrintableReport(){
+  // Must happen synchronously in the button's click handler to avoid popup blocking.
+  let reportWindow=null;
+  try{reportWindow=window.open('about:blank','_blank');}catch(err){console.warn('Opening print tab not permitted',err)}
+  if(!reportWindow){
+    // Show a visible fallback instead of silently failing when Sites blocks a popup.
+    const old=document.getElementById('pdfExportHelp');if(old)old.remove();
+    const help=document.createElement('div');help.id='pdfExportHelp';help.className='pdfExportHelp';
+    help.textContent=lang==='ca'?'El navegador ha blocat la pestanya de l’informe. Permet les finestres emergents per a Google Sites o prova «Baixar PDF».':'El navegador ha bloqueado la pestaña del informe. Permite las ventanas emergentes de Google Sites o prueba «Descargar PDF».';
+    const report=$('modal').querySelector('.report');if(report)report.appendChild(help);
+    return;
+  }
+  try{
+    buildPrintReport();
+    const reportHtml=$('printReport').innerHTML;
+    const heading=lang==='ca'?'Informe de partida · Munta l’embalatge':'Informe de partida · Monta el embalaje';
+    const printButton=lang==='ca'?'Imprimir / Desar com a PDF':'Imprimir / Guardar como PDF';
+    const intro=lang==='ca'?'A la destinació, selecciona «Desar com a PDF».':'En el destino, selecciona «Guardar como PDF».';
+    const newDoc=`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${heading}</title>
+<style>
+  @page{size:A4;margin:15mm 14mm}
+  *{box-sizing:border-box}
+  body{font:12px/1.48 Arial,Helvetica,sans-serif;background:#f2f4f8;color:#182341;margin:0}
+  .tools{max-width:950px;margin:18px auto 12px;padding:15px 18px;background:#eaf1fc;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+  .tools button{border:0;border-radius:9px;padding:11px 20px;background:#15275b;color:white;font:700 13px Arial;cursor:pointer}
+  .paper{max-width:950px;margin:0 auto 30px;padding:34px 42px;background:white;box-shadow:0 8px 24px #0002}
+  h1{font-size:23px;color:#12204e;margin:0 0 15px}
+  h2{font-size:20px;color:#12204e;margin:14px 0}
+  h3{color:#12204e;margin:16px 0 9px}
+  p{margin:8px 0;overflow-wrap:anywhere}
+  .summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:16px 0}
+  .box{padding:12px 8px;text-align:center;background:#ecf3fb;border:1px solid #cddbec;border-radius:8px;font-size:11px;break-inside:avoid}
+  .box b{font-size:19px;display:block;color:#12204e}
+  .notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+  .notes>div{background:#f7f9fc;border:1px solid #e1e7f0;padding:8px 13px;border-radius:8px;break-inside:avoid}
+  .notes ul{padding-left:20px;margin:7px 0}
+  table{width:100%;border-collapse:collapse;font-size:11px;margin:10px 0}
+  th{background:#14254d;color:#fff;text-align:left;font-size:10px}
+  td,th{padding:7px;border:1px solid #e1e5ed;vertical-align:top;overflow-wrap:anywhere}
+  tbody tr:nth-child(even){background:#f5f7fb}
+  tr{break-inside:avoid}
+  @media print{body{background:#fff}.tools{display:none!important}.paper{max-width:none;padding:0;margin:0;box-shadow:none}.box,.notes>div,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<div class="tools"><span>${intro}</span><button onclick="window.print()">${printButton}</button></div>
+<main class="paper">${reportHtml}</main>
+</body></html>`;
+    reportWindow.document.open();
+    reportWindow.document.write(newDoc);
+    reportWindow.document.close();
+    reportWindow.focus();
+    // Attempt to open the print dialog; the visible print button remains usable.
+    try{reportWindow.print();}catch(err){console.warn('Automatic print dialog unavailable; button remains usable.',err)}
+  }catch(err){
+    console.error('Error preparing printable report',err);
+    try{reportWindow.document.body.textContent=lang==='ca'?'No s’ha pogut preparar l’informe.':'No se ha podido preparar el informe.';}catch(e){}
+  }
+}
+
+/* Offline PDF export - no external libraries, print dialog or network required. */
+function createGamePdf(){
+  const W=595.28,H=841.89, M=42;
+  const navy='#14234f',orange='#f1bb5e',pale='#f2f6fa',ink='#25304e',gray='#626c7d',line='#d7e0ea',white='#ffffff';
+  const copy=lang==='ca'?{
+    report:'INFORME DE PARTIDA', title:'MUNTA L’EMBALATGE',student:'Alumne/a',group:'Grup',mode:'Mode',date:'Data',
+    score:'PUNTUACIÓ FINAL', product:'PRODUCTE', situation:'SITUACIÓ',order:'ORDRE',waste:'SENSE SOBRANTS',eff:'EFICIÈNCIA',
+    strengths:'PUNTS FORTS',improve:'A MILLORAR',history:'HISTORIAL DE RONDES',round:'Ronda',cards:'Combinació',points:'Punts',
+    summary:'Activitat pràctica d’envasament i embalatge · Mòdul d’Operacions de Magatzem', normal:'Normal',challenge:'Repte'
+  }:{
+    report:'INFORME DE PARTIDA', title:'MONTA EL EMBALAJE',student:'Alumno/a',group:'Grupo',mode:'Modo',date:'Fecha',
+    score:'PUNTUACIÓN FINAL',product:'PRODUCTO',situation:'SITUACIÓN',order:'ORDEN',waste:'SIN SOBRAS',eff:'EFICIENCIA',
+    strengths:'PUNTOS FUERTES',improve:'A MEJORAR',history:'HISTORIAL DE RONDAS',round:'Ronda',cards:'Combinación',points:'Puntos',
+    summary:'Actividad práctica de envasado y embalaje · Módulo de Operaciones de Magatzem',normal:'Normal',challenge:'Reto'
+  };
+  function rgb(c){let a=c.replace('#','');return [0,2,4].map(k=>(parseInt(a.slice(k,k+2),16)/255).toFixed(3)).join(' ')}
+  function cp(s){return String(s??'').replace(/[→➜⇒]/g,' > ').replace(/[\r\n\t]+/g,' ').replace(/[—–]/g,'-').replace(/\u2026/g,'...')
+    .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g,'').replace(/[\u2600-\u27BF]/g,'')}
+  function pdfEsc(s){return cp(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')}
+  function fitWords(s,maxWidth,sz,bold=false){
+    const max=Math.max(6,Math.floor(maxWidth/(sz*(bold?.55:.50))));const chunks=[];
+    for(let para of String(s).split(/\n/)){
+      const words=cp(para).split(/\s+/);let cur='';
+      for(const word of words){if(!word)continue;if((cur+' '+word).trim().length<=max){cur=(cur+' '+word).trim();}
+        else{if(cur)chunks.push(cur);cur=word;while(cur.length>max){chunks.push(cur.slice(0,max));cur=cur.slice(max)}}}
+      if(cur)chunks.push(cur); else if(!words.length)chunks.push('');
+    }
+    return chunks.length?chunks:[''];
+  }
+  const pages=[];
+  function newPage(){const p={ops:[]};pages.push(p);return p}
+  function rect(p,x,y,w,h,color,stroke){let q=p.ops;q.push(`${rgb(color)} rg`);if(stroke)q.push(`${rgb(stroke)} RG 0.7 w`);q.push(`${x.toFixed(2)} ${(H-y-h).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re ${stroke?'B':'f'}`)}
+  function strokeLine(p,x,y,x2,y2,color,width=.7){p.ops.push(`${rgb(color)} RG ${width} w ${x.toFixed(2)} ${(H-y).toFixed(2)} m ${x2.toFixed(2)} ${(H-y2).toFixed(2)} l S`)}
+  function text(p,s,x,y,size=10,color=ink,bold=false){p.ops.push(`${rgb(color)} rg BT /${bold?'F2':'F1'} ${size} Tf 1 0 0 1 ${x.toFixed(2)} ${(H-y-size).toFixed(2)} Tm (${pdfEsc(s)}) Tj ET`)}
+  function wrapText(p,s,x,y,w,size=10,color=ink,bold=false,leading=size*1.32){const arr=fitWords(s,w,size,bold);arr.forEach((str,i)=>text(p,str,x,y+i*leading,size,color,bold));return arr.length*leading}
+  function pageBase(p){
+    rect(p,0,0,W,91,navy);rect(p,M,19,48,48,orange);
+    text(p,'M',M+13,24,28,navy,true);text(p,copy.report,104,23,21,white,true);
+    text(p,copy.title+' · MAGATZEM',104,57,9,'#ebedf5');
+  }
+  let p=newPage();pageBase(p);
+  const date=new Date().toLocaleDateString(lang==='ca'?'ca-ES':'es-ES');
+  text(p,copy.student,M,108,9,gray,true);wrapText(p,st.name||'-',M,122,238,12,ink,true,14);
+  text(p,copy.group,307,108,9,gray,true);wrapText(p,st.group||'-',307,122,115,11,ink,true,13);
+  text(p,copy.mode,431,108,9,gray,true);text(p,st.mode==='normal'?copy.normal:copy.challenge,431,122,10,ink,true);
+  text(p,copy.date,M,150,9,gray,true);text(p,date,M,164,11,ink);
+  rect(p,M,190,W-M*2,73,'#fff1d5');rect(p,M,190,7,73,orange);
+  text(p,copy.score,M+23,206,10,navy,true);
+  text(p,`${st.total} / ${MAX*8}`,M+23,224,25,navy,true);
+  const pct=Math.round(100*st.total/(MAX*8));text(p,pct+' %',W-140,211,23,navy,true);
+  const b=st.breakdown;const scoreCells=[
+    [copy.product,`${b.needs}/${MAX*3}`],[copy.situation,`${b.sit}/${MAX*2}`],[copy.order,`${b.chain}/${MAX}`],
+    [copy.waste,`${b.waste}/${MAX}`],[copy.eff,`${b.eff}/${MAX}`]
+  ];
+  const sw=(W-2*M-4*8)/5;
+  scoreCells.forEach(([lab,val],i)=>{let x=M+i*(sw+8);rect(p,x,278,sw,66,pale,line);text(p,val,x+12,289,18,navy,true);wrapText(p,lab,x+10,319,sw-14,7.5,gray,true,10)});
+  const comments=reportComments(), boxW=(W-2*M-12)/2;
+  rect(p,M,364,boxW,120,pale,line);rect(p,M+boxW+12,364,boxW,120,pale,line);
+  text(p,copy.strengths,M+12,375,10,navy,true);text(p,copy.improve,M+boxW+24,375,10,navy,true);
+  function notes(entries,x){let ny=397;for(const e of entries){const used=wrapText(p,'• '+e,x,ny,boxW-25,9,ink,false,11.8);ny+=used+7}}
+  notes(comments.good,M+12);notes(comments.bad,M+boxW+24);
+  let y=510;
+  function historyTitle(p,y){text(p,copy.history,M,y,13,navy,true);return y+27}
+  const col=[34,122,115,44,W-M*2-34-122-115-44], xs=[M];for(let i=0;i<col.length;i++)xs.push(xs[i]+col[i]);
+  function tableHead(p,y){rect(p,M,y,W-2*M,29,navy);const labels=[copy.round,copy.product,copy.situation,copy.points,copy.cards];
+    labels.forEach((label,i)=>text(p,label,xs[i]+5,y+8,8.2,white,true));return y+29}
+  y=tableHead(p,historyTitle(p,y));
+  for(const item of st.history){
+    const values=[String(item.r),item.p,item.s,`${item.total}/8`,item.cards];
+    const lens=values.map((str,i)=>fitWords(str,col[i]-10,8.4,i===0||i===3));
+    const rowH=Math.max(30,Math.max(...lens.map(a=>a.length))*11+10);
+    if(y+rowH>783){p=newPage();pageBase(p);y=tableHead(p,historyTitle(p,118));}
+    if(item.r%2===0)rect(p,M,y,W-2*M,rowH,'#f7f9fb');
+    values.forEach((str,i)=>lens[i].forEach((line,j)=>text(p,line,xs[i]+5,y+5+j*11,8.4,ink,i===0||i===3)));
+    strokeLine(p,M,y+rowH,W-M,y+rowH,line,.5);y+=rowH;
+  }
+  if(y+65>783){p=newPage();pageBase(p);y=121;}
+  y+=23;wrapText(p,copy.summary,M,y,W-M*2,9,gray,false,12);
+  pages.forEach((page,i)=>{strokeLine(page,M,801,W-M,801,line,.6);text(page,copy.title+' · '+copy.summary,M,808,7.7,gray);text(page,`${i+1} / ${pages.length}`,W-80,808,8,gray,true)});
+  // PDF byte serialization with WinAnsi glyph encoding for Spanish/Catalan accents.
+  function bytes(s){const map={0x20ac:0x80,0x201a:0x82,0x0192:0x83,0x201e:0x84,0x2026:0x85,0x2020:0x86,0x2021:0x87,0x02c6:0x88,0x2030:0x89,0x0160:0x8a,0x2039:0x8b,0x0152:0x8c,0x017d:0x8e,0x2018:0x91,0x2019:0x92,0x201c:0x93,0x201d:0x94,0x2022:0x95,0x2013:0x96,0x2014:0x97,0x02dc:0x98,0x2122:0x99,0x0161:0x9a,0x203a:0x9b,0x0153:0x9c,0x017e:0x9e,0x0178:0x9f};const arr=[];
+    for(const char of s){let k=char.codePointAt(0);if(k<=255)arr.push(k);else if(map[k])arr.push(map[k]);else arr.push(63)}return new Uint8Array(arr)}
+  function cat(parts){const len=parts.reduce((n,b)=>n+b.length,0),o=new Uint8Array(len);let pos=0;parts.forEach(b=>{o.set(b,pos);pos+=b.length});return o}
+  const objs=[];
+  objs[1]=bytes('<< /Type /Catalog /Pages 2 0 R >>');
+  objs[2]=bytes(`<< /Type /Pages /Count ${pages.length} /Kids [ ${pages.map((_,i)=>`${5+i*2} 0 R`).join(' ')} ] >>`);
+  objs[3]=bytes('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  objs[4]=bytes('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  pages.forEach((page,i)=>{const pid=5+i*2,cid=pid+1;const stream=bytes(page.ops.join('\n')+'\n');
+    objs[pid]=bytes(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${cid} 0 R >>`);
+    objs[cid]=cat([bytes(`<< /Length ${stream.length} >>\nstream\n`),stream,bytes('\nendstream')]);
+  });
+  const parts=[bytes('%PDF-1.4\n%äåöç\n')], offsets=[0];let length=parts[0].length;
+  for(let i=1;i<objs.length;i++){offsets[i]=length;const o=cat([bytes(`${i} 0 obj\n`),objs[i],bytes('\nendobj\n')]);parts.push(o);length+=o.length}
+  const xref=length;let footer=`xref\n0 ${objs.length}\n0000000000 65535 f \n`;
+  for(let i=1;i<objs.length;i++)footer+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+  footer+=`trailer\n<< /Size ${objs.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  parts.push(bytes(footer));return new Blob([cat(parts)],{type:'application/pdf'});
+}
+let lastReportPdfUrl=null;
+function printGameReport(){
+  try{
+    const blob=createGamePdf();
+    if(lastReportPdfUrl)URL.revokeObjectURL(lastReportPdfUrl);
+    lastReportPdfUrl=URL.createObjectURL(blob);
+    const safeName=String(st.name||'alumno').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'_').slice(0,45)||'alumno';
+    const filename=`Informe_Monta_el_embalaje_${safeName}.pdf`;
+    const a=document.createElement('a');a.href=lastReportPdfUrl;a.download=filename;a.style.display='none';
+    document.body.appendChild(a);a.click();a.remove();
+    // Some Sites sandbox configurations disallow downloads. Offer a second, user-initiated link.
+    const old=document.getElementById('pdfExportHelp');if(old)old.remove();
+    const help=document.createElement('div');help.id='pdfExportHelp';help.className='pdfExportHelp';
+    const info=lang==='ca'?'Si Google Sites bloqueja la baixada, prova d’obrir el PDF en una altra pestanya. Si també està bloquejat, obre el joc fora de Sites.':'Si Google Sites bloquea la descarga, prueba a abrir el PDF en otra pestaña. Si también está bloqueado, abre el juego fuera de Sites.';
+    const label=lang==='ca'?'Obrir el PDF en una altra pestanya':'Abrir el PDF en otra pestaña';
+    const span=document.createElement('span');span.textContent=info;
+    const link=document.createElement('a');link.href=lastReportPdfUrl;link.target='_blank';link.rel='noopener';link.textContent=label;
+    help.appendChild(span);help.appendChild(link);
+    const report=$('modal').querySelector('.report');if(report)report.appendChild(help);
+  }catch(error){
+    console.error('Error al crear el informe PDF',error);
+    const old=document.getElementById('pdfExportHelp');if(old)old.remove();
+    const help=document.createElement('div');help.id='pdfExportHelp';help.className='pdfExportHelp';
+    help.textContent=lang==='ca'?"No s'ha pogut generar el PDF. Obre el joc fora de Google Sites i torna a provar-ho.":'No se ha podido generar el PDF. Abre el juego fuera de Google Sites y vuelve a intentarlo.';
+    const report=$('modal').querySelector('.report');if(report)report.appendChild(help);
+  }
+}
+
+function escapeHtml(s){return String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function playAgain(){$('overlay').classList.remove('show');$('gameScreen').classList.add('hidden');$('startScreen').classList.remove('hidden');setTimeout(()=>startGame(),30)}
+function backToStart(){$('overlay').classList.remove('show');$('gameScreen').classList.add('hidden');$('startScreen').classList.remove('hidden')}
+function confirmReset(){if(confirm(tr('confirmReset'))){$('gameScreen').classList.add('hidden');$('startScreen').classList.remove('hidden')}}
+setLang('es');
+</script>
+</body>
+</html>

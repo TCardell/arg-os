@@ -1,4 +1,4 @@
-name: Verify AtC/OS
+name: Verify ARG/OS and AtC/OS
 on:
   pull_request:
   push:
@@ -14,3 +14,10 @@ jobs:
         with:
           node-version: '22'
       - run: npm run ci
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: ARG-OS-neocities
+          path: dist/
+          include-hidden-files: true
+          retention-days: 7

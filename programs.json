@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "folders": [
+    {
+      "id": "fpgb",
+      "color": "cyan",
+      "name": {
+        "ca": "FPGB · Acabats i Magatzem",
+        "es": "FPGB · Acabados y Almacén"
+      },
+      "items": [
+        {
+          "id": "repte-seguretat-acabats",
+          "kind": "app",
+          "name": {
+            "ca": "Repte de Seguretat · Acabats",
+            "es": "Reto de Seguridad · Acabados"
+          },
+          "description": {
+            "ca": "Pràctica i prova final de seguretat al taller d'acabats.",
+            "es": "Práctica y prueba final de seguridad en el taller de acabados."
+          },
+          "entry": "programs/fpgb/acabats/Repte_Seguretat_Acabats_v8_ALUMNES.html",
+          "version": "v8",
+          "glyph": "AC8",
+          "download": "programs/fpgb/acabats/Repte_Seguretat_Acabats_v8_ALUMNES.html"
+        },
+        {
+          "id": "munta-embalatge",
+          "kind": "app",
+          "name": {
+            "ca": "Munta l'embalatge",
+            "es": "Monta el embalaje"
+          },
+          "description": {
+            "ca": "Tria envasos i embalatges adequats a cada producte.",
+            "es": "Elige envases y embalajes adecuados para cada producto."
+          },
+          "entry": "programs/fpgb/magatzem/Monta_el_embalaje.html",
+          "version": "v2.6",
+          "glyph": "BOX",
+          "download": "programs/fpgb/magatzem/Monta_el_embalaje.html"
+        },
+        {
+          "id": "repte-seguretat-magatzem",
+          "kind": "app",
+          "name": {
+            "ca": "Repte de Seguretat · Magatzem",
+            "es": "Reto de Seguridad · Almacén"
+          },
+          "description": {
+            "ca": "Test de seguretat del magatzem amb pràctica i prova final.",
+            "es": "Test de seguridad en almacén con práctica y prueba final."
+          },
+          "entry": "programs/fpgb/magatzem/Repte_de_Seguretat_Magatzem.html",
+          "version": "MG1",
+          "glyph": "MG1",
+          "download": "programs/fpgb/magatzem/Repte_de_Seguretat_Magatzem.html"
+        }
+      ]
+    },
+    {
+      "id": "fpgm",
+      "color": "magenta",
+      "name": {
+        "ca": "FPGM · Atenció al client",
+        "es": "FPGM · Atención al cliente"
+      },
+      "items": [
+        {
+          "id": "atc-os",
+          "kind": "app",
+          "name": {
+            "ca": "AtC/OS · Oficina virtual",
+            "es": "AtC/OS · Oficina virtual"
+          },
+          "entry": "programs/atc-os/index.html",
+          "version": "0.9.2",
+          "glyph": "AtC",
+          "description": {
+            "ca": "Simulador d'oficina gràfica amb correu, missatgeria, telèfon i xarxes socials.",
+            "es": "Simulador de oficina gráfica con correo, mensajería, teléfono y redes sociales."
+          }
+        },
+        {
+          "id": "central-clients",
+          "kind": "app",
+          "name": {
+            "ca": "Central de Clients",
+            "es": "Central de Clientes"
+          },
+          "description": {
+            "ca": "Simulador d'atenció multicanal en una empresa gràfica.",
+            "es": "Simulador de atención multicanal en una empresa gráfica."
+          },
+          "entry": "programs/fpgm/atencio-client/Central_de_Clients.html",
+          "version": "v9",
+          "glyph": "CL9",
+          "download": "programs/fpgm/atencio-client/Central_de_Clients.html"
+        },
+        {
+          "id": "oficina-reclamaciones",
+          "kind": "app",
+          "name": {
+            "ca": "Oficina de Reclamacions",
+            "es": "Oficina de Reclamaciones"
+          },
+          "description": {
+            "ca": "Simulador de gestió de reclamacions en arts gràfiques.",
+            "es": "Simulador de gestión de reclamaciones en artes gráficas."
+          },
+          "entry": "programs/fpgm/atencio-client/Oficina_de_Reclamaciones.html",
+          "version": "1.0",
+          "glyph": "REC",
+          "download": "programs/fpgm/atencio-client/Oficina_de_Reclamaciones.html"
+        },
+        {
+          "id": "oficina-reclamaciones-caos",
+          "kind": "app",
+          "name": {
+            "ca": "Oficina de Reclamacions · CAOS",
+            "es": "Oficina de Reclamaciones · CAOS"
+          },
+          "description": {
+            "ca": "Expansió de documentació, burocràcia i incidències.",
+            "es": "Expansión de documentación, burocracia e incidencias."
+          },
+          "entry": "programs/fpgm/atencio-client/Oficina_de_Reclamaciones_CAOS.html",
+          "glyph": "CAO",
+          "download": "programs/fpgm/atencio-client/Oficina_de_Reclamaciones_CAOS.html"
+        },
+        {
+          "id": "prisma",
+          "kind": "app",
+          "name": {
+            "ca": "PRISMA · Pressuposts gràfics",
+            "es": "PRISMA · Presupuestos gráficos"
+          },
+          "description": {
+            "ca": "Simula pressuposts, materials, costos i assessorament.",
+            "es": "Simula presupuestos, materiales, costes y asesoramiento."
+          },
+          "entry": "programs/fpgm/atencio-client/PRISMA.html",
+          "version": "2.6",
+          "glyph": "PRI",
+          "download": "programs/fpgm/atencio-client/PRISMA.html"
+        },
+        {
+          "id": "triada",
+          "kind": "app",
+          "name": {
+            "ca": "TRIADA · Decisions gràfiques",
+            "es": "TRIADA · Decisiones gráficas"
+          },
+          "description": {
+            "ca": "Explora l'equilibri entre qualitat, cost i termini.",
+            "es": "Explora el equilibrio entre calidad, coste y plazo."
+          },
+          "entry": "programs/fpgm/atencio-client/TRIADA.html",
+          "glyph": "TRI",
+          "download": "programs/fpgm/atencio-client/TRIADA.html"
+        }
+      ]
+    },
+    {
+      "id": "serigrafia",
+      "color": "yellow",
+      "name": {
+        "ca": "Certificat Professional en Serigrafia",
+        "es": "Certificado Profesional en Serigrafía"
+      },
+      "items": []
+    },
+    {
+      "id": "altres",
+      "color": "lavender",
+      "name": {
+        "ca": "Altres / Informació",
+        "es": "Otros / Información"
+      },
+      "items": [
+        {
+          "id": "sisfq",
+          "kind": "app",
+          "name": {
+            "ca": "SISFQ · Estudi visual",
+            "es": "SISFQ · Estudio visual"
+          },
+          "description": {
+            "ca": "Qüestionaris ràpids per memoritzar noms a partir d'imatges.",
+            "es": "Cuestionarios rápidos para memorizar nombres a partir de imágenes."
+          },
+          "entry": "programs/altres/SISFQ.html",
+          "version": "TC/HQ",
+          "glyph": "SFQ",
+          "download": "programs/altres/SISFQ.html"
+        }
+      ]
+    }
+  ]
+}
