@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="color-scheme" content="light"/>
+<title>TRIADA · Laboratori de decisions gràfiques</title>
+<style>
+:root{--bg:#f3f5f5;--panel:#fff;--line:#dce5e7;--ink:#172d37;--muted:#657983;--teal:#008d9a;--teal-light:#e8faf8;--blue:#2f6eac;--gold:#ba7a32;--orange:#ed8b48;--shadow:0 15px 40px rgba(21,47,57,.07);--radius:19px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 14% -15%,#cbeeed 0,transparent 35%),radial-gradient(ellipse at 96% 12%,#e8eaf6 0,transparent 32%),var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.55}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,[tabindex]:focus-visible,select:focus-visible{outline:3px solid #ffb247;outline-offset:3px}a{color:inherit}
+.shell{max-width:1510px;margin:auto;padding:22px clamp(14px,2.5vw,40px) 65px}.topline{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.identity{display:flex;gap:12px;align-items:center}.logo{height:51px;width:51px;border-radius:16px;background:#123f54;display:grid;place-items:center;box-shadow:0 9px 20px #194e5c2e;flex-shrink:0}.logo svg{width:34px}.identity strong{display:block;font-size:24px;font-weight:950;letter-spacing:-1px;line-height:1.05}.identity small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.lang{display:flex;background:white;border:1px solid var(--line);padding:4px;border-radius:12px;gap:3px}.lang button{border:0;border-radius:8px;background:transparent;padding:7px 12px;font-size:12px;color:var(--muted);font-weight:800}.lang button[aria-pressed="true"]{background:#123f54;color:white}.pill{background:white;color:var(--muted);font-weight:700;padding:8px 12px;font-size:11px;letter-spacing:.035em;border:1px solid var(--line);border-radius:11px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,410px);align-items:center;gap:25px;margin:13px 0 22px}.intro .kicker{font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--teal);text-transform:uppercase}.intro h1{font-size:clamp(28px,3.4vw,51px);line-height:1.075;letter-spacing:-.052em;margin:7px 0 10px;max-width:870px}.intro h1 em{font-style:normal;color:var(--teal)}.intro p{font-size:clamp(13px,1.2vw,15px);max-width:760px;color:#506974;margin:0}.hero-rule{padding:14px 17px;background:#e4f6f3;border:1px solid #bfe4df;border-radius:15px;display:flex;gap:12px;align-items:flex-start;font-size:12.5px;color:#24565f}.hero-rule svg{flex:0 0 22px;margin-top:2px}.hero-rule strong{color:#173e46}
+.lab{display:grid;grid-template-columns:minmax(360px,.95fr) minmax(0,1.08fr);gap:19px;align-items:start}.card{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--radius);min-width:0}.tri-card{padding:20px}.section-kicker{font-weight:950;color:var(--teal);font-size:11px;letter-spacing:.115em;text-transform:uppercase}.section-title{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:11px}.section-title h2{font-size:21px;margin:3px 0 0;line-height:1.2;letter-spacing:-.025em}.section-title p{margin:6px 0 0;color:var(--muted);font-size:12px}.bubble{border:1px solid #bedfdc;color:#166670;background:#edfafa;white-space:nowrap;padding:6px 10px;font-size:11px;border-radius:11px;font-weight:850}.triangle-wrap{position:relative;background:linear-gradient(165deg,#fbfdfd 0%,#f5fafa 100%);border-radius:15px;border:1px solid #e2eceb;overflow:hidden;margin-top:14px;touch-action:none}.triangle-wrap svg{display:block;width:100%;aspect-ratio:600/550;overflow:visible;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}.region{stroke:rgba(255,255,255,.78);stroke-width:2;stroke-linejoin:round;transition:fill .1s,stroke .1s;cursor:crosshair}.region.selected{stroke:#146477;stroke-width:4;filter:drop-shadow(0 2px 4px #063b4133)}.triangle-outer{fill:none;stroke:#1c6676;stroke-width:3.7;pointer-events:none}.site-dot{fill:#356d77;opacity:.48;pointer-events:none}.site-dot.selected{fill:#103c4a;opacity:1}.pointer-line{stroke:#0e4f5c;stroke-width:1.6;stroke-dasharray:4 5;opacity:.44;pointer-events:none}.drag-point{fill:#fff;stroke:#0d6979;stroke-width:5;filter:drop-shadow(0px 4px 5px #00455755);pointer-events:none}.drag-core{fill:#08a8af;pointer-events:none}.axis-title{fill:#163f4c;font-size:19px;font-weight:900;letter-spacing:.3px;pointer-events:none}.axis-sub{fill:#65848b;font-size:11px;pointer-events:none}.tri-hint{background:#eff7f7;border-radius:11px;margin-top:10px;color:#4b6b73;font-size:11.5px;padding:10px 12px;display:flex;align-items:center;gap:8px}.tri-hint span{font-size:16px}.zone-status{border-radius:13px;background:#153d50;color:#fff;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px}.zone-status small{display:block;font-size:10px;letter-spacing:.10em;color:#c1e5e7;font-weight:900}.zone-status strong{display:block;font-size:16px;line-height:1.25;margin-top:3px}.zone-id{font-size:28px;font-weight:950;color:#82e1df;letter-spacing:-1px;font-variant-numeric:tabular-nums}.priority-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.priority{background:#f5f8f8;padding:10px 10px 11px;border-radius:12px}.priority .t{display:flex;justify-content:space-between;gap:6px;font-size:11px;font-weight:700}.priority b{font-variant-numeric:tabular-nums}.priority .track{background:#dfe8e9;height:6px;border-radius:8px;overflow:hidden;margin-top:8px}.priority .track i{display:block;height:100%;border-radius:8px;transition:width .12s}.quality i{background:#009d9e}.saving i{background:#d99a32}.speed i{background:#5679cb}.tri-toolbar{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:13px}.mini-btn{border:1px solid var(--line);background:white;color:#365863;padding:9px 11px;border-radius:10px;font-size:11px;font-weight:800}.mini-btn:hover{background:#ebf7f7}.small-note{font-size:11px;color:var(--muted)}
+.detail-card{overflow:hidden}.detail-head{padding:20px 22px 11px}.controls-line{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}.selector{display:flex;align-items:center;gap:8px}.selector label{font-size:11px;font-weight:850;color:var(--muted)}.selector select{border:1px solid var(--line);border-radius:10px;padding:9px 35px 9px 12px;background:#f6faf9;color:var(--ink);font-size:12px;font-weight:800;min-height:39px}.variant-index{font-size:10px;font-weight:950;letter-spacing:.10em;color:#4a7580}.detail-head h2{font-size:clamp(20px,2.1vw,30px);line-height:1.1;letter-spacing:-.035em;margin:13px 0 7px}.detail-sub{color:var(--muted);font-size:12.5px;margin:0}.preview-scene{margin:0 20px;border-radius:16px;min-height:300px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;background:radial-gradient(circle at 35% 33%,#fff 0,transparent 45%),linear-gradient(135deg,#e1e9ee,#b9cfd7);border:1px solid #d2e0e4;perspective:850px;isolation:isolate}.preview-scene:before{content:"";position:absolute;inset:0;opacity:.55;pointer-events:none;background-image:radial-gradient(#fff8 1px,transparent 1px);background-size:11px 11px}.preview-floor{position:absolute;width:65%;height:42px;border-radius:50%;background:#34536633;filter:blur(17px);bottom:29px;left:19%;transform:rotate(-7deg)}.card-stack{width:min(76%,375px);aspect-ratio:1.72;position:relative;transform:rotate(-9deg) translateY(2px);transition:transform .24s;filter:drop-shadow(0 12px 13px #1e425037)}.card-stack:hover{transform:rotate(-4deg) translateY(-4px)}.back-card,.front-card{position:absolute;inset:0;border-radius:var(--corners,8px);background:var(--paper,#fff);border:1px solid #879eaa6b;overflow:hidden;box-shadow:4px 5px 0 #d0dbe2,7px 8px 0 #aebfc8}.back-card{transform:translate(30px,-17px) rotate(4deg);background:var(--back,#f4f0e5)}.back-card::before{content:"";position:absolute;inset:13px;border:1px solid var(--ornament,#a9b2bc);border-radius:3px}.back-card .back-copy{position:absolute;bottom:17px;right:17px;font-size:9px;font-weight:850;letter-spacing:.12em;color:var(--frontInk,#31576a)}.front-card{display:flex;align-items:center;padding:11% 9%;transition:background .15s;border-color:#aab4b5b3;transform:translate(-15px,12px)}.front-card.texture:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;background:repeating-linear-gradient(25deg,#92929212 0 1px,transparent 1px 3px),radial-gradient(#77777711 .6px,transparent .7px);background-size:auto,4px 4px}.front-card.gloss:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,#ffffff1a,#98a5ad18);opacity:.65}.front-card .front-content{position:relative;z-index:1;width:100%;color:var(--frontInk,#193948)}.front-brand{font-weight:950;letter-spacing:-.055em;font-size:clamp(17px,2.2vw,28px);line-height:1.04;margin:6px 0}.front-name{font-size:clamp(9px,1.1vw,13px);font-weight:850;letter-spacing:.06em;margin-bottom:3px}.front-role{font-size:clamp(7px,.75vw,9px);font-weight:600;opacity:.75}.front-bottom{margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:clamp(6px,.7vw,9px);font-weight:700;opacity:.84}.front-symbol{width:29px;height:29px;background:var(--accent,#02aeb2);clip-path:polygon(50% 0%,100% 78%,22% 100%);display:block;margin-bottom:7px}.foil .front-symbol{background:linear-gradient(115deg,#88632b,#ffde7a 36%,#be893f 60%,#fff3be 74%,#aa7530);filter:drop-shadow(0 1px 1px #7f5a28)}.foil .front-brand{background:linear-gradient(105deg,#92692d,#fcda79,#af702e,#fff1aa);background-clip:text;-webkit-background-clip:text;color:transparent}.front-card.emboss .front-brand{text-shadow:1px 1px 0 #fff9,-1px -1px 0 #143d3a22}.material-flag{position:absolute;right:15px;top:12px;font-size:9px;letter-spacing:.055em;color:#506d7b;background:#fffd;padding:6px 9px;border-radius:8px;border:1px solid #d3dde0;box-shadow:0 2px 6px #153b4b18;font-weight:850}.card-thickness{position:absolute;left:23px;bottom:10px;color:#516e78;font-size:10px;font-weight:750;background:#ffffffbd;border-radius:8px;padding:4px 8px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:16px 20px 14px}.stat{padding:12px 13px;border-radius:12px;background:#f2f7f8;border:1px solid #e4ecee}.stat small{display:block;font-size:10px;font-weight:800;color:var(--muted)}.stat strong{display:block;font-weight:950;letter-spacing:-.03em;font-size:21px;margin-top:2px}.stat .unit{font-size:11px;color:var(--muted);margin-top:1px}.stat.good strong{color:#138d85}.stat.warn strong{color:#9c6d24}.details{padding:0 20px 20px}.details h3{margin:15px 0 11px;font-size:13px;letter-spacing:.025em}.spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.spec{min-width:0;border:1px solid var(--line);border-radius:11px;padding:10px 12px}.spec label{display:block;font-size:10px;font-weight:850;color:var(--muted);margin-bottom:3px}.spec strong{font-size:12px;line-height:1.35}.why{background:#eaf8f6;border:1px solid #cce8e5;border-radius:13px;padding:14px 15px;margin-top:14px}.why b{font-size:12px;display:block;margin-bottom:6px;color:#125d62}.why p{font-size:12px;color:#355e62;margin:0;line-height:1.65}.warning{font-size:11px;color:#7b6660;background:#fff6ed;border-left:3px solid #ebae78;border-radius:8px;padding:9px 11px;margin-top:11px}
+.bottom{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.03fr);gap:19px;align-items:start}.mission,.compare{padding:20px}.mission h2,.compare h2{font-size:19px;margin:4px 0 7px;letter-spacing:-.02em}.mission p,.compare p{color:var(--muted);font-size:12px}.mission select{border-radius:11px;padding:11px 12px;border:1px solid #cbd9de;background:#fff;width:100%;max-width:100%;font-weight:750;margin:10px 0 11px;color:var(--ink)}.mission-conditions{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}.condition{background:#edf5f6;border:1px solid #dbe9ea;border-radius:9px;padding:7px 10px;font-size:11px;font-weight:800}.condition b{color:var(--teal)}.mission-result{background:#f4f8f8;padding:12px;border-radius:11px;font-size:12px;line-height:1.7}.criteria{display:flex;flex-direction:column;gap:6px}.criterion{display:flex;gap:8px;align-items:flex-start;font-size:12px}.criterion .dot{font-size:13px}.criterion.ok .dot{color:#079b77}.criterion.bad .dot{color:#d47a31}.compare-actions{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}.action{border:1px solid var(--line);background:#fff;color:#23414b;border-radius:11px;padding:10px 15px;font-size:12px;font-weight:850}.action.primary{background:#123f54;border-color:#123f54;color:white}.action:hover{transform:translateY(-1px);box-shadow:0 3px 10px #123f541d}.action:disabled{cursor:not-allowed;opacity:.45;transform:none}.compare-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}.compare-table th{text-align:left;font-size:10px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;padding:9px 7px;background:#f0f6f6}.compare-table th:nth-child(n+2){width:33%}.compare-table td{padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}.compare-table tr td:first-child{color:var(--muted);font-weight:750}.saved-mini{font-size:10px;padding:4px 7px;border-radius:7px;background:#e3f4f0;color:#087a70;font-weight:850}.compare-empty{padding:20px;background:#f5f8f8;border-radius:12px;font-size:12px;color:var(--muted)}.foot{color:#789099;font-size:11px;text-align:center;margin-top:24px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:1110px){.lab{grid-template-columns:1fr 1fr}.tri-card{padding:15px}.detail-head{padding:17px}.preview-scene{margin:0 15px;min-height:260px}.preview-scene .card-stack{width:82%}.priority{padding:8px}.priority .t{font-size:10px}}
+@media(max-width:900px){.intro{grid-template-columns:1fr}.hero-rule{max-width:800px}.lab{grid-template-columns:1fr}.triangle-wrap{max-width:660px;margin:13px auto}.tri-card>.section-title,.tri-card>.tri-toolbar,.zone-status,.priority-row,.tri-hint{max-width:660px;margin-left:auto;margin-right:auto}.preview-scene{min-height:350px}.preview-scene .card-stack{width:min(73%,410px)}.front-brand{font-size:29px}.front-name{font-size:13px}.front-role,.front-bottom{font-size:9px}.bottom{grid-template-columns:1fr}}
+@media(max-width:540px){.shell{padding:15px 12px 42px}.topline{align-items:flex-start;margin-bottom:23px}.identity strong{font-size:20px}.identity small{font-size:10px}.logo{width:43px;height:43px;border-radius:13px}.pill{display:none}.intro h1{font-size:34px}.intro p{font-size:13px}.hero-rule{padding:12px}.section-title h2{font-size:19px}.bubble{font-size:10px}.tri-card{padding:13px}.triangle-wrap svg{aspect-ratio:600/550}.priority-row{gap:5px}.priority .t{font-size:9px}.priority{padding:7px}.zone-status strong{font-size:14px}.preview-scene{margin:0 13px;min-height:265px}.preview-scene .card-stack{width:80%}.front-brand{font-size:20px}.front-name{font-size:11px}.front-role,.front-bottom{font-size:7px}.stats{gap:6px;margin:12px}.stat{padding:9px}.stat strong{font-size:18px}.details{padding:0 13px 16px}.spec-grid{gap:5px}.spec{padding:9px}.mission,.compare{padding:15px}.foot{font-size:10px}}
+@media print{body{background:#fff!important;color:#172d37!important}.topline,.intro,.lab,.mission,.foot,.compare-actions,.print-hide{display:none!important}.shell{padding:0;max-width:100%}.bottom{display:block;margin:0}.compare{box-shadow:none;border:0;padding:0}.compare h2{font-size:22px}.compare-table th{background:#edf2f2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.compare-table td{padding:10px}.compare-empty{display:none}.print-heading{display:block!important;font-size:20px;margin:0 0 15px}.print-sub{display:block!important;font-size:12px;color:#657983;margin-bottom:15px}}
+
+/* Visual variations deliberately reflect design, printed faces and simulated finishing. */
+.back-card.blank{background:#faf9f5!important}
+.back-card.blank:before{border:0}
+.front-card.design-heritage .front-content{text-align:center}
+.front-card.design-heritage .front-symbol{margin:0 auto 12px;width:25px;height:25px}
+.front-card.design-heritage .front-brand{font-family:Georgia,"Times New Roman",serif;letter-spacing:.07em;line-height:1.1;font-weight:700;font-size:clamp(17px,2vw,26px)}
+.front-card.design-heritage .front-bottom{justify-content:center;gap:20px}
+.front-card.design-bold .front-brand{font-size:clamp(21px,2.8vw,35px);letter-spacing:-.085em;line-height:.94}
+.front-card.design-bold:before{content:"";position:absolute;top:0;right:0;width:18%;height:100%;background:linear-gradient(160deg,#1cb3ae,#066788);clip-path:polygon(35% 0,100% 0,100% 100%,0 100%);opacity:.75}
+.front-card.design-bold .front-symbol{width:36px;height:32px;clip-path:polygon(0 0,100% 0,58% 100%)}
+.front-card.design-minimal .front-content{margin-left:4%;max-width:86%}
+.front-card.design-minimal .front-brand{font-size:clamp(15px,1.8vw,23px);font-weight:800;letter-spacing:.04em}
+.front-card.design-minimal .front-bottom{margin-top:30px}
+.front-card.design-editorial .front-brand{border-bottom:2px solid var(--accent,#08a8af);padding-bottom:8px;display:inline-block}
+.front-card.soft-touch{background-image:linear-gradient(145deg,#ffffff22,transparent 55%),radial-gradient(#bdb2a918 .7px,transparent .8px)!important;background-size:auto,5px 5px!important}
+@media(max-width:540px){.front-card.design-bold .front-brand{font-size:21px}.front-card.design-heritage .front-brand{font-size:18px}.front-card.design-minimal .front-brand{font-size:16px}}
+
+/* TRIADA v0.2 – Interactive production lab. */
+.learning-lab{margin-top:20px;padding:23px;overflow:hidden}
+.learning-heading{display:flex;justify-content:space-between;gap:18px;align-items:center}.learning-heading h2{font-size:clamp(23px,2.3vw,31px);line-height:1.12;letter-spacing:-.035em;margin:4px 0}.learning-heading p{font-size:12px;color:var(--muted);margin:0}
+.learning-badge{font-size:13px;font-weight:900;color:#0b7281;background:#e9f8f7;border:1px solid #c0e6e2;padding:9px 13px;border-radius:11px;white-space:nowrap}
+.lab-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:22px 0 19px;padding-bottom:10px}.lab-tab{padding:10px 15px;border:1px solid transparent;background:#f2f6f6;color:#47636e;border-radius:11px;font-size:12px;font-weight:850}.lab-tab.active{background:#143f54;color:white}.lab-tab:not(.active):hover{background:#e4f2f1}.lab-panel.hidden{display:none!important}
+.quantity-control{display:flex;justify-content:space-between;gap:15px;align-items:start}.quantity-control label{font-size:15px;font-weight:850}.quantity-control p{font-size:12px;color:var(--muted);margin:3px 0 0}.quantity-output{white-space:nowrap;display:flex;align-items:baseline;gap:5px;color:var(--teal);font-size:12px;font-weight:700}.quantity-output output{font-size:24px;font-weight:950;font-variant-numeric:tabular-nums}
+.quantity-slider{width:100%;height:9px;margin:21px 0 5px;accent-color:#078e96;cursor:pointer}.quantity-marks{display:flex;justify-content:space-between;color:#748e96;font-size:10px;font-weight:800;margin-bottom:18px}
+.lab-content-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(220px,.85fr);gap:16px}.chart-surface{background:#f9fbfb;border:1px solid #e2ebeb;border-radius:15px;padding:14px 16px}.chart-surface svg{display:block;width:100%;max-width:670px;margin:8px auto 0}.chart-title{font-size:14px;font-weight:850}.tiny{font-size:11px;color:var(--muted);margin:8px 0 0}.lab-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:start}.mini-metric{border:1px solid var(--line);background:#f6f9f9;border-radius:12px;padding:17px 13px;min-width:0}.mini-metric small{display:block;color:#738893;font-size:11px;font-weight:750}.mini-metric strong{font-size:clamp(17px,2vw,24px);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}.breakdown{margin-top:13px}.cost-stack{height:25px;border-radius:8px;overflow:hidden;display:flex;background:#edf1f2;border:1px solid #e4ebeb}.cost-stack>span{height:100%;display:block}.cost-legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 13px;margin-top:14px}.cost-legend>div{display:grid;grid-template-columns:9px 1fr;column-gap:7px;align-items:center;font-size:11px;min-width:0}.cost-legend i{width:9px;height:9px;border-radius:3px}.cost-legend strong{grid-column:2;font-size:12px;font-variant-numeric:tabular-nums}.cost-legend span{color:#627b84}
+.lab-explain{color:#54707b;margin:0 0 15px;font-size:13px}.glossary-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.gloss-btn{border:1px solid #cfe0e2;padding:11px 14px;border-radius:11px;background:#f3f8f8;color:#244f5b;font-weight:800;font-size:12px}.gloss-btn span{margin-left:5px;color:#008f9c}.gloss-btn.active{background:#153e52;border-color:#153e52;color:#fff}.gloss-btn.active span{color:#a6efea}.knowledge-card{border:1px solid #dbe8e9;border-radius:15px;padding:19px;background:#f9fbfb}.knowledge-head{display:flex;align-items:center;gap:14px}.knowledge-head>span{font-size:29px;background:#e6f6f5;border-radius:12px;padding:9px 13px;color:#148f97}.knowledge-head small{font-size:10px;color:var(--muted);font-weight:900}.knowledge-head h3{margin:0;font-size:22px;letter-spacing:-.035em}.knowledge-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:19px 0}.knowledge-columns>div{padding:12px;border-radius:11px;background:white;border:1px solid #e1ebeb}.knowledge-columns small{font-size:10px;color:#168a94;font-weight:900}.knowledge-columns p{font-size:12px;line-height:1.55;margin:6px 0 0}.knowledge-impact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.knowledge-impact>div{background:#eaf6f4;border-radius:10px;padding:11px 14px}.knowledge-impact small{display:block;font-size:11px;color:#66818a}.knowledge-impact strong{font-size:18px;font-variant-numeric:tabular-nums}
+.timeline-summary{display:flex;justify-content:space-between;align-items:center;background:#e9f6f5;border-radius:12px;padding:13px 16px;font-size:12px;color:#345f65}.timeline-summary strong{font-size:24px;color:#087d89}.timeline-stages{display:grid;gap:15px;margin:22px 0}.timeline-step{display:grid;grid-template-columns:36px minmax(0,1fr) 88px;gap:14px;align-items:center}.timeline-step-index{font-weight:900;color:#078b96;font-size:16px}.timeline-step-info strong{font-size:13px}.timeline-step-track{height:10px;border-radius:12px;background:#e7eff0;margin-top:8px;overflow:hidden}.timeline-step-track span{height:100%;display:block;border-radius:12px;background:linear-gradient(90deg,#119c9d,#5c8dd0)}.timeline-step-days{text-align:right;color:#4a6873;font-size:11px;font-weight:800}.compare-warning{border-left:3px solid #d99541;background:#fff6e8;padding:9px 12px;border-radius:0 8px 8px 0;color:#7a4c1b!important}
+.front-card.rounded-cut{border-radius:28px}.front-card.spot-varnish .front-brand{text-shadow:1px 1px 1px #e7ffff,2px 3px 0 #00aab524}.front-card.emboss .front-brand{text-shadow:1px 1px 0 #fff9ef,-1px -1px 0 #6c685f66}.front-card.foil .front-brand{-webkit-background-clip:text;background-clip:text}.front-card.spot-varnish .front-symbol{filter:drop-shadow(1px 2px 1px #20b8bd55)}
+@media(max-width:900px){.lab-content-grid{grid-template-columns:1fr}.lab-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.cost-legend{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.learning-lab{padding:15px}.learning-heading{align-items:start}.lab-tabs{gap:4px}.lab-tab{padding:9px 10px;font-size:11px}.lab-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.mini-metric{padding:12px 10px}.cost-legend{grid-template-columns:repeat(2,minmax(0,1fr))}.knowledge-columns{grid-template-columns:1fr}.knowledge-impact{grid-template-columns:1fr}.learning-heading h2{font-size:25px}.quantity-control{flex-wrap:wrap;gap:7px}}
+@media print{.learning-lab{display:none!important}}
+
+/* TRIADA 0.3 · Extensions que mantenen l'editorial blanc i turquesa original. */
+.product-mock{position:absolute;z-index:3;display:grid;place-items:center;width:min(80%,440px);height:84%;filter:drop-shadow(6px 14px 12px #18384433);transform:rotate(-5deg);transition:transform .22s}.product-mock:hover{transform:rotate(-2deg) translateY(-4px)}.product-paper{position:relative;background:var(--paper,#fafaf6);color:#16394a;border:1px solid #a9bac2;border-radius:7px;box-shadow:4px 5px 0 #c4d6df,8px 10px 0 #9cb8c0;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:10%;width:100%;height:100%}.product-paper:before{content:"";position:absolute;top:0;left:0;width:100%;height:14%;background:#06a6b2}.product-paper .visual-brand{font-size:clamp(21px,2.5vw,38px);font-weight:950;letter-spacing:-.07em;line-height:.96;margin-top:16%;position:relative}.product-paper .visual-brand span{color:#049fad}.product-paper p{font-size:clamp(9px,1.1vw,14px);max-width:90%;margin:8px 0;color:#496c75;font-weight:650}.product-paper .visual-foot{font-size:clamp(8px,.95vw,12px);border-top:1px solid #afc8d0;width:100%;padding-top:7px;font-weight:750;letter-spacing:.08em}.product-paper .mini-kicker,.tri-mini-kicker,.poster-mini-kicker,.book-mini-kicker{font-size:10px;font-weight:900;letter-spacing:.12em;color:#50727f;text-transform:uppercase}.product-paper .micro-copy,.tri-copy,.poster-copy,.book-copy{font-size:clamp(8px,.92vw,12px);line-height:1.35;color:#4e6f78}.product-mock .stack-sheet,.product-mock .stack-sheet-2{position:absolute;border:1px solid #aebdc5;background:#f7fbfc;border-radius:6px;box-shadow:4px 5px 0 #c4d6df}.product-mock .stack-sheet{z-index:-1;opacity:.88}.product-mock .stack-sheet-2{z-index:-2;opacity:.68}.product-mock.natural .product-paper,.product-mock.natural .tri-brochure,.product-mock.natural .poster-sheet,.product-mock.natural .book-cover{background-image:radial-gradient(#ad9a7b25 1px,transparent 1px);background-size:5px 5px}.product-mock.synthetic .product-paper,.product-mock.synthetic .poster-sheet{background-image:linear-gradient(180deg,#ffffff55,transparent 26%);border-color:#8ea4af}.product-mock.finish-gloss .product-paper,.product-mock.finish-gloss .poster-sheet,.product-mock.finish-gloss .book-cover,.product-mock.finish-gloss .tri-brochure{background-image:linear-gradient(112deg,transparent 28%,#ffffff96 35%,transparent 49%)}.product-mock.finish-matte .product-paper,.product-mock.finish-matte .poster-sheet,.product-mock.finish-matte .book-cover,.product-mock.finish-matte .tri-brochure{box-shadow:4px 4px 0 #c7d3d9,7px 8px 0 #aec1c9}.product-mock.finish-foil .visual-brand,.product-mock.finish-foil .poster-title,.product-mock.finish-foil .book-title{color:#b88635;text-shadow:1px 1px 0 #ffe59e}.product-mock.finish-relief .visual-brand,.product-mock.finish-relief .poster-title,.product-mock.finish-relief .book-title{text-shadow:1px 2px #ffffff,-1px -1px #92a9ab}.product-mock.ink-bw .product-paper,.product-mock.ink-bw .tri-brochure,.product-mock.ink-bw .poster-sheet,.product-mock.ink-bw .book-cover{filter:saturate(.08)}
+/* Flyers */
+.product-mock.flyers{transform:rotate(-4.5deg)}.product-mock.flyers .stack-sheet{width:46%;height:78%;aspect-ratio:1/1.414;transform:translate(46px,-10px) rotate(5deg)}.product-mock.flyers .stack-sheet-2{width:46%;height:78%;aspect-ratio:1/1.414;transform:translate(68px,-18px) rotate(8deg)}.product-mock.flyers .product-paper{width:auto;height:auto;aspect-ratio:1/1.414;padding:9% 10% 8%;display:flex;justify-content:flex-start;gap:6px}.product-mock.flyers .flyer-paper.size-a6{width:36%}.product-mock.flyers .flyer-paper.size-a5{width:45%}.product-mock.flyers .flyer-paper.size-a4{width:53%}.flyer-hero{width:100%;height:25%;border-radius:8px;background:linear-gradient(135deg,#0fa6b1,#87d9d6);margin-top:16%;position:relative;overflow:hidden}.flyer-hero:after{content:"";position:absolute;right:-10%;top:-20%;width:58%;height:170%;background:#fff3;border-radius:45%}.flyer-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;margin-top:2px}.flyer-grid i{display:block;height:7px;border-radius:4px;background:#d7e4e8}.flyer-grid i:nth-child(1){grid-column:1/span 2;height:38px;border-radius:10px;background:linear-gradient(135deg,#d8eff1,#b8dede)}.flyer-footer{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #b6ccd2;padding-top:7px;font-size:10px;font-weight:850;color:#476570}.flyer-chip{padding:4px 7px;border-radius:999px;background:#edf7f7;border:1px solid #cbe4e7;font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+/* Trifold */
+.product-mock.trifold{transform:rotate(-4deg)}.product-mock.trifold .tri-brochure{position:relative;width:88%;aspect-ratio:2.12/1;background:var(--paper,#fff);border:1px solid #a9bac2;border-radius:8px;box-shadow:4px 5px 0 #c4d6df,8px 10px 0 #9cb8c0;display:flex;overflow:hidden}.product-mock.trifold .tri-brochure.tri-a3{width:96%;aspect-ratio:2.35/1}.product-mock.trifold .tri-brochure:before{content:"";position:absolute;inset:0 0 auto 0;height:17%;background:#06a6b2}.product-mock.trifold .tri-brochure:after{content:"";position:absolute;top:0;bottom:0;left:33.5%;width:1px;background:repeating-linear-gradient(to bottom,#8cb2bb 0 6px,transparent 6px 11px);opacity:.8;box-shadow:33.2% 0 0 0 #8cb2bb}.tri-panel{position:relative;flex:1;padding:23% 6% 8%;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.tri-panel.mid{background:linear-gradient(180deg,#e7f8f6 0%,#f8fcfc 64%)}.tri-panel strong{font-size:clamp(10px,1.08vw,17px);line-height:1.15}.tri-panel span{font-size:10px;color:#617881}.tri-panel .tri-lines{display:grid;gap:5px}.tri-panel .tri-lines i{display:block;height:6px;border-radius:4px;background:#d8e6ea}.tri-panel .tri-lines i:first-child{height:30px;border-radius:8px;background:linear-gradient(135deg,#cee7e8,#e7f5f4)}.tri-fold-note{position:absolute;right:14px;bottom:12px;font-size:9px;font-weight:850;color:#4b6d77;background:#ffffffd5;border:1px solid #d2e1e4;padding:5px 8px;border-radius:8px}
+/* Posters */
+.product-mock.posters{transform:rotate(-4.2deg)}.product-mock.posters .poster-sheet{position:relative;background:var(--paper,#fff);border:1px solid #a9bac2;border-radius:6px;box-shadow:4px 5px 0 #c4d6df,8px 10px 0 #9cb8c0;overflow:hidden;width:54%;aspect-ratio:.707/1;padding:14% 9% 8%;display:flex;flex-direction:column;justify-content:flex-start}.product-mock.posters .poster-sheet.poster-a3{width:42%}.product-mock.posters .poster-sheet.poster-a2{width:49%}.product-mock.posters .poster-sheet.poster-a1{width:56%}.product-mock.posters .poster-sheet:before{content:"";position:absolute;top:0;left:0;width:100%;height:14%;background:#06a6b2}.poster-clip{position:absolute;top:-8px;width:18px;height:24px;border-radius:10px;background:linear-gradient(180deg,#e4edf1,#aabcc5);border:1px solid #90a4ae;box-shadow:0 2px 3px #00000014}.poster-clip.l{left:12%}.poster-clip.r{right:12%}.poster-art{height:28%;border-radius:12px;background:linear-gradient(135deg,#d6eef0,#aed8da);margin-top:16%;position:relative;overflow:hidden}.poster-art:before{content:"";position:absolute;right:-8%;top:-14%;width:48%;height:88%;border-radius:50%;background:#ffffff8c}.poster-art:after{content:"";position:absolute;left:8%;bottom:12%;width:28%;height:28%;clip-path:polygon(50% 0,100% 100%,0 100%);background:#1b5167}.poster-title{font-size:clamp(22px,3.3vw,46px);font-weight:950;line-height:.94;letter-spacing:-.075em;margin-top:10px;color:#16394a}.poster-title span{color:#04a0ad}.poster-copy{margin-top:8px}.poster-meta{margin-top:auto;border-top:1px solid #b7ccd2;padding-top:8px;font-size:10px;font-weight:850;display:flex;justify-content:space-between;gap:8px;color:#4d6973}.poster-size{position:absolute;right:14px;bottom:14px;background:#fff;border:1px solid #d4e0e3;border-radius:999px;padding:4px 8px;font-size:10px;font-weight:900;color:#466773}
+/* Booklets */
+.product-mock.booklets{transform:rotate(-4.4deg)}.product-mock.booklets .book-block{position:relative;width:52%;aspect-ratio:.72/1;display:grid;place-items:center}.product-mock.booklets .book-block.book-thick{width:56%}.product-mock.booklets .book-pages{position:absolute;inset:4px -10px -8px 12px;border-radius:8px;background:linear-gradient(180deg,#fefefe,#edf3f5);border:1px solid #b4c2c9;box-shadow:5px 8px 0 #aec1c9}.product-mock.booklets .book-pages:after{content:"";position:absolute;top:14px;bottom:14px;right:-6px;width:8px;border-radius:0 6px 6px 0;background:repeating-linear-gradient(to bottom,#d5dee2 0 2px,#fbfdfd 2px 4px)}.product-mock.booklets .book-cover{position:relative;z-index:2;width:100%;height:100%;background:var(--paper,#fff);border:1px solid #a9bac2;border-radius:6px 10px 10px 6px;box-shadow:4px 5px 0 #c4d6df,8px 10px 0 #9cb8c0;padding:12% 10% 8%;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden}.product-mock.booklets .book-cover:before{content:"";position:absolute;inset:0 auto 0 0;width:10px;background:linear-gradient(90deg,#d2dbe0,#f5fafc)}.product-mock.booklets .book-cover:after{content:"";position:absolute;top:0;left:0;width:100%;height:14%;background:#06a6b2}.product-mock.booklets.bind-spiral .book-cover:before{width:18px;background:transparent}.product-mock.booklets.bind-spiral .spiral{position:absolute;left:4px;top:14px;bottom:14px;width:18px;display:grid;grid-template-rows:repeat(9,1fr);gap:6px;z-index:3}.product-mock.booklets.bind-spiral .spiral i{display:block;width:14px;height:8px;border:2px solid #456575;border-right:0;border-radius:8px 0 0 8px}.product-mock.booklets.bind-staple .staples,.product-mock.booklets.bind-glue .staples{position:absolute;left:12px;top:28%;width:4px;height:44%;border-radius:4px;background:linear-gradient(180deg,#688594,#d7e2e7,#688594);opacity:.55;z-index:3}.product-mock.booklets.bind-glue .staples{width:10px;left:0;background:linear-gradient(90deg,#b8c7ce,#8fa4ae 45%,#cdd8de)}.book-mini-kicker{margin-top:16%}.book-title{font-size:clamp(22px,2.7vw,40px);font-weight:950;line-height:.96;letter-spacing:-.07em;color:#16394a;margin-top:8px}.book-title span{color:#04a0ad}.book-footer{margin-top:auto;border-top:1px solid #b7ccd2;padding-top:8px;font-size:10px;font-weight:850;color:#4d6973;display:flex;justify-content:space-between;gap:8px}
+
+.lab-tabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}.lab-tab{white-space:nowrap;flex-shrink:0}.digital-grid,.map-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(225px,.84fr);gap:16px}.graph-legend{display:flex;gap:18px;color:#617f88;font-size:12px;font-weight:850}.graph-legend span{display:flex;gap:7px;align-items:center}.graph-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}.comparison-info{background:#eff8f7;border:1px solid #cce9e5;border-radius:15px;padding:16px;min-width:0;font-size:13px}.comparison-info h3{font-size:17px;margin:0 0 10px}.comparison-info p{font-size:12px;color:#496a75}.offset-metric{border-bottom:1px solid #cfe1e2;padding:9px 0}.offset-metric b{font-size:18px;display:block}.offset-metric small{font-size:10px;color:#52727b}.map-dot{cursor:pointer;outline:none;stroke:#fff;stroke-width:2;transition:r .15s}.map-dot:hover,.map-dot:focus{stroke:#0f4354;stroke-width:4}.map-dot.active{stroke:#123f55;stroke-width:4}.layer-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(250px,.9fr);gap:18px}.layer-display{background:linear-gradient(135deg,#e9f5f5,#d5e4ed);border-radius:16px;border:1px solid #d4e3e5;min-height:310px;display:grid;place-items:center;padding:20px;overflow:hidden}.layer-stack{width:min(330px,82%);transform:perspective(700px) rotateX(34deg) rotateZ(-15deg);display:grid;gap:2px}.layer-slab{height:44px;border:1px solid #a3b7ba;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#174352;box-shadow:3px 4px 8px #355b6222;transition:opacity .15s}.layer-controls{display:grid;align-content:start;gap:9px}.layer-toggle{border:1px solid #d9e4e5;border-radius:12px;background:#fff;padding:12px;display:flex;gap:10px;text-align:left;align-items:center;color:#243d45}.layer-toggle[aria-pressed="true"]{border-color:#078e96;background:#e9f9f7}.layer-toggle span{font-size:12px}.layer-toggle strong{display:block;font-size:12px}.layer-toggle small{color:#607c84;display:block;font-size:11px}
+.notebook{margin-top:20px;padding:24px}.notebook-top{display:flex;justify-content:space-between;gap:20px}.notebook-top h2{font-size:clamp(22px,2.6vw,30px);margin:5px 0}.notebook-top p{margin:0;color:var(--muted);max-width:830px;font-size:13px}.notebook-icon{width:54px;height:54px;background:#e0f4f1;display:grid;place-items:center;border-radius:14px;color:#078d9a;font-size:29px}.notebook-identity{display:grid;grid-template-columns:minmax(170px,1fr) minmax(190px,2fr) auto;align-items:center;gap:12px;margin:24px 0 17px;border:1px solid #dce8e7;border-radius:12px;padding:12px;background:#f7fbfa}.notebook-identity label{font-weight:850;font-size:12px}.notebook-identity input{width:100%;min-height:40px;background:white;border:1px solid #cbdadf;border-radius:9px;padding:10px;color:var(--ink)}.notebook-counter{font-size:11px;white-space:nowrap;color:#157986;font-weight:900}.notebook-layout{display:grid;grid-template-columns:minmax(220px,.65fr) minmax(0,1.4fr);gap:14px}.task-list{display:grid;gap:8px;align-content:start}.task-select{display:flex;text-align:left;gap:10px;align-items:center;background:#f8faf9;border:1px solid #dfe9e8;border-radius:11px;padding:12px;font-size:12px;color:#24444d}.task-select.active{border:1px solid #008b94;background:#e6f7f4}.task-select span:first-child{font-weight:950;color:#058a95;font-size:18px}.task-select strong{font-size:12px}.task-select small{display:block;font-size:10px;color:#65818a}.task-editor{border:1px solid #dce9e9;border-radius:13px;padding:17px;background:#fbfdfd;min-height:330px}.task-editor h3{font-size:18px;margin:0 0 8px}.task-editor p{font-size:12px;line-height:1.7;color:#4c6973;margin:0 0 14px}.task-editor textarea{width:100%;resize:vertical;min-height:142px;border-radius:11px;border:1px solid #cbdde0;background:#fff;padding:12px;color:var(--ink);font:inherit;font-size:13px}.task-evidence{background:#ebf7f6;border:1px solid #cfeae5;border-radius:11px;padding:12px;font-size:12px;margin:11px 0}.task-evidence strong{display:block;color:#126b74;margin-bottom:3px}.task-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0}.notebook-actions{border-top:1px solid #e1eaea;padding-top:15px;margin-top:17px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.notebook-actions p{margin:0;color:#79919a;font-size:11px}.notebook-actions .primary{font-size:13px}
+@media(max-width:900px){.digital-grid,.map-grid,.layer-grid{grid-template-columns:1fr}.notebook-layout{grid-template-columns:1fr}.task-list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.learning-lab{padding:14px}.notebook{padding:14px}.notebook-identity{grid-template-columns:1fr;gap:7px}.task-list{grid-template-columns:1fr}.product-mock{width:90%}.product-mock.flyers .product-paper,.product-mock.posters .product-paper{width:72%}.product-paper .visual-brand{font-size:22px}.notebook-icon{display:none}.layer-display{min-height:250px}.lab-tab{padding:9px 12px}}
+@media print{.notebook{display:none!important}}
+
+/* 0.3.2: editorial SVG art always remains in frame; never stretches product ratios. */
+.triada-product-svg{position:absolute;inset:0;width:100%;height:100%;z-index:3;overflow:visible;pointer-events:none;user-select:none}
+.preview-scene{min-height:320px}
+.triada-product-svg .product-art-main{paint-order:stroke fill}
+@media(max-width:900px){.preview-scene{min-height:315px}}
+@media(max-width:540px){.preview-scene{min-height:300px}.triada-product-svg{width:100%;left:0}.preview-scene[data-product="flyers"] .triada-product-svg,.preview-scene[data-product="posters"] .triada-product-svg,.preview-scene[data-product="booklets"] .triada-product-svg{width:155%;left:-27.5%}.triada-product-svg .triada-badge{display:none}}
+
+/* 0.3.3 · Interacció directa amb gràfics: coherent amb els càlculs de producció. */
+#scaleChart,#offsetChart,#variantMap{touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;outline-offset:5px}
+#scaleChart:active,#offsetChart:active,#variantMap:active{cursor:grabbing}
+#scaleMarker,#digitalPoint,#offsetPoint,.map-dot{cursor:grab}
+.map-dot{stroke:#ffffff;stroke-width:1.6;transition:stroke-width .1s, r .1s}
+.map-dot.active{stroke:#173f51;stroke-width:3.1}
+.graph-drag-hint{margin:10px 0 3px;background:#e9f7f6;border:1px solid #d0e9e5;color:#255e65;border-radius:9px;padding:9px 12px;font-size:11.5px;font-weight:750;line-height:1.45}
+.graph-price-pill{fill:#ffffff;stroke:#b8d9d9;stroke-width:1}
+.graph-price-text{font-size:11px;font-weight:900;fill:#175f6c;font-family:Inter,system-ui,sans-serif}
+
+
+/* 0.3.4 · Lectura més còmoda + panell ràpid */
+body{font-size:15px;line-height:1.62}
+.identity strong{font-size:26px}.identity small{font-size:13px}
+.intro p,.section-title p,.detail-sub,.lab-explain,.small-note,.tiny,.graph-drag-hint,.warning,.why p{font-size:13.5px}
+.section-title h2,.detail-head h2,.learning-heading h2,.mission h2,.compare h2,.notebook-top h2{font-size:clamp(22px,2.2vw,32px)}
+.chart-title{font-size:15px}.lab-tab{font-size:13px;padding:11px 16px}.bubble,.variant-index{font-size:12px}.spec label{font-size:12px}.spec strong{font-size:14px}
+.stat small,.mini-metric small,.selector label,.quantity-control label{font-size:12px}.stat .unit,.mini-metric .unit{font-size:12px}
+.controls-line{justify-content:flex-end}.detail-head .selector{display:none}
+
+.breakdown-persistent{margin:0 0 18px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.foot-meta{font-size:11px;letter-spacing:.08em;color:#6f8890;text-transform:uppercase}
+.quick-dock{position:fixed;right:max(16px, calc((100vw - 1820px)/2 + 24px));top:112px;width:285px;padding:16px 16px 14px;z-index:35;border-radius:18px}
+.quick-dock h3{font-size:18px;line-height:1.2;margin:6px 0 12px;letter-spacing:-.02em}.quick-dock .section-kicker{font-size:10px}
+.quick-field{margin-bottom:14px}.quick-field label{display:block;margin-bottom:7px;font-size:12px;font-weight:850;color:#5f7780}.quick-field select{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#f6faf9;font-size:13px;font-weight:800}
+.quick-range-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}.quick-range-head strong{font-size:24px;line-height:1;font-variant-numeric:tabular-nums}.quick-range-head span{font-size:12px;color:var(--muted)}
+.quick-dock .quantity-slider{margin:2px 0 6px}.dock-marks{font-size:11px}.quick-note{margin:8px 0 0;font-size:12px;color:#5b757d}
+@media (min-width:1130px){.shell{max-width:1820px;padding-right:330px}.quick-dock{position:fixed;right:max(16px, calc((100vw - 1820px)/2 + 24px));top:112px;width:285px;margin:0}}
+@media (max-width:1129px){.shell{max-width:1510px;padding-right:clamp(14px,2.5vw,40px)}.quick-dock{position:sticky;top:8px;width:100%;right:auto;margin:0 0 18px;z-index:35;display:grid;grid-template-columns:minmax(160px,.8fr) minmax(180px,1fr) minmax(210px,1.2fr);gap:7px 16px;align-items:center}.quick-dock>.section-kicker{grid-column:1}.quick-dock h3{grid-column:1;margin:0 0 2px}.quick-dock .quick-field{grid-row:1/span 2;margin:0}.quick-dock .quick-product-field{grid-column:2;grid-row:1/span 2}.quick-dock .quick-quantity-field{grid-column:3;grid-row:1/span 2}.quick-dock .quick-note{grid-column:1/-1;margin:0}.lab{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.quick-dock{position:static;grid-template-columns:1fr 1fr}.quick-dock>.section-kicker,.quick-dock h3{grid-column:1/-1;grid-row:auto}.quick-dock .quick-product-field{grid-column:1;grid-row:auto}.quick-dock .quick-quantity-field{grid-column:2;grid-row:auto}.lab{grid-template-columns:1fr}.foot{justify-content:flex-start}}
+@media (max-width:540px){.quick-dock{grid-template-columns:1fr}.quick-dock .quick-product-field,.quick-dock .quick-quantity-field{grid-column:1;grid-row:auto}}
+@media print{.quick-dock{display:none!important}}
+
+
+
+/* Final readability pass: prevent microscopic prose on classroom monitors. */
+.section-kicker,.intro .kicker{font-size:12px}
+.tri-hint,.priority .t,.zone-status small,.variant-index,.mini-btn,.small-note,.material-flag,.card-thickness,.spec label,.lab-explain,.timeline-step-info,.mission p,.compare p,.notebook p,.knowledge-card p{font-size:max(12.5px,1em)}
+.cost-legend>div,.cost-legend strong{font-size:13px}
+.quick-dock .quantity-marks,.quick-dock .quick-note{font-size:12px}
+@media (max-width:1130px){.intro{grid-template-columns:minmax(0,1fr) minmax(200px,360px)}}
+@media (max-width:850px){.intro{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topline">
+  <div class="identity"><div class="logo" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 4 36 33H4Z" fill="none" stroke="#98ebdc" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 4V21M4 33l16-12 16 12" stroke="#8dd4e3" stroke-width="2"/><circle cx="20" cy="21" r="4" fill="#ffca7d"/></svg></div><div><strong>TRIADA<span style="color:#00a8a8">.</span></strong><small data-i="brandSub">Laboratori de decisions gràfiques</small></div></div>
+  <div class="top-actions"><div class="lang" role="group" aria-label="Idioma / Idioma"><button id="langCA" data-lang="ca" aria-pressed="true">CAT</button><button id="langES" data-lang="es" aria-pressed="false">ES</button></div></div>
+</header>
+<section class="intro"><div><div class="kicker" data-i="kicker">EXPLORA EL COST, LA QUALITAT I EL TERMINI</div><h1 data-html="hero">Qualitat, cost i termini. <em>Troba l'equilibri.</em></h1><p data-i="intro">Explora diferents productes gràfics i observa com canvien els materials, els acabats, el pressupost i el termini. La millor proposta no és sempre la més cara ni la més ràpida: depèn de les necessitats del client.</p></div><aside class="hero-rule"><svg width="24" height="24" fill="none" stroke="#007986" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2 22 20H2L12 2Z"/><path d="M12 9v5m0 3v1"/></svg><div><strong data-i="principleTitle">Una regla important</strong><div data-i="principleText">El triangle és un model per raonar, no una llei: a la impremta, cost, qualitat i temps no sempre s'oposen de la mateixa manera.</div></div></aside></section>
+<aside class="card quick-dock" id="quickDock" aria-label="Control ràpid">
+  <div class="section-kicker" data-i="quickDockKicker">CONTROL RÀPID</div>
+  <h3 data-i="quickDockTitle">Canvia el producte i la tirada</h3>
+  <div class="quick-field quick-product-field">
+    <label for="quickProduct" data-i="productLabel">PRODUCTE</label>
+    <select id="quickProduct">
+      <option value="cards">Targetes de visita</option>
+      <option value="flyers">Fullets</option>
+      <option value="trifold">Tríptics</option>
+      <option value="posters">Cartells</option>
+      <option value="booklets">Catàlegs i quadernets</option>
+    </select>
+  </div>
+  <div class="quick-field quick-quantity-field">
+    <div class="quick-range-head"><label for="quickQuantity" data-i="quantityField">Tirada</label><div><strong id="quickQuantityOut">500</strong> <span data-i="units">unitats</span></div></div>
+    <input class="quantity-slider" type="range" id="quickQuantity" min="100" max="5000" value="500" step="100"/>
+    <div class="quantity-marks dock-marks"><span>100</span><span>1.000</span><span>2.500</span><span>5.000</span></div>
+  </div>
+  <p class="quick-note" data-i="quickDockNote">Aquest panell roman visible mentre explores els gràfics i compares opcions.</p>
+</aside>
+<main class="lab">
+<section class="card tri-card" aria-labelledby="triangleHeading"><div class="section-title"><div><div class="section-kicker" data-i="sectionA">01 / DECIDEIX</div><h2 id="triangleHeading" data-i="triangleTitle">Què prioritzam?</h2><p data-i="triangleSubtitle">Arrossega el cercle, fes clic o utilitza les fletxes.</p></div><div class="bubble" id="zoneBubble">21 <span data-i="zones">zones</span></div></div>
+<div class="triangle-wrap"><svg id="triangle" viewBox="0 0 600 550" role="slider" tabindex="0" aria-label="Prioritats de producció: qualitat, cost i termini" aria-valuemin="1" aria-valuemax="21" aria-valuenow="11" aria-valuetext=""><g id="regions"></g><polygon points="300,60 78,442 522,442" class="triangle-outer"/><g id="sites"></g><g id="pointDisplay"><line class="pointer-line" id="lineQ"/><line class="pointer-line" id="lineC"/><line class="pointer-line" id="lineT"/><circle id="dragPoint" class="drag-point" r="15"/><circle id="dragCore" class="drag-core" r="6"/></g><text x="300" y="27" text-anchor="middle" class="axis-title" data-svg-i="quality">QUALITAT</text><text x="300" y="46" text-anchor="middle" class="axis-sub" data-svg-i="qualSub">Materials i acabats</text><text x="75" y="475" text-anchor="middle" class="axis-title" data-svg-i="cost">COST</text><text x="75" y="495" text-anchor="middle" class="axis-sub" data-svg-i="costSub">Preu assequible</text><text x="525" y="475" text-anchor="middle" class="axis-title" data-svg-i="time">TERMINI</text><text x="525" y="495" text-anchor="middle" class="axis-sub" data-svg-i="timeSub">Lliurament ràpid</text></svg></div>
+<div class="tri-hint"><span>↔</span><span data-i="dragHint">El punt es mou lliurement. Cada regió activa una proposta diferent.</span></div>
+<div class="zone-status"><div><small data-i="activeZone">CONFIGURACIÓ ACTIVA</small><strong id="zoneTitle">Equilibri de prioritats</strong></div><span id="zoneNumber" class="zone-id">09/21</span></div>
+<div class="priority-row"><div class="priority quality"><div class="t"><span data-i="qualityShort">Qualitat</span><b id="wQ">33%</b></div><div class="track"><i id="barQ" style="width:33%"></i></div></div><div class="priority saving"><div class="t"><span data-i="costShort">Estalvi</span><b id="wC">33%</b></div><div class="track"><i id="barC" style="width:33%"></i></div></div><div class="priority speed"><div class="t"><span data-i="timeShort">Rapidesa</span><b id="wT">34%</b></div><div class="track"><i id="barT" style="width:34%"></i></div></div></div>
+<div class="tri-toolbar"><button class="mini-btn" id="resetPoint" type="button" data-i="balanceBtn">◎ Tornar a l'equilibri</button><div class="small-note" id="triangleNote" data-i="triangleNote">21 zones · 500 targetes · exemples didàctics</div></div>
+</section>
+<section class="card detail-card" aria-labelledby="proposalTitle"><div class="detail-head"><div class="controls-line"><div class="selector"><label for="product" data-i="productLabel">PRODUCTE</label><select id="product"><option value="cards" data-i="cards">Targetes de visita</option><option value="flyers">Fullets</option><option value="trifold">Tríptics</option><option value="posters">Cartells</option><option value="booklets">Catàlegs i quadernets</option></select></div><span id="variantIndex" class="variant-index">PROPOSTA 11 · 21</span></div><h2 id="proposalTitle">Proposta equilibrada</h2><p class="detail-sub" id="proposalSub">Una combinació adaptada a les prioritats.</p></div>
+<div class="preview-scene" id="previewScene"><div class="preview-floor"></div><div class="card-stack" id="stack"><div class="back-card" id="backCard"><span class="back-copy">ESTUDI · TRIA</span></div><div class="front-card" id="frontCard"><div class="front-content"><span class="front-symbol"></span><div class="front-brand">TINTA<br>ESTUDI</div><div class="front-name" data-i="mockName">MARINA SERRA</div><div class="front-role" data-i="mockRole">DISSENY I ARTS GRÀFIQUES</div><div class="front-bottom"><span>hola@tinta.estudi</span><span>+34 600 123 456</span></div></div></div></div><div class="material-flag" id="materialFlag">300 g/m²</div><div class="card-thickness" id="cardThickness">Mat · suau</div></div>
+<div class="stats"><div class="stat"><small data-i="priceLabel">Preu orientatiu</small><strong id="price">—</strong><div class="unit" id="vatInfo" data-i="vatInfo">500 unitats · IVA inclòs</div></div><div class="stat good"><small data-i="termLabel">Termini estimat</small><strong id="days">—</strong><div class="unit" data-i="workDays">dies laborables</div></div><div class="stat warn"><small data-i="qualityLabel">Qualitat percebuda</small><strong id="qualScore">—</strong><div class="unit" data-i="scaleInfo">escala didàctica /100</div></div></div>
+<div class="details"><h3 data-i="techDetails">Fitxa tècnica de la proposta</h3><div id="specGrid" class="spec-grid"></div><div class="why"><b data-i="whyTitle">Per què canvia aquesta proposta?</b><p id="whyText">...</p></div><div class="warning" data-i="costDisclaimer">Importants: preus, terminis i puntuacions són simulats. No són tarifes comercials ni garanties de producció.</div></div>
+</section></main>
+<section class="learning-lab card" id="productionLab" aria-labelledby="learningTitle">
+<div class="learning-heading"><div><div class="section-kicker" data-i="sectionD">02 / LABORATORI DE PRODUCCIÓ</div><h2 id="learningTitle" data-i="learningTitle">Què canvia quan produïm?</h2><p data-i="learningIntro">Mou el triangle i la tirada. Investiga els costs, el material i les etapes del procés.</p></div><div class="learning-badge" id="labBadge">500 u.</div></div>
+<div class="lab-tabs" role="tablist" aria-label="Laboratori de producció"><button class="lab-tab active" role="tab" aria-selected="true" data-tab="scale" id="tabScale" data-i="tabScale">Quantitat i cost</button><button class="lab-tab" role="tab" aria-selected="false" data-tab="materials" id="tabMaterials" data-i="tabMaterials">Materials i acabats</button><button class="lab-tab" role="tab" aria-selected="false" data-tab="timeline" id="tabTimeline" data-i="tabTimeline">Temps de producció</button><button class="lab-tab" role="tab" aria-selected="false" data-tab="digital" id="tabDigital" data-i="v3DigitalTab">Digital vs. òfset</button><button class="lab-tab" role="tab" aria-selected="false" data-tab="map" id="tabMap" data-i="v3MapTab">Mapa de propostes</button></div>
+<div class="chart-surface breakdown breakdown-persistent"><div class="chart-title" data-i="breakdownTitle">D'on surt el preu?</div><div id="breakdownBarsSticky" class="breakdown-bars"></div><p data-i="breakdownNote" class="tiny">Desglossament aproximat del preu de venda, inclosos marge i IVA.</p></div>
+<div class="lab-panel" data-panel="scale" role="tabpanel" aria-labelledby="tabScale">
+<div class="quantity-control"><div><label for="quantityRange" data-i="quantityLabel">Quantes targetes necessitam?</label><p data-i="quantityHelp">Canvia la tirada: el cost total pot pujar mentre baixa el cost per unitat.</p></div><div class="quantity-output"><output id="quantityOutput" for="quantityRange">500</output> <span data-i="units">unitats</span></div></div>
+<input class="quantity-slider" type="range" id="quantityRange" min="100" max="5000" value="500" step="100"/><div class="quantity-marks"><span>100</span><span>1.000</span><span>2.500</span><span>5.000</span></div>
+<div class="lab-content-grid"><div class="chart-surface"><div class="chart-title" data-i="scaleGraphTitle">Cost per unitat segons la tirada</div><svg id="scaleChart" viewBox="0 0 600 290" role="slider" tabindex="0" aria-valuemin="100" aria-valuemax="5000" aria-valuenow="500" aria-label="Quantitat i preu per unitat. Arrossega el gràfic o fes servir les fletxes"><g id="scaleAxis"></g><path id="scaleArea" fill="#dff5f0" stroke="none"></path><path id="scaleLine" fill="none" stroke="#008f9c" stroke-width="3.5" stroke-linecap="round"></path><line id="scaleCursor" x1="54" x2="54" y1="58" y2="228" stroke="#008f9c" stroke-width="1.6" stroke-dasharray="4 4" opacity=".52" pointer-events="none"/><circle id="scaleMarkerHalo" r="15" fill="#008f9c" opacity=".13" pointer-events="none"/><circle id="scaleMarker" r="8" fill="#fff" stroke="#087d8c" stroke-width="4" pointer-events="none"/><g id="scaleBubble" pointer-events="none"></g><g id="scaleLabels"></g></svg><p class="graph-drag-hint" data-i="dragScaleGraph">↔ Arrossega el punt del gràfic per modificar la tirada i veure com canvia el preu.</p><p class="tiny" data-i="scaleNote">Cada procés té un cost de preparació que es reparteix entre més o menys unitats.</p></div><div class="lab-metrics"><div class="mini-metric"><small data-i="unitPriceLabel">Preu / unitat</small><strong id="labUnitPrice">—</strong></div><div class="mini-metric"><small data-i="totalPriceLabel">Total, IVA inclòs</small><strong id="labTotalPrice">—</strong></div><div class="mini-metric"><small data-i="fixedCostLabel">Preparació de producció</small><strong id="labFixedCost">—</strong></div><div class="mini-metric"><small data-i="economyLabel">Si duplicam la tirada…</small><strong id="labEconomy">—</strong></div></div></div>
+</div>
+<div class="lab-panel hidden" data-panel="materials" role="tabpanel" aria-labelledby="tabMaterials">
+<p class="lab-explain" data-i="materialsIntro">Toca un concepte per saber què és, quan convé utilitzar-lo i com repercuteix en el cost o el termini.</p><div id="materialButtons" class="glossary-buttons"></div><article class="knowledge-card" id="knowledgeCard" aria-live="polite"></article>
+</div>
+<div class="lab-panel hidden" data-panel="timeline" role="tabpanel" aria-labelledby="tabTimeline">
+<p class="lab-explain" data-i="timelineIntro">El termini no apareix per art de màgia: depèn dels processos que s'han de preparar i executar.</p><div class="timeline-summary"><span data-i="timelineLead">Termini orientatiu</span><strong id="timelineDays">—</strong></div><div id="timelineStages" class="timeline-stages"></div><p class="tiny" data-i="timelineNote">La seqüència és simplificada. En una impremta real algunes tasques es poden solapar; la planificació depèn de la càrrega de feina i la disponibilitat.</p></div>
+<div class="lab-panel hidden" data-panel="digital" role="tabpanel" aria-labelledby="tabDigital"><p class="lab-explain" data-i="v3DigitalDesc">Compara dues tecnologies i descobreix a partir de quina tirada canvia la més econòmica.</p><div class="digital-grid"><div class="chart-surface"><div class="chart-title" data-i="v3DigitalTitle">Cost total segons la tirada</div><svg id="offsetChart" viewBox="0 0 610 300" role="slider" tabindex="0" aria-valuemin="100" aria-valuemax="5000" aria-valuenow="500" aria-label="Quantitat i cost de la impressió digital i òfset. Arrossega o fes servir les fletxes"><g id="offsetGrid"></g><path id="digitalLine" fill="none" stroke="#008e9a" stroke-width="3.7"/><path id="offsetLine" fill="none" stroke="#d58b35" stroke-width="3.7"/><line id="offsetCursor" x1="57" x2="57" y1="64" y2="248" stroke="#537f88" stroke-width="1.6" stroke-dasharray="4 5" opacity=".65" pointer-events="none"/><circle id="digitalHalo" r="14" fill="#008e9a" opacity=".12" pointer-events="none"/><circle id="offsetHalo" r="14" fill="#d58b35" opacity=".12" pointer-events="none"/><circle id="digitalPoint" r="8" fill="#fff" stroke="#008e9a" stroke-width="3" pointer-events="none"/><circle id="offsetPoint" r="8" fill="#fff" stroke="#d58b35" stroke-width="3" pointer-events="none"/><g id="offsetBubble" pointer-events="none"></g><g id="offsetLabels"></g></svg><div class="graph-legend"><span><i style="background:#008e9a"></i><b data-i="v3OffsetDigital">Digital</b></span><span><i style="background:#d58b35"></i><b data-i="v3OffsetOffset">Òfset</b></span></div></div><div class="comparison-info" id="offsetResult"></div></div><p class="graph-drag-hint" data-i="dragDigitalGraph">↔ Arrossega un punt o prem sobre les corbes: la quantitat i els dos costs s’actualitzen junts.</p><p class="tiny" data-i="v3DigitalNote">Costos simulats amb el mateix producte i acabat. El punt de creuament no és universal.</p></div>
+<div class="lab-panel hidden" data-panel="map" role="tabpanel" aria-labelledby="tabMap"><p class="lab-explain" data-i="v3MapDesc">Cada cercle és una de les 21 propostes: fes clic o arrossega per explorar opcions reals.</p><div class="map-grid"><div class="chart-surface"><div class="chart-title" data-i="v3MapTitle">Preu i termini de les 21 configuracions</div><svg id="variantMap" viewBox="0 0 620 330" role="group" tabindex="0" aria-label="Mapa de propuestas, arrastra para seleccionar la alternativa real más cercana"><g id="variantMapGrid"></g><g id="variantMapDots"></g><circle id="mapDragGhost" cx="0" cy="0" r="13" stroke="#0c6775" stroke-width="2" stroke-dasharray="3 4" fill="none" opacity="0" pointer-events="none"/></svg><p class="graph-drag-hint" data-i="dragMapGraph">↔ Arrossega el punt: saltarà a les 21 propostes disponibles. Els preus no es poden inventar.</p></div><div id="mapInsight" class="comparison-info"></div></div></div>
+<div class="sr-only" aria-hidden="true"><div id="layerDisplay"></div><div id="layerControls"></div></div>
+</section>
+<section class="bottom"><div class="card mission"><div class="section-kicker" data-i="sectionB">03 / POSA-HO A PROVA</div><h2 data-i="challengeTitle">Un client et fa un encàrrec</h2><p data-i="challengeIntro">Selecciona una situació. El triangle no decideix per tu: pensa quines condicions són essencials i quines es podrien negociar.</p><label class="sr-only" for="challenge">Situació</label><select id="challenge"></select><div class="mission-conditions" id="missionConditions"></div><div class="mission-result" id="missionResult"></div></div>
+<div class="card compare"><div class="section-kicker" data-i="sectionC">04 / COMPARA I ARGUMENTA</div><h2 data-i="compareTitle">Dues propostes, dos compromisos</h2><p data-i="compareIntro">Desa una opció A, mou el punt i desa una B. Compara-les i explica quina recomanaries segons el client.</p><div class="compare-actions print-hide"><button class="action primary" id="saveA" type="button" data-i="saveA">+ Desar proposta A</button><button class="action primary" id="saveB" type="button" data-i="saveB">+ Desar proposta B</button><button class="action" id="swap" type="button" data-i="swap">↔ Intercanviar</button><button class="action" id="clearCompare" type="button" data-i="clear">Netejar</button><button class="action" id="printSheet" type="button" data-i="print">Imprimir fitxa / PDF</button></div><div class="print-heading" style="display:none">TRIADA · Laboratori de decisions gràfiques</div><div class="print-sub" id="printSub" style="display:none" data-i="printSubtitle">Comparació de propostes · 500 targetes de visita</div><div id="comparisonContent" class="compare-empty"></div></div></section>
+<section class="notebook card" id="notebook"><div class="notebook-top"><div><div class="section-kicker" data-i="v3NotebookSection">05 / QUADERN D’ASSESSORAMENT</div><h2 data-i="v3NotebookTitle">Investiga i explica-ho al client</h2><p data-i="v3NotebookSub">Activitats opcionals. Tria les que vulguis, guarda proves i redacta les conclusions. El PDF recollirà tot allò que hagis fet.</p></div><div class="notebook-icon">✎</div></div><div class="notebook-identity"><label for="learnerName" data-i="v3Learner">Nom i llinatges</label><input id="learnerName" type="text" maxlength="95" placeholder="Nom i llinatges" autocomplete="name"/><div class="notebook-counter" id="notebookCount">0 / 6</div></div><div class="notebook-layout"><div class="task-list" id="taskList"></div><div class="task-editor" id="taskEditor"></div></div><div class="notebook-actions"><button id="downloadReport" class="action primary" type="button" data-i="v3Download">↓ Descarregar informe PDF</button><button id="clearNotebook" class="action" type="button" data-i="v3ClearNotebook">Netejar respostes</button><p data-i="v3Privacy">El quadern es desa només en aquest navegador. No hi ha enviament a cap servidor.</p></div></section>
+<footer class="foot"><span data-i="footer">TRIADA · Laboratori didàctic · No substitueix un pressupost professional real.</span><span class="foot-meta" data-i="v3Badge">LABORATORI · 1.0 · 5 PRODUCTES</span></footer>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const DICT={
+ ca:{brandSub:'Laboratori de decisions gràfiques',kicker:'EXPLORA EL COST, LA QUALITAT I EL TERMINI',hero:'Qualitat, cost i termini. <em>Troba l\'equilibri.</em>',intro:'Explora diferents productes gràfics i observa com canvien els materials, els acabats, el pressupost i el termini. La millor proposta no és sempre la més cara ni la més ràpida: depèn de les necessitats del client.',principleTitle:'Una regla important',principleText:'El triangle és un model per raonar, no una llei: a la impremta, cost, qualitat i temps no sempre s’oposen de la mateixa manera.',sectionA:'01 / DECIDEIX',triangleTitle:'Què prioritzam?',triangleSubtitle:'Arrossega el cercle, fes clic o utilitza les fletxes.',zones:'zones',quality:'QUALITAT',qualSub:'Materials i acabats',cost:'COST',costSub:'Preu assequible',time:'TERMINI',timeSub:'Lliurament ràpid',dragHint:'El punt es mou lliurement. Cada regió activa una proposta diferent.',activeZone:'CONFIGURACIÓ ACTIVA',qualityShort:'Qualitat',costShort:'Estalvi',timeShort:'Rapidesa',balanceBtn:'◎ Tornar a l’equilibri',triangleNote:'21 zones · 500 targetes · exemples didàctics',productLabel:'PRODUCTE',cards:'Targetes de visita · 500 unitats',mockName:'MARINA SERRA',mockRole:'DISSENY I ARTS GRÀFIQUES',priceLabel:'Preu orientatiu',vatInfo:'500 unitats · IVA inclòs',termLabel:'Termini estimat',workDays:'dies laborables',qualityLabel:'Qualitat percebuda',scaleInfo:'escala didàctica /100',techDetails:'Fitxa tècnica de la proposta',whyTitle:'Per què canvia aquesta proposta?',costDisclaimer:'Important: preus, terminis i puntuacions són simulats. No són tarifes comercials ni garanties de producció.',sectionB:'03 / POSA-HO A PROVA',challengeTitle:'Un client et fa un encàrrec',challengeIntro:'Selecciona una situació. El triangle no decideix per tu: pensa quines condicions són essencials i quines es podrien negociar.',sectionC:'04 / COMPARA I ARGUMENTA',compareTitle:'Dues propostes, dos compromisos',compareIntro:'Desa una opció A, mou el punt i desa una B. Compara-les i explica quina recomanaries segons el client.',saveA:'+ Desar proposta A',saveB:'+ Desar proposta B',swap:'↔ Intercanviar',clear:'Netejar',print:'Imprimir fitxa / PDF',printSubtitle:'Comparació de propostes · 500 targetes de visita',footer:'TRIADA · Laboratori didàctic · No substitueix un pressupost professional real.',zone:'ZONA',proposal:'PROPOSTA',qualityLevel:'Qualitat',costLevel:'Preu',timeLevel:'Rapidesa',paper:'Suport',printing:'Impressió',finish:'Acabat',faces:'Cares',logistics:'Lliurament',thickness:'Gramaje',colour:'Color',price:'Preu total',days:'Termini',percQuality:'Qualitat percebuda',variant:'Configuració',why:'Explicació',priority:'Prioritats',diff:'Diferència de preu',none:'Sense acabat',standard:'Digital estàndard',premium:'Digital d’alta definició',express:'Digital exprés',oneside:'Una cara',twoside:'Dues cares',pickup:'Recollida',courier:'Missatgeria',matte:'Plastificat mat',soft:'Tacte suau',foil:'Estampació metal·litzada',relief:'Relleu',gloss:'Vernís brillant',saved:'Desada',emptyCompare:'Encara no has desat cap proposta. Mou el punt i prem «Desar proposta A» o «Desar proposta B».',compareTip:'Les diferències de preu i termini es deuen a materials, acabats i producció; no són pressuposts reals.',questions:'Quina triaries? Justifica-la tenint en compte el client.',notSaved:'—',rejected:'No compleix',meets:'Compleix',evaluate:'Com encaixa la proposta?',conditionBudget:'Pressupost màxim',conditionDays:'Termini màxim',conditionQuality:'Qualitat orientativa',allGood:'La configuració compleix els tres criteris numèrics del repte. Ara explica si és realment adequada per al client.',consider:'La configuració no compleix tots els criteris. Pot ser una alternativa útil si expliques què hauria de negociar el client.',defaultMission:'Exploració lliure',defaultMissionText:'Mou el punt i descobreix les conseqüències de cada opció. No hi ha condicions obligatòries.',eventMission:'Fira imminent',eventMissionText:'Una petita empresa necessita les targetes per a una fira imminent. El termini és prioritari.',luxMission:'Marca exclusiva',luxMissionText:'Una marca de disseny vol transmetre qualitat i sensació de producte premium.',budgetMission:'Associació local',budgetMissionText:'Una associació necessita targetes correctes sense gastar gaire.',qualityTerm:'Nivell de qualitat',balance:'Equilibri',mainFocusQ:'Prioritat: qualitat',mainFocusC:'Prioritat: estalvi',mainFocusT:'Prioritat: rapidesa',mainFocusMix:'Prioritats combinades',zoneLabel:'Configuració',zoneSubtitle:'Materials i acabats',printSheetHint:'Desa A i B per generar una comparació útil a la fitxa.',printFail:'Desa les propostes A i B abans d’imprimir.',selected:'Seleccionada',qualityExplain:'El suport i els acabats poden transmetre una qualitat percebuda més alta, però acostumen a augmentar el cost o la preparació.',costExplain:'El suport estàndard i els acabats senzills redueixen el preu. Cal vigilar que continuïn sent adequats al client.',speedExplain:'Per avançar el lliurament, es prioritza un procés digital curt i es prescindeix d’acabats que necessiten més temps.',mixedExplain:'Aquesta combinació cerca un compromís entre material, acabats, pressupost i termini; no garanteix ser la millor per a tots els clients.',accessibleTriangle:'Prioritats de producció: qualitat, cost i termini',accessibleZone:'Zona',contrast:'Comparació',printBtn:'Imprimir la comparació',qualityText:'qualitat',priceText:'preu',leadText:'termini',recommend:'Recomanació',tradeoff:'Avantatges i limitacions',paperStd:'Cartolina estàndard 300 g/m²',paperSilk:'Cartolina setinada 300 g/m²',paperCoat:'Cartolina estucada 350 g/m²',paperText:'Cartolina texturada 320 g/m²',paperCot:'Paper de cotó 350 g/m²',paperCotHeavy:'Paper de cotó 400 g/m²',finishLow:'Sense acabat addicional',finishMatte:'Plastificat mat',finishSoft:'Laminatge de tacte suau',finishRelief:'Relleu en sec',finishFoil:'Estampació metal·litzada',introSpecs:'Les característiques són una simplificació per visualitzar compromisos. En producció real cal confirmar disponibilitat, terminis, tirada i prova.'},
+ es:{brandSub:'Laboratorio de decisiones gráficas',kicker:'EXPLORA EL COSTE, LA CALIDAD Y EL PLAZO',hero:'Calidad, coste y plazo. <em>Encuentra el equilibrio.</em>',intro:'Explora distintos productos gráficos y observa cómo cambian los materiales, los acabados, el presupuesto y el plazo. La mejor propuesta no siempre es la más cara ni la más rápida: depende de las necesidades del cliente.',principleTitle:'Una regla importante',principleText:'El triángulo es un modelo para razonar, no una ley: en la imprenta, coste, calidad y tiempo no siempre se oponen de la misma forma.',sectionA:'01 / DECIDE',triangleTitle:'¿Qué priorizamos?',triangleSubtitle:'Arrastra el círculo, haz clic o utiliza las flechas.',zones:'zonas',quality:'CALIDAD',qualSub:'Materiales y acabados',cost:'COSTE',costSub:'Precio asequible',time:'PLAZO',timeSub:'Entrega rápida',dragHint:'El punto se mueve libremente. Cada región activa una propuesta diferente.',activeZone:'CONFIGURACIÓN ACTIVA',qualityShort:'Calidad',costShort:'Ahorro',timeShort:'Rapidez',balanceBtn:'◎ Volver al equilibrio',triangleNote:'21 zonas · 500 tarjetas · ejemplos didácticos',productLabel:'PRODUCTO',cards:'Tarjetas de visita · 500 unidades',mockName:'MARINA SERRA',mockRole:'DISEÑO Y ARTES GRÁFICAS',priceLabel:'Precio orientativo',vatInfo:'500 unidades · IVA incluido',termLabel:'Plazo estimado',workDays:'días laborables',qualityLabel:'Calidad percibida',scaleInfo:'escala didáctica /100',techDetails:'Ficha técnica de la propuesta',whyTitle:'¿Por qué cambia esta propuesta?',costDisclaimer:'Importante: precios, plazos y puntuaciones son simulados. No son tarifas comerciales ni garantías de producción.',sectionB:'03 / PONLO A PRUEBA',challengeTitle:'Un cliente te hace un encargo',challengeIntro:'Selecciona una situación. El triángulo no decide por ti: piensa qué condiciones son esenciales y cuáles podrían negociarse.',sectionC:'04 / COMPARA Y ARGUMENTA',compareTitle:'Dos propuestas, dos compromisos',compareIntro:'Guarda una opción A, mueve el punto y guarda una B. Compáralas y explica cuál recomendarías según el cliente.',saveA:'+ Guardar propuesta A',saveB:'+ Guardar propuesta B',swap:'↔ Intercambiar',clear:'Limpiar',print:'Imprimir ficha / PDF',printSubtitle:'Comparación de propuestas · 500 tarjetas de visita',footer:'TRIADA · Laboratorio didáctico · No sustituye un presupuesto profesional real.',zone:'ZONA',proposal:'PROPUESTA',qualityLevel:'Calidad',costLevel:'Precio',timeLevel:'Rapidez',paper:'Soporte',printing:'Impresión',finish:'Acabado',faces:'Caras',logistics:'Entrega',thickness:'Gramaje',colour:'Color',price:'Precio total',days:'Plazo',percQuality:'Calidad percibida',variant:'Configuración',why:'Explicación',priority:'Prioridades',diff:'Diferencia de precio',none:'Sin acabado',standard:'Digital estándar',premium:'Digital de alta definición',express:'Digital exprés',oneside:'Una cara',twoside:'Dos caras',pickup:'Recogida',courier:'Mensajería',matte:'Plastificado mate',soft:'Laminado tacto suave',foil:'Estampación metalizada',relief:'Relieve',gloss:'Barniz brillante',saved:'Guardada',emptyCompare:'Todavía no has guardado ninguna propuesta. Mueve el punto y pulsa «Guardar propuesta A» o «Guardar propuesta B».',compareTip:'Las diferencias de precio y plazo se deben a materiales, acabados y producción; no son presupuestos reales.',questions:'¿Cuál elegirías? Justifícala teniendo en cuenta al cliente.',notSaved:'—',rejected:'No cumple',meets:'Cumple',evaluate:'¿Cómo encaja la propuesta?',conditionBudget:'Presupuesto máximo',conditionDays:'Plazo máximo',conditionQuality:'Calidad orientativa',allGood:'La configuración cumple los tres criterios numéricos del reto. Ahora explica si es realmente adecuada para el cliente.',consider:'La configuración no cumple todos los criterios. Puede ser una alternativa útil si explicas qué tendría que negociar el cliente.',defaultMission:'Exploración libre',defaultMissionText:'Mueve el punto y descubre las consecuencias de cada opción. No hay condiciones obligatorias.',eventMission:'Feria inminente',eventMissionText:'Una pequeña empresa necesita las tarjetas para una feria inminente. El plazo es prioritario.',luxMission:'Marca exclusiva',luxMissionText:'Una marca de diseño quiere transmitir calidad y sensación de producto prémium.',budgetMission:'Asociación local',budgetMissionText:'Una asociación necesita tarjetas correctas sin gastar demasiado.',qualityTerm:'Nivel de calidad',balance:'Equilibrio',mainFocusQ:'Prioridad: calidad',mainFocusC:'Prioridad: ahorro',mainFocusT:'Prioridad: rapidez',mainFocusMix:'Prioridades combinadas',zoneLabel:'Configuración',zoneSubtitle:'Materiales y acabados',printSheetHint:'Guarda A y B para generar una comparación útil en la ficha.',printFail:'Guarda las propuestas A y B antes de imprimir.',selected:'Seleccionada',qualityExplain:'El soporte y los acabados pueden transmitir una calidad percibida más alta, pero suelen incrementar el coste o la preparación.',costExplain:'El soporte estándar y los acabados sencillos reducen el precio. Hay que comprobar que sigan siendo adecuados al cliente.',speedExplain:'Para adelantar la entrega, se prioriza un proceso digital corto y se prescinde de acabados que necesitan más tiempo.',mixedExplain:'Esta combinación busca un compromiso entre material, acabados, presupuesto y plazo; no garantiza ser la mejor para todos los clientes.',accessibleTriangle:'Prioridades de producción: calidad, coste y plazo',accessibleZone:'Zona',contrast:'Comparación',printBtn:'Imprimir comparación',qualityText:'calidad',priceText:'precio',leadText:'plazo',recommend:'Recomendación',tradeoff:'Ventajas y limitaciones',paperStd:'Cartulina estándar 300 g/m²',paperSilk:'Cartulina satinada 300 g/m²',paperCoat:'Cartulina estucada 350 g/m²',paperText:'Cartulina texturizada 320 g/m²',paperCot:'Papel algodón 350 g/m²',paperCotHeavy:'Papel algodón 400 g/m²',finishLow:'Sin acabado adicional',finishMatte:'Plastificado mate',finishSoft:'Laminado tacto suave',finishRelief:'Relieve en seco',finishFoil:'Estampación metalizada',introSpecs:'Las características son una simplificación para visualizar compromisos. En producción real hay que confirmar disponibilidad, plazos, tirada y prueba.'}
+};
+Object.assign(DICT.ca,{sectionD:'02 / LABORATORI DE PRODUCCIÓ',learningTitle:'Què canvia quan produïm?',learningIntro:'Mou el triangle i la tirada. Investiga els costs, el material i les etapes del procés.',tabScale:'Quantitat i cost',tabMaterials:'Materials i acabats',tabTimeline:'Temps de producció',quantityLabel:'Quantes targetes necessitam?',quantityHelp:'Canvia la tirada: el cost total pot pujar mentre baixa el cost per unitat.',units:'unitats',scaleGraphTitle:'Preu per unitat segons la tirada',scaleNote:'Cada procés té un cost inicial que es reparteix entre més o menys unitats. La diferència és especialment visible en l’òfset i els acabats especials.',unitPriceLabel:'Preu / unitat',totalPriceLabel:'Total, IVA inclòs',fixedCostLabel:'Preparació de producció',economyLabel:'En ampliar la tirada, el preu/ud baixa…',breakdownTitle:'D’on surt el preu?',breakdownNote:'Repartiment didàctic del preu final, amb marge i IVA. No és una factura real.',materialsIntro:'Selecciona un concepte per saber què és, quan es fa servir i com afecta el cost o el termini.',timelineIntro:'El termini depèn de les operacions, la preparació i la seva seqüència.',timelineLead:'Termini orientatiu',timelineNote:'Seqüència simplificada: algunes feines es poden solapar i els terminis reals depenen del taller.',paperCost:'Suport',printCost:'Impressió',finishCost:'Acabats',prepCost:'Preparació i tall',shipCost:'Lliurament i urgència',profitCost:'Marge',taxCost:'IVA',amountEffect:'Efecte en aquest pressupost',impactTime:'Temps afegit o preparació',impactMaterials:'Cost del material',detailWhat:'Què és?',detailWhy:'Per què s’utilitza?',detailCost:'Impacte econòmic orientatiu',detailTime:'Impacte en el termini',glossIntro:'Els preus dels elements es mostren en aquesta configuració i tirada, no com a tarifes independents.',stageFile:'Revisió dels arxius',stagePrint:'Impressió',stageFinish:'Acabats especials',stageCut:'Tall i empaquetatge',stageDeliver:'Transport o recollida',daysUnit:'dies',setups:'Preparació de matrius o ajusts',source:'Comparacions reals, valors simulats',quantityMismatch:'Les dues propostes tenen tirades diferents: no comparis només els totals.',noFinish:'Sense acabat addicional',promoRound:'Cantonades arrodonides',promoSpot:'Vernís selectiu',paperUncoated:'Cartolina offset natural 300 g/m²',paperRecycled:'Cartolina reciclada 300 g/m²',finishRounded:'Cantonades arrodonides',finishSpot:'Vernís selectiu brillant',printingDigital:'Impressió digital',printingOffset:'Impressió òfset',printingFast:'Digital urgent',printMethod:'Sistema',unitPrice:'Preu / unitat',quantityField:'Tirada',variantShort:'Perfil',qualityImpact:'Qualitat percebuda',perceptionNote:'Indicador didàctic, no una mesura objectiva',checkMaterial:'Consulta la fitxa del material',productFuture:'Avui: targetes de visita · després: més productes',timelineMore:'El relleu en sec necessita una matriu; el laminat i l’estampació requereixen processos addicionals.',qualityBenefit:'Contribueix a la sensació i la funció que busca el client; no sempre és necessari.',costRebalanced:'Preus reajustats a partir de referències de mercat, sense ser pressuposts reals.'});
+Object.assign(DICT.es,{sectionD:'02 / LABORATORIO DE PRODUCCIÓN',learningTitle:'¿Qué cambia cuando producimos?',learningIntro:'Mueve el triángulo y la tirada. Investiga los costes, el material y las etapas del proceso.',tabScale:'Cantidad y coste',tabMaterials:'Materiales y acabados',tabTimeline:'Tiempo de producción',quantityLabel:'¿Cuántas tarjetas necesitamos?',quantityHelp:'Cambia la tirada: el coste total puede subir mientras baja el coste por unidad.',units:'unidades',scaleGraphTitle:'Precio por unidad según la tirada',scaleNote:'Cada proceso tiene un coste inicial que se reparte entre más o menos unidades. La diferencia destaca en ófset y acabados especiales.',unitPriceLabel:'Precio / unidad',totalPriceLabel:'Total, IVA incluido',fixedCostLabel:'Preparación de producción',economyLabel:'Al ampliar la tirada, el precio/ud baja…',breakdownTitle:'¿De dónde sale el precio?',breakdownNote:'Distribución didáctica del precio final, con margen e IVA. No es una factura real.',materialsIntro:'Selecciona un concepto para saber qué es, cuándo se utiliza y cómo afecta al coste o al plazo.',timelineIntro:'El plazo depende de las operaciones, la preparación y su secuencia.',timelineLead:'Plazo orientativo',timelineNote:'Secuencia simplificada: algunos trabajos pueden solaparse y los plazos reales dependen del taller.',paperCost:'Soporte',printCost:'Impresión',finishCost:'Acabados',prepCost:'Preparación y corte',shipCost:'Entrega y urgencia',profitCost:'Margen',taxCost:'IVA',amountEffect:'Efecto en este presupuesto',impactTime:'Tiempo añadido o preparación',impactMaterials:'Coste del material',detailWhat:'¿Qué es?',detailWhy:'¿Por qué se utiliza?',detailCost:'Impacto económico orientativo',detailTime:'Impacto en el plazo',glossIntro:'Los precios de los elementos se muestran para esta configuración y tirada, no como tarifas independientes.',stageFile:'Revisión de archivos',stagePrint:'Impresión',stageFinish:'Acabados especiales',stageCut:'Corte y empaquetado',stageDeliver:'Transporte o recogida',daysUnit:'días',setups:'Preparación de matrices o ajustes',source:'Comparaciones reales, valores simulados',quantityMismatch:'Las dos propuestas tienen tiradas diferentes: no compares solamente los totales.',noFinish:'Sin acabado adicional',promoRound:'Esquinas redondeadas',promoSpot:'Barniz selectivo',paperUncoated:'Cartulina ófset natural 300 g/m²',paperRecycled:'Cartulina reciclada 300 g/m²',finishRounded:'Esquinas redondeadas',finishSpot:'Barniz selectivo brillante',printingDigital:'Impresión digital',printingOffset:'Impresión ófset',printingFast:'Digital urgente',printMethod:'Sistema',unitPrice:'Precio / unidad',quantityField:'Tirada',variantShort:'Perfil',qualityImpact:'Calidad percibida',perceptionNote:'Indicador didáctico, no una medida objetiva',checkMaterial:'Consulta la ficha del material',productFuture:'Hoy: tarjetas de visita · después: más productos',timelineMore:'El relieve en seco necesita una matriz; el laminado y el estampado requieren procesos adicionales.',qualityBenefit:'Contribuye a la sensación y la función que busca el cliente; no siempre es necesario.',costRebalanced:'Precios reajustados a partir de referencias de mercado, sin ser presupuestos reales.'});
+
+let lang='ca'; const tr=k=>DICT[lang][k]??k; const F=n=>new Intl.NumberFormat(lang==='ca'?'ca-ES':'es-ES',{maximumFractionDigits:0}).format(n);const money=n=>new Intl.NumberFormat(lang==='ca'?'ca-ES':'es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:2}).format(n);
+const V={Q:{x:300,y:60},C:{x:78,y:442},T:{x:522,y:442}};
+// Balanced Voronoi centres computed by centroidal relaxation inside the production triangle.
+// The 21 cells now have nearly equal area; their meaning still follows the triangular priority lattice.
+const SITE_POSITIONS=[[300,115.977],[266.548,176.699],[333.452,176.699],[232.207,236.067],[300,236.075],[367.793,236.067],[197.786,295.295],[265.916,295.037],[334.084,295.037],[402.214,295.295],[163.16,354.61],[231.572,353.863],[300,353.759],[368.428,353.863],[436.84,354.61],[126.875,413.912],[196.593,412.376],[265.57,412.262],[334.43,412.262],[403.407,412.376],[473.125,413.912]];
+const zones=[];
+for(let quality=5;quality>=0;quality--){for(let cost=5-quality;cost>=0;cost--){const time=5-quality-cost;const id=zones.length;const [x,y]=SITE_POSITIONS[id];zones.push({id,quality,cost,time,q:quality/5,c:cost/5,t:time/5,x,y});}}
+// A triangular order-5 lattice gives exactly 21 distinct barycentric priority combinations.
+if(zones.length!==21)throw new Error('21 zones expected');
+const PAPER=[
+ {key:'paperUncoated',gsm:300,unit:.009,quality:35,base:'#f4f3ec',ink:'#1c4651',kind:'natural'},
+ {key:'paperRecycled',gsm:300,unit:.012,quality:42,base:'#e9e2d3',ink:'#35534d',kind:'recycled'},
+ {key:'paperSilk',gsm:300,unit:.014,quality:48,base:'#fff9ee',ink:'#293f4d',kind:'silk'},
+ {key:'paperCoat',gsm:350,unit:.019,quality:59,base:'#f1f5fa',ink:'#203c65',kind:'coated'},
+ {key:'paperText',gsm:320,unit:.032,quality:74,base:'#efe8d9',ink:'#493c38',kind:'textured'},
+ {key:'paperCot',gsm:350,unit:.042,quality:84,base:'#f7f0e3',ink:'#47392f',kind:'cotton'},
+ {key:'paperCotHeavy',gsm:400,unit:.056,quality:91,base:'#f4ead7',ink:'#473324',kind:'cotton'}
+];
+const FINISH={
+ none:{key:'finishLow',unit:0,setup:0,days:0,score:0},
+ matte:{key:'finishMatte',unit:.019,setup:7,days:1.2,score:7},
+ soft:{key:'finishSoft',unit:.039,setup:13,days:2.4,score:12},
+ relief:{key:'finishRelief',unit:.055,setup:52,days:8,score:15},
+ foil:{key:'finishFoil',unit:.072,setup:45,days:5.5,score:15},
+ rounded:{key:'finishRounded',unit:.018,setup:8,days:1,score:5},
+ spot:{key:'finishSpot',unit:.038,setup:24,days:2.5,score:10}
+};
+/* Exactly 21 explicitly designed production identities: one per equal-area Voronoi zone. */
+const BLUEPRINTS=[
+ ['cotton-art','Cotó d’autor amb relleu','Algodón de autor con relieve',6,'relief','digital',2,'pickup','heritage'],
+ ['gold-foil','Distinció metal·litzada','Distinción metalizada',5,'foil','offset',2,'pickup','heritage'],
+ ['silk-touch','Tacte suau exclusiu','Tacto suave exclusivo',5,'soft','digital',2,'pickup','heritage'],
+ ['texture-press','Textura amb relleu sec','Textura con relieve seco',4,'relief','offset',2,'pickup','editorial'],
+ ['cotton-natural','Cotó natural a dues cares','Algodón natural a dos caras',5,'none','digital',2,'pickup','heritage'],
+ ['elegant-foil','Metal·litzada amb agilitat','Metalizada con agilidad',3,'foil','digital',2,'pickup','editorial'],
+ ['coated-matte','Estucada mate professional','Estucada mate profesional',3,'matte','offset',2,'pickup','editorial'],
+ ['textile-edge','Texturada amb cantonades','Texturada con esquinas',4,'rounded','digital',2,'pickup','editorial'],
+ ['brand-gloss','Vernís selectiu de marca','Barniz selectivo de marca',3,'spot','digital',2,'pickup','editorial'],
+ ['clean-finish','Estucada neta i ràpida','Estucada limpia y rápida',3,'none','digital',2,'courier','bold'],
+ ['offset-classic','Clàssica reciclada en òfset','Clásica reciclada en ófset',1,'none','offset',2,'pickup','minimal'],
+ ['economy-satin','Satinada essencial','Satinada esencial',2,'none','offset',2,'pickup','minimal'],
+ ['balanced-round','Estucada amb cantons rodons','Estucada con cantos redondos',3,'rounded','digital',2,'pickup','editorial'],
+ ['recycled-express','Reciclada amb agilitat','Reciclada con agilidad',1,'none','digital',2,'pickup','minimal'],
+ ['fast-matte','Mate exprés de presentació','Mate exprés de presentación',2,'matte','digital',2,'courier','bold'],
+ ['bare-offset','Producció econòmica adaptable','Producción económica adaptable',0,'none','digital',1,'pickup','minimal'],
+ ['two-face-offset','Bàsica a dues cares','Básica a dos caras',0,'none','offset',2,'pickup','minimal'],
+ ['light-digital','Digital reciclada a una cara','Digital reciclada a una cara',1,'none','digital',1,'pickup','minimal'],
+ ['satin-digital','Satinada de lliurament ràpid','Satinada de entrega rápida',2,'none','digital',2,'courier','editorial'],
+ ['priority-digital','Digital prioritària','Digital prioritaria',0,'none','express',2,'courier','bold'],
+ ['fastest-one','Urgència a una cara','Urgencia a una cara',0,'none','express',1,'courier','bold']
+];
+if(BLUEPRINTS.length!==21||new Set(BLUEPRINTS.map(b=>b[0])).size!==21)throw new Error('Invalid 21 card blueprints');
+const VAT=.21, MARGIN=.24;
+const productionName=m=>tr(m==='offset'?'printingOffset':m==='express'?'printingFast':'printingDigital');
+let quantity=500;
+// In the budget-first zone digital wins at short runs; offset can amortize plate costs in long runs.
+function resolvedBlueprint(bp,qty){return bp[0]==='bare-offset'&&qty>=1600?[...bp.slice(0,5),'offset',...bp.slice(6)]:bp;}
+function pricing(bp,qty){
+ const [slug,ca,es,paperIndex,finish,method,sides,service]=resolvedBlueprint(bp,qty);
+ const paper=PAPER[paperIndex],fin=FINISH[finish];
+ // Offset has larger preparation, but cheaper ink per printed card. Express does not automatically shorten specialty processes.
+ const setup=method==='offset'?31:method==='express'?16:9;
+ const inkUnit=(method==='offset'?.013:.027)*(sides===2?1.46:1);
+ const cutUnit=.006;
+ const finishSetup=fin.setup;
+ const extra=method==='express'?16:0;
+ const courier=service==='courier'?7:0;
+ const parts={paper:qty*paper.unit,printing:qty*inkUnit,finishing:fin.unit*qty,prep:setup+finishSetup+qty*cutUnit,shipping:courier+extra};
+ const base=Object.values(parts).reduce((a,b)=>a+b,0);
+ const sale=base/(1-MARGIN),vat=sale*VAT,total=sale+vat;
+ const timeFile=method==='express'?.14:.45, timePrint=method==='offset'?2:method==='express'?.31:1;
+ const timeFinish=fin.days, timeCut=(method==='express'?.20:.5)+(qty>2500?.7:qty>1000?.3:0);
+ const timeShip=service==='courier'?(method==='express'?.30:1):0;
+ const days=Math.max(1,Math.ceil(timeFile+timePrint+timeFinish+timeCut+timeShip));
+ return {total:+total.toFixed(2),unitPrice:total/qty,base,sale,vat,margin:sale-base,parts,setup:setup+fin.setup,days,stages:[['stageFile',timeFile],['stagePrint',timePrint],['stageFinish',timeFinish],['stageCut',timeCut],['stageDeliver',timeShip]],paper,finish,method};
+}
+function configuration(zone,qty=quantity){
+ const bp=resolvedBlueprint(BLUEPRINTS[zone.id],qty),priceModel=pricing(bp,qty),paper=PAPER[bp[3]],finish=bp[4];
+ const perceived=Math.min(100,paper.quality+FINISH[finish].score+(bp[6]===2?3:0));
+ return {id:zone.id,slug:bp[0],names:{ca:bp[1],es:bp[2]},quality:zone.quality,cost:zone.cost,time:zone.time,paper,finish,print:bp[5],sides:bp[6],service:bp[7],design:bp[8],priority:zone.quality>=4?'mainFocusQ':zone.cost>=4?'mainFocusC':zone.time>=4?'mainFocusT':'mainFocusMix',price:priceModel.total,days:priceModel.days,perceived,quantity:qty,zone,priceModel};
+}
+let profiles=zones.map(z=>configuration(z,quantity));
+
+const CHALLENGES=[{id:'free',name:'defaultMission',body:'defaultMissionText',budget:null,days:null,quality:null},{id:'event',name:'eventMission',body:'eventMissionText',budget:160,days:4,quality:32},{id:'lux',name:'luxMission',body:'luxMissionText',budget:310,days:13,quality:78},{id:'budget',name:'budgetMission',body:'budgetMissionText',budget:85,days:7,quality:30}];
+
+const NS='http://www.w3.org/2000/svg';
+function svgEl(tag,attrs){const e=document.createElementNS(NS,tag);Object.entries(attrs||{}).forEach(([k,v])=>e.setAttribute(k,v));return e;}
+const TRIANGLE=[V.Q,V.C,V.T];
+function polygonClip(poly,A,B,D){const out=[];for(let i=0;i<poly.length;i++){const cur=poly[i],prev=poly[(i+poly.length-1)%poly.length];const fc=A*cur.x+B*cur.y-D,fp=A*prev.x+B*prev.y-D;const cin=fc<=1e-7,pin=fp<=1e-7;if(cin!==pin){const t=fp/(fp-fc);out.push({x:prev.x+t*(cur.x-prev.x),y:prev.y+t*(cur.y-prev.y)});}if(cin)out.push(cur)}return out;}
+function voronoiPolygon(zone){let p=TRIANGLE.map(x=>({...x}));for(const other of zones){if(other.id===zone.id)continue;const A=2*(other.x-zone.x),B=2*(other.y-zone.y),D=other.x*other.x+other.y*other.y-zone.x*zone.x-zone.y*zone.y;p=polygonClip(p,A,B,D);if(!p.length)break;}return p;}
+const polygons=zones.map(voronoiPolygon);
+const intensity=(a,b)=>Math.round(225-a*12-b*8);
+function regionColor(z){const palettes={q:[77,165,179],c:[238,185,114],t:[133,157,219]};const mixed=[0,1,2].map(i=>Math.round((palettes.q[i]*z.q+palettes.c[i]*z.c+palettes.t[i]*z.t)*.64+255*.36));return `rgb(${mixed.join(',')})`; }
+function drawTriangle(){const g=$('regions'),gDots=$('sites');g.replaceChildren();gDots.replaceChildren();polygons.forEach((poly,i)=>{const p=svgEl('polygon',{points:poly.map(pt=>`${pt.x.toFixed(3)},${pt.y.toFixed(3)}`).join(' '),fill:regionColor(zones[i]),class:'region', 'data-zone':i});g.append(p);const d=svgEl('circle',{cx:zones[i].x,cy:zones[i].y,r:4.2,class:'site-dot','data-dot':i});gDots.append(d);});}
+function dist2(a,b){return (a.x-b.x)**2+(a.y-b.y)**2;}
+function nearestSite(p){let ix=0,min=Infinity;for(const z of zones){const d=dist2(p,z);if(d<min){min=d;ix=z.id}}return ix;}
+// Closest point on a triangle, so the draggable marker never escapes the artwork.
+function projectSegment(p,a,b){let dx=b.x-a.x,dy=b.y-a.y;let u=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy)));return{x:a.x+u*dx,y:a.y+u*dy};}
+function barycentric(p){const a=V.Q,b=V.C,c=V.T;const den=((b.y-c.y)*(a.x-c.x)+(c.x-b.x)*(a.y-c.y));const u=((b.y-c.y)*(p.x-c.x)+(c.x-b.x)*(p.y-c.y))/den;const v=((c.y-a.y)*(p.x-c.x)+(a.x-c.x)*(p.y-c.y))/den;return{q:u,c:v,t:1-u-v};}
+function clampTriangle(p){const w=barycentric(p);if(w.q>=-1e-8&&w.c>=-1e-8&&w.t>=-1e-8)return p;const opts=[[V.Q,V.C],[V.C,V.T],[V.T,V.Q]].map(([a,b])=>projectSegment(p,a,b));return opts.sort((a,b)=>dist2(a,p)-dist2(b,p))[0];}
+let point={x:302,y:311};let current=nearestSite(point);let selectedA=null,selectedB=null;let challenge='free';let moving=false;let animationFrame=0;let pending=null;
+function setPoint(p){point=clampTriangle(p);const id=nearestSite(point);const changed=id!==current;current=id;updatePoint();if(changed)renderProposal();else updateWeightIndicators();}
+function updatePoint(){for(const [id,p] of [['dragPoint',point],['dragCore',point]]){$(id).setAttribute('cx',p.x);$(id).setAttribute('cy',p.y);}for(const [key,a] of [['Q',V.Q],['C',V.C],['T',V.T]]){let el=$('line'+key);el.setAttribute('x1',point.x);el.setAttribute('y1',point.y);el.setAttribute('x2',a.x);el.setAttribute('y2',a.y);}document.querySelectorAll('.region').forEach((el,i)=>el.classList.toggle('selected',i===current));document.querySelectorAll('.site-dot').forEach((el,i)=>el.classList.toggle('selected',i===current));$('triangle').setAttribute('aria-valuenow',String(current+1));$('triangle').setAttribute('aria-valuetext',`${tr('accessibleZone')} ${current+1}: ${descriptiveName(profiles[current])}, ${money(profiles[current].price)}`);}
+function updateWeightIndicators(){const bary=barycentric(point),q=Math.round(Math.max(0,bary.q)*100),c=Math.round(Math.max(0,bary.c)*100),t=100-q-c;for(const [k,n] of [['Q',q],['C',c],['T',t]]){$('w'+k).textContent=n+'%';$('bar'+k).style.width=n+'%';}}
+function fromPointer(e){const svg=$('triangle'),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const ctm=svg.getScreenCTM();return ctm?pt.matrixTransform(ctm.inverse()):point;}
+function bindTriangle(){const svg=$('triangle');svg.addEventListener('pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;moving=true;svg.setPointerCapture(e.pointerId);setPoint(fromPointer(e));});svg.addEventListener('pointermove',e=>{if(!moving)return;const p=fromPointer(e);pending=p;if(!animationFrame)animationFrame=requestAnimationFrame(()=>{if(pending)setPoint(pending);animationFrame=0;pending=null;});});for(const event of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(event,e=>{if(pending){setPoint(pending);pending=null;}moving=false;});svg.addEventListener('keydown',e=>{let p={...point},d=e.shiftKey?24:11;if(e.key==='ArrowLeft')p.x-=d;else if(e.key==='ArrowRight')p.x+=d;else if(e.key==='ArrowUp')p.y-=d;else if(e.key==='ArrowDown')p.y+=d;else if(e.key==='Home')p={x:300,y:315};else return;e.preventDefault();setPoint(p);});$('resetPoint').addEventListener('click',()=>setPoint({x:300,y:315}));}
+function descriptiveName(profile){return profile.names[lang];}
+function description(profile){const out=[];if(profile.quality>=4)out.push(tr('qualityExplain'));else if(profile.time>=4)out.push(tr('speedExplain'));else if(profile.cost>=4)out.push(tr('costExplain'));else out.push(tr('mixedExplain'));
+ if(profile.finish==='foil')out.push(lang==='ca'?'L’estampació metal·litzada necessita preparació addicional i encareix la tirada.':'La estampación metalizada necesita preparación adicional y encarece la tirada.');
+ else if(profile.finish==='relief')out.push(lang==='ca'?'El relleu en sec aporta textura, però no és compatible amb tots els terminis urgents.':'El relieve en seco aporta textura, pero no es compatible con todos los plazos urgentes.');
+ if(profile.print==='express')out.push(lang==='ca'?'El torn d’impressió urgent té un recàrrec simulat.':'El turno de impresión urgente tiene un recargo simulado.');if(profile.id===15)out.push(lang==='ca'?'En tirades curtes és més econòmic el digital; quan la tirada creix, l’òfset pot amortitzar les planxes.':'En tiradas cortas resulta más económico el digital; al crecer la tirada, el ófset puede amortizar las planchas.');
+ return out.join(' ');}
+const spec=(key,value)=>`<div class="spec"><label>${key}</label><strong>${value}</strong></div>`;
+function renderProposal(){const a=profiles[current];$('zoneTitle').textContent=descriptiveName(a);$('zoneNumber').textContent=String(a.id+1).padStart(2,'0')+'/21';$('variantIndex').textContent=`${tr('proposal')} ${String(a.id+1).padStart(2,'0')} · 21`;$('proposalTitle').textContent=descriptiveName(a);$('proposalSub').textContent=tr(a.priority);$('price').textContent=money(a.price);$('vatInfo').textContent=`${F(quantity)} ${tr('units')} · IVA ${lang==='ca'?'inclòs':'incluido'}`;/* El selector multifactoria es manté independent de la proposta. */$('printSub').textContent=`${tr('contrast')} · ${F(quantity)} ${tr('units')}`;$('days').textContent=String(a.days);$('qualScore').textContent=a.perceived+'/100';$('materialFlag').textContent=`${a.paper.gsm} g/m²`;$('cardThickness').textContent=tr(FINISH[a.finish].key);
+ const front=$('frontCard'),back=$('backCard'),stack=$('stack'),scene=$('previewScene');const isDark=a.quality>=4&&a.finish==='foil';front.style.setProperty('--paper',isDark?'#163341':a.paper.base);front.style.setProperty('--frontInk',isDark?'#f3e4bd':a.paper.ink);front.style.setProperty('--accent',a.quality>=4?'#b69346':a.time>=3?'#1fb4be':'#0b7d8f');front.style.setProperty('--corners',a.finish==='rounded'?'26px':a.quality>=3?'12px':'5px');front.classList.toggle('texture',a.paper.key==='paperText'||a.paper.key==='paperCot'||a.paper.key==='paperCotHeavy');front.classList.toggle('gloss',a.finish==='matte'||a.finish==='spot');front.classList.toggle('soft-touch',a.finish==='soft');front.classList.toggle('rounded-cut',a.finish==='rounded');front.classList.toggle('spot-varnish',a.finish==='spot');for(const family of ['heritage','bold','editorial','minimal'])front.classList.toggle('design-'+family,a.design===family);back.classList.toggle('blank',a.sides===1);back.querySelector('.back-copy').textContent=a.sides===1?'':'ESTUDI · TRIA';front.classList.toggle('foil',a.finish==='foil');front.classList.toggle('emboss',a.finish==='relief');back.style.setProperty('--back',a.quality>=4?'#e3d3b7':a.quality>=2?'#d6e7ed':'#e1eff0');scene.style.background=a.quality>=4?'radial-gradient(circle at 35% 33%,#fff 0%,transparent 45%),linear-gradient(135deg,#e9ddd2,#c6b9a7)':a.time>=3?'radial-gradient(circle at 35% 33%,#fff 0%,transparent 45%),linear-gradient(135deg,#e4f4f7,#b8d8de)':'radial-gradient(circle at 35% 33%,#fff 0%,transparent 45%),linear-gradient(135deg,#e4ecef,#c5d4db)';stack.style.setProperty('--card-thickness',a.paper.gsm);front.style.boxShadow=a.paper.gsm>=350?'4px 5px 0 #c5ced1,6px 8px 0 #b0c0c5,9px 12px 0 #8ea5ae':'3px 4px 0 #cbd5d9,5px 7px 0 #a9bac2';
+ $('specGrid').innerHTML=[spec(tr('paper'),tr(a.paper.key)),spec(tr('printing'),productionName(a.print)),spec(tr('faces'),a.sides===2?tr('twoside'):tr('oneside')),spec(tr('finish'),tr(FINISH[a.finish].key)),spec(tr('logistics'),tr(a.service)),spec(tr('priority'),tr(a.priority))].join('');$('whyText').textContent=description(a);updatePoint();updateWeightIndicators();renderMission();renderLab();}
+function renderMission(){const ch=CHALLENGES.find(x=>x.id===challenge);const info=[];if(ch.budget)info.push(`<span class="condition">${tr('conditionBudget')}: <b>${money(ch.budget)}</b></span>`);if(ch.days)info.push(`<span class="condition">${tr('conditionDays')}: <b>${ch.days} ${tr('workDays')}</b></span>`);if(ch.quality)info.push(`<span class="condition">${tr('conditionQuality')}: <b>${ch.quality}/100</b></span>`);$('missionConditions').innerHTML=info.join('');const a=profiles[current];const box=$('missionResult');if(ch.id==='free'){box.innerHTML=`<strong>${tr(ch.name)}</strong><p>${tr(ch.body)}</p>`;return;}
+ const checks=[[a.price<=ch.budget,`${tr('conditionBudget')}: ${money(a.price)} / ${money(ch.budget)}`],[a.days<=ch.days,`${tr('conditionDays')}: ${a.days} / ${ch.days}`],[a.perceived>=ch.quality,`${tr('conditionQuality')}: ${a.perceived} / ${ch.quality}`]];box.innerHTML=`<strong>${tr(ch.name)}</strong><p>${tr(ch.body)}</p><div class="criteria">${checks.map(([yes,text])=>`<div class="criterion ${yes?'ok':'bad'}"><span class="dot">${yes?'✓':'⚠'}</span><span>${text} · <b>${tr(yes?'meets':'rejected')}</b></span></div>`).join('')}</div><p>${tr(checks.every(c=>c[0])?'allGood':'consider')}</p>`;}
+function savedCopy(p){return {...p,zone:undefined,paper:{...p.paper}};}
+function saveSlot(which){const p=savedCopy(profiles[current]);if(which==='A')selectedA=p;else selectedB=p;renderCompare();}
+function formatPriority(p){return tr(p.priority);}
+function renderCompare(){const p1=selectedA,p2=selectedB;const fields=[[tr('variant'),p=>`${String(p.id+1).padStart(2,'0')} · ${descriptiveName(p)}`],[tr('paper'),p=>tr(p.paper.key)],[tr('printing'),p=>productionName(p.print)],[tr('finish'),p=>tr(FINISH[p.finish].key)],[tr('faces'),p=>p.sides===2?tr('twoside'):tr('oneside')],[tr('logistics'),p=>tr(p.service)],[tr('quantityField'),p=>F(p.quantity)],[tr('unitPrice'),p=>money(p.price/p.quantity)],[tr('price'),p=>money(p.price)],[tr('days'),p=>`${p.days} ${tr('workDays')}`],[tr('percQuality'),p=>`${p.perceived}/100`],[tr('priority'),p=>tr(p.priority)]];
+ if(!p1&&!p2){$('comparisonContent').className='compare-empty';$('comparisonContent').textContent=tr('emptyCompare');return;}
+ $('comparisonContent').className='';let html=`<table class="compare-table"><thead><tr><th>${tr('contrast')}</th><th>${tr('proposal')} A ${p1?'<span class="saved-mini">'+tr('saved')+'</span>':''}</th><th>${tr('proposal')} B ${p2?'<span class="saved-mini">'+tr('saved')+'</span>':''}</th></tr></thead><tbody>${fields.map(([k,get])=>`<tr><td>${k}</td><td>${p1?get(p1):tr('notSaved')}</td><td>${p2?get(p2):tr('notSaved')}</td></tr>`).join('')}</tbody></table>`;
+ if(p1&&p2){let diff=p2.price-p1.price;html+=`<p><strong>${tr('diff')} (B − A): ${money(diff)}</strong></p>${p1.quantity!==p2.quantity?`<p class="compare-warning">⚠ ${tr('quantityMismatch')}</p>`:''}<div class="why"><b>${tr('questions')}</b><p>${tr('compareTip')}</p></div>`;}
+ $('comparisonContent').innerHTML=html;
+}
+function changeLanguage(to){lang=to;document.documentElement.lang=to;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=tr(e.dataset.i));document.querySelectorAll('[data-html]').forEach(e=>e.innerHTML=tr(e.dataset.html));document.querySelectorAll('[data-svg-i]').forEach(e=>e.textContent=tr(e.dataset.svgI));$('langCA').setAttribute('aria-pressed',String(to==='ca'));$('langES').setAttribute('aria-pressed',String(to==='es'));$('triangle').setAttribute('aria-label',tr('accessibleTriangle'));renderChallengeOptions();renderProposal();renderCompare();}
+function renderChallengeOptions(){const el=$('challenge');el.replaceChildren();CHALLENGES.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=tr(c.name);el.append(o)});el.value=challenge;}
+
+const LAB_NOTES={
+ ca:{digital:['Impressió directa des de l’arxiu, sense planxes òfset.','Flexible per a tirades curtes; preparació menor, cost unitari que disminueix més lentament.','El temps correspon a preparar i imprimir la tirada.'],offset:['Impressió amb planxes i una preparació més llarga.','Pot resultar interessant per a tirades mitjanes i llargues: la preparació es reparteix entre moltes unitats.','Cal preparar planxes i posar la màquina a punt.'],express:['Impressió digital amb prioritat de torn.','Pot escurçar la part de la impressió, però no elimina les esperes dels acabats especials.','La prioritat del taller pot implicar un recàrrec.'],
+ none:['La targeta no rep cap tractament addicional després d’imprimir i tallar.','És una opció funcional i econòmica quan no cal cap textura especial.','No afegeix una operació d’acabat.'],
+ matte:['Una pel·lícula fina aplicada sobre la superfície impresa que redueix la brillantor.','Protegeix el suport i dona un aspecte mat; pot dificultar el reciclatge.','Cal preparar el laminat i deixar temps per manipular-lo i tallar-lo.'],
+ soft:['Laminat superficial de tacte suau, sovint descrit com a vellutat.','Aporta una sensació diferenciada, però sol encarir la producció.','Afegeix una operació de laminat i els seus ajusts.'],
+ foil:['Aplicació d’una làmina metal·litzada mitjançant una matriu i pressió.','Destaca logotips i detalls, no substitueix una impressió a tot color.','La preparació de la matriu i el procés especial poden allargar el termini.'],
+ relief:['Deformació del suport amb una matriu, sense aplicar-hi tinta.','Crea un volum i una textura tàctil; necessita un disseny compatible.','Fabricar la matriu, fer proves i donar el relleu són operacions específiques.'],
+ rounded:['Tall o troquelatge per arrodonir les cantonades.','Modifica l’aparença i redueix les puntes, però no canvia el tipus de paper.','Implica una operació de tall o un troquel addicional.'],
+ spot:['Capa de vernís brillant en zones seleccionades, com ara un logotip.','Crea contrast entre superfícies, sense canviar tot el material.','Requereix preparar el vernís i registrar l’aplicació sobre la impressió.'],
+ natural:['Cartolina no estucada d’aspecte natural.','Bona per a una estètica senzilla; pot reproduir el color amb menys vivacitat.','El seu gramatge ajuda a determinar-ne la rigidesa.'],recycled:['Cartolina fabricada amb fibres reciclades.','Pot tenir un to menys blanc i una textura perceptible.','Cal confirmar certificacions i compatibilitats abans d’un treball real.'],silk:['Cartolina de superfície llisa i tacte satinat.','Compromís entre presentació i cost per a targetes corporatives.','La superfície condiciona el resultat de la impressió.'],coated:['Cartolina amb una capa superficial d’estucat.','Permet una bona reproducció d’imatge i color; ús freqüent en targetes.','El gramatge més alt aporta rigidesa, no sempre una qualitat més adequada.'],textured:['Suport amb textura perceptible al tacte.','Aporta personalitat a la peça; pot exigir proves segons la tinta i el disseny.','El preu del suport és superior al d’una cartolina estàndard.'],cotton:['Cartolina amb fibres de cotó de tacte més orgànic.','Ideal per a propostes artesanals i experiències tàctils, però no per a tots els encàrrecs.','El suport i la manipulació especial incrementen el cost.']},
+ es:{digital:['Impresión directa desde el archivo, sin planchas ófset.','Flexible para tiradas cortas: menor preparación, pero el coste unitario disminuye más lentamente.','El plazo incluye preparar e imprimir la tirada.'],offset:['Impresión con planchas y una preparación más larga.','Puede convenir en tiradas medias y largas: la preparación se reparte entre más unidades.','Hay que preparar planchas y poner a punto la máquina.'],express:['Impresión digital con prioridad en la cola de producción.','Puede acortar la impresión, pero no elimina los plazos de los acabados especiales.','La prioridad puede implicar un recargo.'],
+ none:['La tarjeta no recibe tratamientos adicionales tras impresión y corte.','Es una solución práctica y económica si no hacen falta texturas especiales.','No añade una operación de acabado.'],
+ matte:['Una película fina aplicada sobre la impresión que reduce los reflejos.','Protege la superficie y proporciona aspecto mate; puede complicar el reciclado.','Hay que preparar el laminado y añadir tiempo de manipulación y corte.'],
+ soft:['Laminado superficial de tacto aterciopelado.','Aporta una sensación diferenciada, pero suele encarecer el trabajo.','Añade una operación de laminado y sus ajustes.'],
+ foil:['Aplicación de lámina metalizada mediante matriz y presión.','Destaca logotipos y detalles; no sustituye una impresión a todo color.','Preparar la matriz y el proceso especial puede alargar el plazo.'],
+ relief:['Deformación del soporte con una matriz, sin añadir tinta.','Crea volumen y textura táctil; requiere un diseño compatible.','Fabricar la matriz, hacer pruebas y aplicar el relieve son pasos propios.'],
+ rounded:['Corte o troquelado para redondear las esquinas.','Modifica la apariencia y elimina puntas, pero no cambia el soporte.','Implica una operación de corte o troquel adicional.'],
+ spot:['Capa de barniz brillante en zonas seleccionadas, por ejemplo, un logotipo.','Crea contraste de superficies sin cambiar todo el material.','Requiere preparación y registro de la aplicación.'],
+ natural:['Cartulina no estucada de apariencia natural.','Adecuada para estética sencilla, aunque el color puede verse menos vivo.','Su gramaje influye en la rigidez final.'],recycled:['Cartulina fabricada con fibras recicladas.','Puede presentar un blanco menos intenso y textura visible.','Hay que verificar certificaciones y compatibilidades en producción real.'],silk:['Cartulina lisa con un tacto satinado.','Equilibra presentación y coste en tarjetas corporativas.','La superficie influye en el resultado de la impresión.'],coated:['Cartulina con una capa de estucado.','Permite una buena reproducción de imágenes y color.','El gramaje más alto da rigidez, pero no siempre es la elección óptima.'],textured:['Soporte con textura perceptible al tacto.','Aporta personalidad; puede requerir pruebas según el diseño y la tinta.','Suele costar más que una cartulina estándar.'],cotton:['Cartulina con fibras de algodón y tacto orgánico.','Puede ir bien en propuestas artesanales, no en todos los encargos.','El soporte y la manipulación encarecen la producción.']}
+};
+let activeTab='scale', selectedTerm='finish';
+function setQuantity(q){quantity=Math.max(100,Math.min(5000,Math.round(q/100)*100));profiles=zones.map(z=>configuration(z,quantity));$('quantityRange').value=String(quantity);renderProposal();renderCompare();}
+function chartCoords(qty,price,min,max){let x=54+(qty-100)/4900*506,y=228-(price-min)/(max-min||1)*170;return {x,y};}
+function renderScaleChart(a){const qtys=[100,200,350,500,750,1000,1500,2000,3000,4000,5000],pts=qtys.map(q=>({qty:q,cost:(typeof priceFor==='function'?priceFor(a.id,q):pricing(BLUEPRINTS[a.id],q)).unitPrice}));let min=0,max=Math.max(...pts.map(p=>p.cost))*1.13;
+ const paths=pts.map(p=>chartCoords(p.qty,p.cost,min,max));$('scaleLine').setAttribute('d',paths.map((p,i)=>`${i===0?'M':'L'}${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' '));$('scaleArea').setAttribute('d',`M${paths[0].x},228 `+paths.map(p=>`L${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' ')+' L560,228 Z');
+ const cur=chartCoords(quantity,a.priceModel.unitPrice,min,max);$('scaleMarker').setAttribute('cx',cur.x);$('scaleMarker').setAttribute('cy',cur.y);$('scaleMarkerHalo').setAttribute('cx',cur.x);$('scaleMarkerHalo').setAttribute('cy',cur.y);$('scaleCursor').setAttribute('x1',cur.x);$('scaleCursor').setAttribute('x2',cur.x);const bx=Math.min(449,Math.max(57,cur.x-55)),by=Math.max(8,Math.min(260,cur.y-46));$('scaleBubble').innerHTML=`<rect class="graph-price-pill" x="${bx}" y="${by}" width="116" height="25" rx="8"/><text class="graph-price-text" x="${bx+58}" y="${by+17}" text-anchor="middle">${money(a.priceModel.unitPrice)}/u</text>`;$('scaleChart').setAttribute('aria-valuenow',String(quantity));
+ $('scaleAxis').innerHTML=[0,.25,.5,.75,1].map(v=>`<line x1="54" x2="560" y1="${(228-v*170).toFixed(2)}" y2="${(228-v*170).toFixed(2)}" stroke="#dce9e9" stroke-dasharray="4 5"/>`).join('');
+ const xlabels=[100,1000,2500,5000].map(n=>`<text x="${(54+(n-100)/4900*506).toFixed(2)}" y="254" font-size="13" fill="#6b8490" text-anchor="middle">${F(n)}</text>`).join('');
+ const ylabels=[0,.5,1].map(v=>`<text x="45" y="${(232-v*170).toFixed(2)}" font-size="12" fill="#6b8490" text-anchor="end">${money(max*v)}</text>`).join('');
+ $('scaleLabels').innerHTML=xlabels+ylabels;
+}
+function renderBreakdown(a){let m=a.priceModel,{paper,printing,finishing,prep,shipping}=m.parts;const arr=[['paperCost',paper,'#18a4a0'],['printCost',printing,'#557dd4'],['finishCost',finishing,'#bb8c5e'],['prepCost',prep,'#869aaa'],['shipCost',shipping,'#b5a3bd'],['profitCost',m.margin,'#e09c50'],['taxCost',m.vat,'#c88fa1']];const total=m.total;
+ const breakdownHTML=`<div class="cost-stack">${arr.filter(i=>i[1]>0).map(([key,value,color])=>`<span title="${tr(key)}: ${money(value)}" style="width:${(100*value/total).toFixed(3)}%;background:${color}"></span>`).join('')}</div><div class="cost-legend">${arr.map(([key,value,color])=>`<div><i style="background:${color}"></i><span>${tr(key)}</span><strong>${money(value)}</strong></div>`).join('')}</div>`;$('breakdownBarsSticky').innerHTML=breakdownHTML;
+}
+function detailTerm(a){if(selectedTerm==='paper')return {name:tr(a.paper.key),key:a.paper.kind,price:a.priceModel.parts.paper,days:0};if(selectedTerm==='method')return {name:productionName(a.print),key:a.print==='express'?'express':a.print,price:a.priceModel.parts.printing,days:a.priceModel.stages[1][1]};return {name:tr(FINISH[a.finish].key),key:a.finish,price:a.priceModel.parts.finishing+FINISH[a.finish].setup,days:FINISH[a.finish].days};}
+function renderKnowledge(a){const term=detailTerm(a),info=LAB_NOTES[lang][term.key]||LAB_NOTES[lang].natural;
+ const labels=[['detailWhat',info[0]],['detailWhy',info[1]],['detailTime',info[2]]];
+ $('knowledgeCard').innerHTML=`<div class="knowledge-head"><span>${selectedTerm==='paper'?'▤':selectedTerm==='method'?'◉':'✦'}</span><div><small>${tr('detailWhat')}</small><h3>${term.name}</h3></div></div><div class="knowledge-columns">${labels.map(([key,text])=>`<div><small>${tr(key)}</small><p>${text}</p></div>`).join('')}</div><div class="knowledge-impact"><div><small>${tr('detailCost')}</small><strong>${money(term.price)}</strong></div><div><small>${tr('detailTime')}</small><strong>${term.days?`${term.days} ${tr('daysUnit')}`:'—'}</strong></div></div><p class="tiny">${tr('glossIntro')}</p>`;
+}
+function renderTimeline(a){const stages=a.priceModel.stages.filter(([name,v])=>v>0),sum=stages.reduce((v,p)=>v+p[1],0);$('timelineDays').textContent=`${a.days} ${tr('daysUnit')}`;
+ $('timelineStages').innerHTML=stages.map(([name,days],i)=>`<div class="timeline-step"><div class="timeline-step-index">${String(i+1).padStart(2,'0')}</div><div class="timeline-step-info"><strong>${tr(name)}</strong><div class="timeline-step-track"><span style="width:${Math.max(7,(days/sum)*100).toFixed(1)}%"></span></div></div><div class="timeline-step-days">${days.toLocaleString(lang==='ca'?'ca-ES':'es-ES',{maximumFractionDigits:1})} ${tr('daysUnit')}</div></div>`).join('');
+}
+function renderLab(){let a=profiles[current];$('quantityOutput').textContent=F(quantity);$('labBadge').textContent=`${F(quantity)} ${tr('units')}`;$('triangleNote').textContent=`21 ${tr('zones')} · ${F(quantity)} ${tr('units')}`; if($('quickQuantityOut')) $('quickQuantityOut').textContent=F(quantity); if($('quickQuantity')) $('quickQuantity').value=String(quantity); if(typeof refreshProductSelectors === 'function') refreshProductSelectors();
+ $('labUnitPrice').textContent=money(a.price/quantity);$('labTotalPrice').textContent=money(a.price);$('labFixedCost').textContent=money(a.priceModel.setup);
+ const doubled=(typeof priceFor==='function'?priceFor(current,Math.min(5000,quantity*2)):pricing(BLUEPRINTS[current],Math.min(5000,quantity*2))),change=100*(1-doubled.unitPrice/a.priceModel.unitPrice);$('labEconomy').textContent=quantity>=5000?'—':`${Math.max(0,change).toFixed(1).replace('.',',')} %`;
+ renderScaleChart(a);renderBreakdown(a);
+ $('materialButtons').innerHTML=[['paper',tr(a.paper.key)],['method',productionName(a.print)],['finish',tr(FINISH[a.finish].key)]].map(([key,label])=>`<button class="gloss-btn ${selectedTerm===key?'active':''}" data-gloss="${key}" type="button">${label} <span>ⓘ</span></button>`).join('');renderKnowledge(a);renderTimeline(a);
+}
+function bindLab(){
+ $('quantityRange').addEventListener('input',e=>setQuantity(Number(e.target.value))); if($('quickQuantity')) $('quickQuantity').addEventListener('input',e=>setQuantity(Number(e.target.value))); if($('quickProduct')) $('quickProduct').addEventListener('change',e=>updateProduct(e.target.value));
+ document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{activeTab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>{const on=x.dataset.tab===activeTab;x.classList.toggle('active',on);x.setAttribute('aria-selected',String(on))});document.querySelectorAll('[data-panel]').forEach(x=>x.classList.toggle('hidden',x.dataset.panel!==activeTab));}));
+ $('materialButtons').addEventListener('click',e=>{const b=e.target.closest('[data-gloss]');if(!b)return;selectedTerm=b.dataset.gloss;renderLab();});
+}
+
+$('langCA').addEventListener('click',()=>changeLanguage('ca'));$('langES').addEventListener('click',()=>changeLanguage('es'));
+$('challenge').addEventListener('change',e=>{challenge=e.target.value;renderMission();});$('saveA').addEventListener('click',()=>saveSlot('A'));$('saveB').addEventListener('click',()=>saveSlot('B'));$('swap').addEventListener('click',()=>{[selectedA,selectedB]=[selectedB,selectedA];renderCompare();});$('clearCompare').addEventListener('click',()=>{selectedA=selectedB=null;renderCompare();});$('printSheet').addEventListener('click',()=>{if(!selectedA||!selectedB){$('comparisonContent').textContent=tr('printFail');$('comparisonContent').className='compare-empty';$('comparisonContent').scrollIntoView({behavior:'smooth',block:'center'});return;}window.print();});
+// Pre-select the nearly balanced region, but preserve free movement (not snapped to a node).
+drawTriangle();bindTriangle();bindLab();changeLanguage('ca');setPoint({x:300,y:314});
+</script>
+<script>'use strict';
+/* TRIADA 0.3: extensió de catàleg, gràfics i activitats sense dependències. */
+const V3_LABELS={
+ ca:{v3Badge:'LABORATORI · 1.0 · 5 PRODUCTES',flyers:'Fullets publicitaris',trifold:'Tríptics',posters:'Cartells',booklets:'Catàlegs i quadernets',cards:'Targetes de visita',v3DigitalTab:'Digital vs. òfset',v3MapTab:'Mapa de propostes',v3LayersTab:'Capes i acabats',v3DigitalDesc:'Compara el cost d’impressió per a la mateixa proposta i tirada. Explica al client per què convé una tecnologia o l’altra.',v3DigitalTitle:'Cost total segons la tirada',v3DigitalNote:'Comparació didàctica dels costs de producció (sense IVA ni marge) amb el mateix producte i acabat. En formats grans, la impressió òfset pot no ser viable.',v3MapDesc:'Cada punt representa una configuració, amb el preu a l’eix horitzontal i el termini al vertical. Toca un punt per seleccionar-la.',v3MapTitle:'Preu i termini de les 21 propostes',v3LayersDesc:'Activa o amaga les capes: així pots explicar al client què aporta cada element del producte.',v3NotebookSection:'05 / QUADERN D’ASSESSORAMENT',v3NotebookTitle:'Investiga i explica-ho al client',v3NotebookSub:'Sis petits reptes opcionals. Experimenta, guarda dades reals del simulador i escriu respostes que s’inclouran al teu informe PDF.',v3Learner:'Nom i llinatges',v3Download:'↓ Descarregar informe PDF',v3ClearNotebook:'Netejar respostes',v3Privacy:'Les dades es desen només en aquest navegador. No es transfereixen a cap servidor.',v3Capture:'Capturar la proposta actual',v3CapturePair:'Guardar comparació A/B',v3CaptureQty:'Registrar preus de 100, 500 i 2.000 unitats',v3CaptureOffset:'Registrar digital i òfset',v3Answered:'Amb resposta',v3Empty:'Sense resposta',v3Evidence:'Dades capturades',v3Answer:'La teva resposta al client',v3AnswerPlace:'Explica-ho amb les teves paraules. No basta repetir el preu: justifica la decisió.',v3ReportNeedName:'Introdueix el teu nom i llinatges abans de descarregar el PDF.',v3ClearAsk:'Vols esborrar totes les respostes i proves del quadern? Les propostes A i B es conservaran.',v3ClearDone:'S’han esborrat les respostes del quadern.',v3ReportReady:'Informe descarregat. Revisa’l abans d’entregar-lo.',v3OffsetNo:'La impressió òfset no és una alternativa comparable per a aquest format gran dins el model.',v3OffsetDigital:'Digital',v3OffsetOffset:'Òfset',v3OffsetCheaper:'Sistema més econòmic',v3OffsetEqual:'Punt d’equilibri estimat',v3OffsetNoCross:'No hi ha creuament entre 100 i 5.000 unitats',v3NoSelection:'Encara no has guardat dues propostes.',v3CompareWarning:'Les propostes tenen productes diferents: compara-les com a opcions comercials, no com a peces equivalents.',v3LayersPaper:'Suport',v3LayersPrint:'Impressió',v3LayersFinish:'Acabat',v3LayersSpecial:'Operacions addicionals',v3LayersExplain:'Les capes són una representació conceptual i no reprodueixen l’estructura física exacta.',v3MapHint:'Les propostes més barates no són necessàriament les més adequades per a cada client.',v3AskClient:'Què li diries al client?',v3ScalePrompt:'Explica per què el preu total puja mentre el preu per unitat pot baixar.',v3ReportOptional:'Activitat opcional: les respostes no es corregeixen automàticament.',v3Q1:'1. El misteri del preu per unitat',v3Q2:'2. Val la pena pagar més?',v3Q3:'3. Per què triga més?',v3Q4:'4. Assessora un client',v3Q5:'5. Digital o òfset?',v3Q6:'6. Què has après?',v3B1:'Compara una mateixa configuració a 100, 500 i 2.000 unitats. Explica la diferència entre cost total i preu per unitat.',v3B2:'Desa una proposta A econòmica i una B amb més acabats. Argumenta a quin client recomanaries cadascuna.',v3B3:'Cerca una proposta amb processos especials. Identifica què afegeixen al termini i per què.',v3B4:'Un client necessita material per a una fira i disposa de pocs dies. Selecciona una alternativa i justifica què prioritzaries i què negociaries.',v3B5:'Utilitza el gràfic digital/òfset. Explica per què pot canviar el sistema més rendible en augmentar les unitats.',v3B6:'Quina relació has observat entre qualitat percebuda, cost, termini i necessitats reals del client?',v3ProductTip:'Cada família té materials, acabats i costos propis. La mateixa posició del triangle representa prioritats, no el mateix procés.',quickDockKicker:'CONTROL RÀPID',quickDockTitle:'Canvia el producte i la tirada',quickDockNote:'Aquest panell roman visible mentre explores els gràfics i compares opcions.'},
+ es:{v3Badge:'LABORATORIO · 1.0 · 5 PRODUCTOS',flyers:'Folletos publicitarios',trifold:'Trípticos',posters:'Carteles',booklets:'Catálogos y cuadernillos',cards:'Tarjetas de visita',v3DigitalTab:'Digital vs. ófset',v3MapTab:'Mapa de propuestas',v3LayersTab:'Capas y acabados',v3DigitalDesc:'Compara el coste de impresión para la misma propuesta y tirada. Explica al cliente por qué conviene una tecnología u otra.',v3DigitalTitle:'Coste total según la tirada',v3DigitalNote:'Comparación didáctica de los costes de producción (sin IVA ni margen) con el mismo producto y acabado. En formatos grandes, el ófset puede no ser viable.',v3MapDesc:'Cada punto representa una configuración, con el precio en el eje horizontal y el plazo en el vertical. Pulsa un punto para seleccionarla.',v3MapTitle:'Precio y plazo de las 21 propuestas',v3LayersDesc:'Activa u oculta las capas: así puedes explicar al cliente qué aporta cada elemento del producto.',v3NotebookSection:'05 / CUADERNO DE ASESORAMIENTO',v3NotebookTitle:'Investiga y explícaselo al cliente',v3NotebookSub:'Seis pequeños retos opcionales. Experimenta, guarda datos reales del simulador y escribe respuestas que aparecerán en tu informe PDF.',v3Learner:'Nombre y apellidos',v3Download:'↓ Descargar informe PDF',v3ClearNotebook:'Borrar respuestas',v3Privacy:'Los datos se guardan únicamente en este navegador. No se envían a ningún servidor.',v3Capture:'Capturar la propuesta actual',v3CapturePair:'Guardar comparación A/B',v3CaptureQty:'Registrar precios de 100, 500 y 2.000 unidades',v3CaptureOffset:'Registrar digital y ófset',v3Answered:'Con respuesta',v3Empty:'Sin responder',v3Evidence:'Datos capturados',v3Answer:'Tu respuesta al cliente',v3AnswerPlace:'Explícalo con tus palabras. No basta repetir el precio: justifica la decisión.',v3ReportNeedName:'Introduce tu nombre y apellidos antes de descargar el PDF.',v3ClearAsk:'¿Quieres borrar todas las respuestas y evidencias del cuaderno? Las propuestas A y B se conservarán.',v3ClearDone:'Se han borrado las respuestas del cuaderno.',v3ReportReady:'Informe descargado. Revísalo antes de entregarlo.',v3OffsetNo:'La impresión ófset no es una alternativa comparable para este gran formato dentro del modelo.',v3OffsetDigital:'Digital',v3OffsetOffset:'Ófset',v3OffsetCheaper:'Sistema más económico',v3OffsetEqual:'Punto de equilibrio estimado',v3OffsetNoCross:'No hay cruce entre 100 y 5.000 unidades',v3NoSelection:'Todavía no has guardado dos propuestas.',v3CompareWarning:'Las propuestas son de diferentes productos: compáralas como alternativas comerciales, no como piezas equivalentes.',v3LayersPaper:'Soporte',v3LayersPrint:'Impresión',v3LayersFinish:'Acabado',v3LayersSpecial:'Operaciones adicionales',v3LayersExplain:'Las capas son una representación conceptual y no reproducen la estructura física exacta.',v3MapHint:'Las propuestas más baratas no son necesariamente las mejores para cada cliente.',v3AskClient:'¿Qué le dirías al cliente?',v3ScalePrompt:'Explica por qué sube el precio total mientras puede bajar el precio por unidad.',v3ReportOptional:'Actividad opcional: las respuestas no se corrigen automáticamente.',v3Q1:'1. El misterio del precio por unidad',v3Q2:'2. ¿Vale la pena pagar más?',v3Q3:'3. ¿Por qué tarda más?',v3Q4:'4. Asesora a un cliente',v3Q5:'5. ¿Digital u ófset?',v3Q6:'6. ¿Qué has aprendido?',v3B1:'Compara una misma configuración a 100, 500 y 2.000 unidades. Explica la diferencia entre coste total y precio por unidad.',v3B2:'Guarda una propuesta A económica y una B con más acabados. Argumenta a qué cliente recomendarías cada una.',v3B3:'Busca una propuesta con procesos especiales. Identifica qué añaden al plazo y por qué.',v3B4:'Un cliente necesita material para una feria y dispone de pocos días. Selecciona una alternativa y justifica qué priorizarías y qué negociarías.',v3B5:'Utiliza el gráfico digital/ófset. Explica por qué puede cambiar el sistema más rentable al aumentar las unidades.',v3B6:'¿Qué relación has observado entre calidad percibida, coste, plazo y necesidades reales del cliente?',v3ProductTip:'Cada familia tiene materiales, acabados y costes propios. La misma posición del triángulo representa prioridades, no el mismo proceso.',quickDockKicker:'CONTROL RÁPIDO',quickDockTitle:'Cambia el producto y la tirada',quickDockNote:'Este panel permanece visible mientras exploras los gráficos y comparas opciones.'}
+};
+for(const locale of ['ca','es'])Object.assign(DICT[locale],V3_LABELS[locale]);
+Object.assign(DICT.ca,{
+ dragScaleGraph:'↔ Arrossega el punt del gràfic per canviar la tirada i veure com varia el preu.',
+ dragDigitalGraph:'↔ Arrossega el punt per comparar digital i òfset amb la mateixa quantitat.',
+ dragMapGraph:'↔ Arrossega un punt per explorar les propostes reals. El preu s’ajusta a cada configuració disponible.'
+});
+Object.assign(DICT.es,{
+ dragScaleGraph:'↔ Arrastra el punto del gráfico para cambiar la tirada y observar cómo varía el precio.',
+ dragDigitalGraph:'↔ Arrastra el punto para comparar digital y ófset con la misma cantidad.',
+ dragMapGraph:'↔ Arrastra un punto para explorar propuestas reales. El precio se ajusta a cada configuración disponible.'
+});
+const PRODUCT_IDS=['cards','flyers','trifold','posters','booklets'];
+const FAMILY={
+ flyers:{format:'A5',papers:[['Offset 90 g/m²','Òfset 90 g/m²',90,.014,38,'natural'],['Estucado 115 g/m²','Estucat 115 g/m²',115,.022,46,'coated'],['Estucado 135 g/m²','Estucat 135 g/m²',135,.028,53,'coated'],['Estucado 170 g/m²','Estucat 170 g/m²',170,.037,65,'coated'],['Estucado 200 g/m²','Estucat 200 g/m²',200,.051,72,'coated']],finishes:['none','none','matte','spot'],setupDigital:12,setupOffset:53,inkDigital:.073,inkOffset:.021,cut:.013,minPrint:1,baseFinish:0,printPages:1},
+ trifold:{format:'DL · A4 plegado',papers:[['Estucado 115 g/m²','Estucat 115 g/m²',115,.041,42,'coated'],['Estucado 135 g/m²','Estucat 135 g/m²',135,.054,51,'coated'],['Estucado 170 g/m²','Estucat 170 g/m²',170,.074,63,'coated'],['Estucado 200 g/m²','Estucat 200 g/m²',200,.096,74,'coated']],finishes:['fold','crease','matte','soft'],setupDigital:18,setupOffset:64,inkDigital:.15,inkOffset:.047,cut:.038,minPrint:1.3,baseFinish:1,printPages:2},
+ posters:{format:'A3 / A2',papers:[['Estucado 135 g/m²','Estucat 135 g/m²',135,.10,45,'coated'],['Estucado 170 g/m²','Estucat 170 g/m²',170,.14,55,'coated'],['Estucado 200 g/m²','Estucat 200 g/m²',200,.20,65,'coated'],['Sintético 200 μm','Sintètic 200 μm',200,.39,82,'synthetic']],finishes:['none','matte','weather','spot'],setupDigital:18,setupOffset:88,inkDigital:.26,inkOffset:.085,cut:.09,minPrint:1.5,baseFinish:0,printPages:1},
+ booklets:{format:'A5',papers:[['Offset 90 g/m²','Òfset 90 g/m²',90,.029,43,'natural'],['Estucado 115 g/m²','Estucat 115 g/m²',115,.037,54,'coated'],['Estucado 135 g/m²','Estucat 135 g/m²',135,.046,66,'coated'],['Estucado 170 g/m²','Estucat 170 g/m²',170,.065,75,'coated']],finishes:['staple','staple','spiral','glue'],setupDigital:26,setupOffset:110,inkDigital:.07,inkOffset:.025,cut:.060,minPrint:1.8,baseFinish:0,printPages:8}
+};
+for(const [id,f] of Object.entries(FAMILY)){
+ f.papers=f.papers.map(([es,ca,gsm,unit,quality,kind],i)=>{
+   const key='v3paper_'+id+'_'+i;DICT.es[key]=es;DICT.ca[key]=ca;
+   return {key,gsm,unit,quality,kind,base:kind==='natural'?'#f2ecdc':kind==='synthetic'?'#ecf2f7':'#f6f7f8',ink:'#274655'};
+ });
+}
+Object.assign(FINISH,{fold:{key:'v3fold',unit:.016,setup:8,days:.5,score:4},crease:{key:'v3crease',unit:.032,setup:18,days:1,score:7},weather:{key:'v3weather',unit:.10,setup:18,days:2,score:9},staple:{key:'v3staple',unit:.065,setup:14,days:1.4,score:3},spiral:{key:'v3spiral',unit:.20,setup:19,days:2,score:10},glue:{key:'v3glue',unit:.29,setup:34,days:3.5,score:13}});
+Object.assign(DICT.ca,{v3fold:'Plegat estàndard',v3crease:'Fendit i plegat',v3weather:'Protecció exterior',v3staple:'Enquadernació amb grapa',v3spiral:'Enquadernació amb espiral',v3glue:'Enquadernació encolada'});
+Object.assign(DICT.es,{v3fold:'Plegado estándar',v3crease:'Hendido y plegado',v3weather:'Protección exterior',v3staple:'Encuadernación con grapa',v3spiral:'Encuadernación con espiral',v3glue:'Encuadernación encolada'});
+for(const locale of ['ca','es']){
+ const dict=DICT[locale];
+ const names=locale==='ca'?{
+ flyers:['Paper premium amb vernís','Estucat cuidat','Mat de presentació','Estucat de gamma alta','Satinat selectiu','Vernís de marca','Mat de campanya','Estucat equilibrat','Campanya diferent','Mat amb lliurament','Paper amb més cos','Fullet versàtil','A5 de qualitat','Satinat àgil','Publicitat ràpida','Llançament essencial','A5 a una cara','Paper econòmic','Promoció local','Fullet exprés','Fullet urgent'],
+ trifold:['Plegat de gamma alta','Tríptic refinat','Acabat de tacte suau','Fendit de qualitat','Satinat d’autor','Tríptic amb protecció','Plegat professional','Fendit uniforme','Estucat cuidat','Tríptic de resposta ràpida','Plegat per volum','Tríptic clàssic','Plegat equilibrat','Informació àgil','DL amb urgència','Plegat essencial','Tríptic per campanya','Estucat econòmic','DL en tirada curta','Plegat exprés','Tríptic de termini mínim'],
+ posters:['Cartell de col·lecció','A3 de qualitat','Cartell de presentació','Suport resistent','Estucat especial','Acabat de protecció','A3 equilibrat','Poster de galeria','Cartell versàtil','Poster ràpid','Tirada econòmica A3','Cartell estàndard','Acabat mat de sala','Cartell de campanya','Cartell amb pressa','A3 essencial','Cartell de gran tirada','Suport bàsic','Poster àgil','Impressió prioritària','A3 urgent'],
+ booklets:['Edició cuidada','Catàleg d’autor','Quadernet premium','Enquadernació especial','Coberta de presència','Catàleg de presentació','Quadernet professional','Interior de qualitat','Manual amb espiral','Catàleg eficient','Edició per volum','Quadernet clàssic','Manual equilibrat','Catàleg de termini curt','Quadernet àgil','Manual econòmic','Grapa estàndard','Edició bàsica','Manual ràpid','Quadernet exprés','Edició urgent']
+ }: {
+ flyers:['Papel premium con barniz','Estucado cuidado','Mate de presentación','Estucado de gama alta','Satinado selectivo','Barniz de marca','Mate de campaña','Estucado equilibrado','Campaña diferente','Mate con entrega','Papel con más cuerpo','Folleto versátil','A5 de calidad','Satinado ágil','Publicidad rápida','Lanzamiento esencial','A5 a una cara','Papel económico','Promoción local','Folleto exprés','Folleto urgente'],
+ trifold:['Plegado de gama alta','Tríptico refinado','Acabado tacto suave','Hendido de calidad','Satinado de autor','Tríptico protegido','Plegado profesional','Hendido uniforme','Estucado cuidado','Tríptico de respuesta rápida','Plegado para volumen','Tríptico clásico','Plegado equilibrado','Información ágil','DL con urgencia','Plegado esencial','Tríptico para campaña','Estucado económico','DL en tirada corta','Plegado exprés','Tríptico de plazo mínimo'],
+ posters:['Cartel de colección','A3 de calidad','Cartel de presentación','Soporte resistente','Estucado especial','Acabado de protección','A3 equilibrado','Póster de galería','Cartel versátil','Póster rápido','Tirada económica A3','Cartel estándar','Acabado mate de sala','Cartel de campaña','Cartel con prisa','A3 esencial','Cartel de gran tirada','Soporte básico','Póster ágil','Impresión prioritaria','A3 urgente'],
+ booklets:['Edición cuidada','Catálogo de autor','Cuadernillo premium','Encuadernación especial','Cubierta de presencia','Catálogo de presentación','Cuadernillo profesional','Interior de calidad','Manual con espiral','Catálogo eficiente','Edición por volumen','Cuadernillo clásico','Manual equilibrado','Catálogo de plazo corto','Cuadernillo ágil','Manual económico','Grapa estándar','Edición básica','Manual rápido','Cuadernillo exprés','Edición urgente']
+ };
+ Object.entries(names).forEach(([type,items])=>items.forEach((v,i)=>dict['v3_'+type+'_'+i]=v));
+}
+// Regles generatives per família, sense reutilitzar els mateixos costos entre productes.
+function makeFamilyBlueprint(product,z){
+ const fam=FAMILY[product], q=z.quality,c=z.cost,t=z.time;
+ const ix=Math.max(0,Math.min(fam.papers.length-1,Math.round((q*.8+(5-c)*.15)/5*(fam.papers.length-1))));
+ let finish=fam.finishes[q>=4?3:q>=3?2:q>=2?1:0];
+ if(t>=4)finish=fam.finishes[0];
+ if(product==='posters'&&q===5)finish='weather';
+ if(product==='booklets'&&t>=3)finish='staple';
+ // La diversitat és tècnica i visible: formats, plegats, cobertes i color, no només noms diferents.
+ const name=DICT.ca['v3_'+product+'_'+z.id]||'';
+ let size=product==='flyers'?['A6','A5','A4'][z.id%3]:product==='posters'?(name.includes('A3')?'A3':['A3','A2','A1'][z.id%3]):product==='trifold'?['DL · A4 plegat','A4 · A3 plegat'][z.id%2]:fam.format;
+ let pages=product==='booklets'?[16,24,32,40][z.id%4]:0;
+ if(product==='booklets'&&q>=4)pages=Math.max(pages,32);
+ if(product==='booklets'&&finish==='glue')pages=Math.max(pages,32);
+ const cover=product==='booklets'?z.id%3:0;
+ const fold=product==='trifold'?['envolvente','zigzag'][z.id%2]:null;
+ const ink=product==='flyers'&&c>=4?'bw':'color';
+ if(product==='flyers'&&z.id===20)size='A5';
+ if(product==='posters'&&z.id===12){finish='matte';size='A2';}
+ if(product==='posters'&&z.id===4)finish='matte';
+ const sides=product==='flyers'&&c>=4?1:product==='posters'?1:2;
+ const express=t>=4;
+ const service=t>=3?'courier':'pickup';
+ const method=express?'express':c>=3?'smart':q>=4?'digital':'smart';
+ let paper=fam.papers[ix];
+ // Distinct material choices for every trifold region (21 unique configurations).
+ if(product==='trifold'&&z.id===5)paper=fam.papers[3];
+ if(product==='trifold'&&z.id===17)paper=fam.papers[2];
+ if(product==='posters'&&finish==='weather')paper=fam.papers[fam.papers.length-1];
+ if(product==='posters'&&z.id===3)size='A2';
+ if(product==='posters'&&z.id===4)size='A1';
+ if(product==='posters'&&z.id===12)paper=fam.papers[2];
+ return {id:z.id,product,paper,finish,method,sides,size,pages,cover,fold,ink,express,service,design:q>=4?'heritage':t>=3?'bold':c>=3?'minimal':'editorial',quality:q,cost:c,time:t,variant:z.id};
+}
+function offsetEligible(product,bp){return product!=='posters'||bp.size==='A3';}
+function priceFamily(product,bp,qty,override=null){
+ const f=FAMILY[product],paper=bp.paper,fin=FINISH[bp.finish],sides=bp.sides;
+ const pages=product==='booklets'?bp.pages:1;
+ const scale=product==='booklets'?pages/8:1;
+ const prepDigital=f.setupDigital,prepOffset=f.setupOffset;
+ const inkD=f.inkDigital*scale*(sides===1?.73:1)*(bp.ink==='bw'?.58:1),inkO=f.inkOffset*scale*(sides===1?.73:1)*(bp.ink==='bw'?.58:1);
+ const sizeFactor=product==='posters'?bp.size==='A1'?3.3:bp.size==='A2'?1.85:1:product==='flyers'?bp.size==='A6'?.58:bp.size==='A4'?1.75:1:product==='trifold'?bp.size.startsWith('A4')?1.7:1:1;
+ const paperEach=paper.unit*(product==='booklets'?pages/4:1)*sizeFactor;
+ const finishingEach=fin.unit*(product==='booklets'?1.3:1)+(product==='booklets'?bp.cover*.038:0);
+ const cutting=f.cut*sizeFactor;
+ const inkVariable=m=>m==='offset'?inkO:inkD;
+ const fixed=m=>(m==='offset'?prepOffset:prepDigital)+(product==='booklets'?bp.cover*4:0);
+ const production=m=>qty*(inkVariable(m)+paperEach+finishingEach+cutting)+fixed(m)+fin.setup;
+ const picked=override||bp.method;
+ const method=picked==='smart'?(offsetEligible(product,bp)&&production('offset')<production('digital')?'offset':'digital'):picked==='express'?'digital':picked;
+ const allowed=method==='digital'||offsetEligible(product,bp);
+ if(!allowed)return null;
+ const express=bp.express||picked==='express',ship=bp.service==='courier'?9:0,priority=express?16:0;
+ const parts={paper:qty*paperEach,printing:qty*inkVariable(method),finishing:qty*finishingEach,prep:fixed(method)+fin.setup+qty*cutting,shipping:ship+priority};
+ const base=Object.values(parts).reduce((x,v)=>x+v,0),sale=base/(1-MARGIN),vat=sale*VAT,total=sale+vat;
+ const file=express?.25:.55,print=express?.45:method==='offset'?2.2:f.minPrint;
+ const finishDays=fin.days+(product==='booklets'?bp.cover*.2:0),cut=.4+(qty>2000?.7:qty>850?.25:0),delivery=bp.service==='courier'?(express?.45:1):0;
+ const days=Math.ceil(file+print+finishDays+cut+delivery);
+ return {total:+total.toFixed(2),unitPrice:total/qty,base,sale,vat,margin:sale-base,parts,setup:fixed(method)+fin.setup,days,stages:[['stageFile',file],['stagePrint',print],['stageFinish',finishDays],['stageCut',cut],['stageDeliver',delivery]],paper,finish:bp.finish,method};
+}
+let productType='cards';
+function profileFor(product,z,qty){
+ if(product==='cards')return configuration(z,qty);
+ const bp=makeFamilyBlueprint(product,z),model=priceFamily(product,bp,qty);
+ return {id:z.id,slug:product+'-'+z.id,names:{ca:DICT.ca['v3_'+product+'_'+z.id],es:DICT.es['v3_'+product+'_'+z.id]},quality:z.quality,cost:z.cost,time:z.time,paper:bp.paper,finish:bp.finish,print:bp.express?'express':model.method,sides:bp.sides,service:bp.service,design:bp.design,priority:z.quality>=4?'mainFocusQ':z.cost>=4?'mainFocusC':z.time>=4?'mainFocusT':'mainFocusMix',price:model.total,days:model.days,perceived:Math.min(98,bp.paper.quality+FINISH[bp.finish].score+(bp.pages>=24?3:0)),quantity:qty,zone:z,priceModel:model,product,format:bp.size,pages:bp.pages,cover:bp.cover,fold:bp.fold,ink:bp.ink,bp};
+}
+function priceFor(id,qty){if(productType==='cards')return pricing(BLUEPRINTS[id],qty);return priceFamily(productType,makeFamilyBlueprint(productType,zones[id]),qty);}
+// Reutilitzem la interfície de la v0.2 i substituïm només les parts que depenen del producte.
+const oldRenderProposal=renderProposal,oldRenderLab=renderLab,oldChangeLanguage=changeLanguage,oldSaveSlot=saveSlot,oldRenderCompare=renderCompare,oldRenderMission=renderMission,oldSetQuantity=setQuantity;
+const oldRenderChallengeOptions=renderChallengeOptions;
+function productName(id=productType){return tr(id==='cards'?'cards':id);}
+function displayFold(f){return f==='zigzag'?(lang==='ca'?'Plegat en ziga-zaga':'Plegado en acordeón'):(lang==='ca'?'Plegat envoltant':'Plegado envolvente');}
+function displayFormat(p){if((p.product||productType)==='trifold')return p.format.startsWith('A4')?(lang==='ca'?'140 × 297 mm · A3 obert':'140 × 297 mm · A3 abierto'):(lang==='ca'?'99 × 210 mm · A4 obert':'99 × 210 mm · A4 abierto');return p.format||'85 × 55 mm';}
+function refreshProductSelector(){
+ const selector=$('product'),value=productType;
+ [...selector.options].forEach(o=>{o.textContent=productName(o.value)});
+ selector.value=value;
+ document.querySelector('label[for="quantityRange"]').textContent=lang==='ca'?`Quants ${productName().toLowerCase()} necessitam?`:`¿Cuántos ${productName().toLowerCase()} necesitamos?`;
+ document.querySelector('[data-i="quantityHelp"]').textContent=tr('quantityHelp');
+ $('printSub').textContent=`${tr('contrast')} · ${F(quantity)} ${tr('units')} · ${productName()}`;
+ $('triangleNote').textContent=`21 ${tr('zones')} · ${F(quantity)} ${tr('units')} · ${productName()}`;
+}
+/* TRIADA 0.3.2 — custom print-product visualization.
+   All proportions derive from real sheet geometry. No external resources. */
+const TRIADA_PALETTES={
+ heritage:{ink:'#343e46',dark:'#263e48',accent:'#b65d51',secondary:'#d9ae6b',light:'#e9dac6'},
+ bold:{ink:'#20374f',dark:'#172b45',accent:'#e85c4f',secondary:'#f0bd53',light:'#cfe4ec'},
+ minimal:{ink:'#273a41',dark:'#23434a',accent:'#008d9a',secondary:'#b7d6d7',light:'#edf2ee'},
+ editorial:{ink:'#163b4e',dark:'#163f53',accent:'#00a1a9',secondary:'#e7a96e',light:'#d1ecee'}
+};
+function triadaSvgShell(p,content,description){
+ const ink=TRIADA_PALETTES[p.design]||TRIADA_PALETTES.editorial;
+ const color=p.paper&&p.paper.base?p.paper.base:'#fffdf8';
+ const surface=ink.light;
+ const mobileTrifold=(p.product||productType)==='trifold'&&window.matchMedia('(max-width:540px)').matches;
+ return `<svg class="triada-product-svg" viewBox="${mobileTrifold?'0 0 340 310':'0 0 680 310'}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${description}" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <filter id="triadaBW" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/></filter>
+  <filter id="triadaPaperShadow" x="-40%" y="-50%" width="190%" height="215%"><feDropShadow dx="6" dy="9" stdDeviation="6" flood-color="#143c49" flood-opacity="0.22"/></filter>
+  <linearGradient id="triadaPaper" x1="0" y1="0" x2="1" y2=".9"><stop offset="0" stop-color="#fffefb"/><stop offset="1" stop-color="${color}"/></linearGradient>
+  <linearGradient id="triadaSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white" stop-opacity=".38"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+  <pattern id="triadaDots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="${ink.ink}" opacity=".15"/></pattern>
+  <pattern id="triadaLines" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="${ink.ink}" stroke-opacity=".07" stroke-width=".7"/></pattern>
+  <clipPath id="triadaPosterClip"><rect width="192" height="272" rx="2"/></clipPath>
+  <clipPath id="triadaFlyerClip"><rect width="182" height="258" rx="2"/></clipPath>
+  <clipPath id="triadaBookClip"><rect width="172" height="242" rx="3"/></clipPath>
+  <clipPath id="triadaTrifoldClip"><rect width="324" height="229" rx="4"/></clipPath>
+ </defs>
+ <g class="product-art-main" style="font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" fill="${ink.ink}">${content}</g>
+ </svg>`;
+}
+function triadaOverlay(p,x,y,w,h){
+ const paper=(p.paper&&p.paper.kind)||'';
+ const finish=p.finish;
+ const grain=(paper==='natural'||paper==='recycled'||paper==='cotton')?`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#triadaDots)" opacity=".7"/>`:'';
+ const sheen=['gloss','spot','foil','weather'].includes(finish)?`<path d="M${x+w*.52} ${y}H${x+w*.72}L${x+w*.46} ${y+h}H${x+w*.25}Z" fill="url(#triadaSheen)" opacity=".85"/>`:'';
+ return grain+sheen;
+}
+function triadaBadge(x,y,label,dark=false){
+ const width=Math.max(66, Math.min(172,label.length*5.8+24));
+ return `<g class="triada-badge" transform="translate(${x},${y})"><rect width="${width}" height="22" rx="11" fill="${dark?'#183f51':'#ffffff'}" fill-opacity=".94" stroke="${dark?'#183f51':'#d7e6e9'}"/><text x="${width/2}" y="15" font-size="10" font-weight="800" fill="${dark?'#f5ffff':'#426975'}" text-anchor="middle">${label}</text></g>`;
+}
+function visualMock(p){
+ const id=p.product||productType;
+ if(id==='cards')return '';
+ const c=TRIADA_PALETTES[p.design]||TRIADA_PALETTES.editorial;
+ const bg=(p.paper&&p.paper.base)||'#fffefa';
+ const fmt=displayFormat(p);
+ const finishLabel=tr(FINISH[p.finish].key);
+ const alt=`${productName(id)} — ${descriptiveName(p)} — ${fmt}`;
+ const mono=p.ink==='bw';
+ let artwork='';
+ if(id==='flyers'){
+  const s=.89; // Vista ilustrativa de tamaño constante: el formato figura en la ficha.
+  const side=p.sides===1?(lang==='ca'?'UNA CARA':'UNA CARA'):(lang==='ca'?'DUES CARES':'DOS CARAS');
+  const head=lang==='ca'?'FESTA DE':'FIESTA DE';
+  const subt=lang==='ca'?'TINTA':'TINTA';
+  const event=lang==='ca'?'DISSENY · ART · IMPRESSIÓ':'DISEÑO · ARTE · IMPRESIÓN';
+  const face=`<g transform="translate(0 0)" ${mono?'filter="url(#triadaBW)"':''}>
+    <rect width="182" height="258" rx="3" fill="${bg}" stroke="#bbcbcd" stroke-width="1"/>
+    <g clip-path="url(#triadaFlyerClip)"><rect width="182" height="258" fill="url(#triadaPaper)"/>
+    <rect width="182" height="22" fill="${c.dark}"/>
+    <text x="14" y="14" font-size="8" fill="#ffffff" font-weight="800" letter-spacing="1.5">ESTUDI / 026</text>
+    <circle cx="145" cy="96" r="62" fill="${c.accent}"/>
+    <path d="M-6 154Q58 60 132 129T204 90V190H-6Z" fill="${c.secondary}" opacity=".93"/>
+    <circle cx="46" cy="89" r="26" fill="${c.dark}" opacity=".95"/>
+    <path d="M30 84l15-27 17 36-21-7z" fill="#fff9ed" opacity=".96"/>
+    <path d="M113 53v94M127 49v99M140 55v88" stroke="#ffffff" stroke-opacity=".28" stroke-width="2"/>
+    <text x="15" y="184" font-size="25" font-weight="950" letter-spacing="-1.5" fill="${c.ink}">${head}</text>
+    <text x="15" y="213" font-size="32" font-weight="950" letter-spacing="-1.8" fill="${c.accent}">${subt}</text>
+    <rect x="15" y="222" width="150" height="1" fill="${c.ink}" opacity=".28"/>
+    <text x="15" y="236" font-size="8.2" font-weight="750" fill="${c.ink}" letter-spacing=".25">${event}</text>
+    <text x="15" y="249" font-size="8.5" font-weight="900" fill="${c.ink}">12—18 NOV  ·  2026</text>
+    ${triadaOverlay(p,0,0,182,258)}
+    </g></g>`;
+  artwork=`<g transform="translate(340 155) rotate(-6)">
+   <g transform="translate(${12*s+6} ${-6*s-2}) rotate(5)"><rect x="${-91*s}" y="${-129*s}" width="${182*s}" height="${258*s}" fill="${p.sides===1?'#fffefb':'#e5f2f1'}" stroke="#b4c5c9" rx="3" filter="url(#triadaPaperShadow)"/><path d="M${-64*s} ${-80*s}h${124*s}m${-124*s} ${13*s}h${95*s}" stroke="#b8d4d7" stroke-width="${3*s}"/></g>
+   <g transform="translate(${-91*s} ${-129*s}) scale(${s})" filter="url(#triadaPaperShadow)">${face}</g>
+  </g>
+  ${triadaBadge(28,24, p.format+' · '+side)} ${triadaBadge(510,268,mono?'B/N': 'CMYK')}`;
+ }else if(id==='trifold'){
+  const large=p.format.startsWith('A4');
+  const unfolded=large?'A3':'A4', folded=large?'140 × 297 mm':'99 × 210 mm';
+  const foldName=p.fold==='zigzag'?(lang==='ca'?'ZIGA-ZAGA':'ACORDEÓN'):(lang==='ca'?'ENVOLTANT':'ENVOLVENTE');
+  const title=lang==='ca'?'DESCOBREIX':'DESCUBRE';
+  const mobileTri=window.matchMedia('(max-width:540px)').matches;
+  artwork=`<g transform="${mobileTri?'translate(12 39) rotate(-2 164 112)':'translate(45 42) rotate(-2 164 112)'}" filter="url(#triadaPaperShadow)">
+    <rect x="0" y="0" width="324" height="229" rx="4" fill="${bg}" stroke="#aebfc3"/>
+    <rect width="324" height="229" rx="4" fill="url(#triadaPaper)"/>
+    <g clip-path="url(#triadaTrifoldClip)"><rect width="108" height="229" fill="${c.dark}"/>
+    <circle cx="60" cy="98" r="77" fill="${c.accent}" opacity=".92"/>
+    <path d="M0 175q40-77 108-15v69H0z" fill="${c.secondary}" opacity=".95"/>
+    <text x="11" y="36" font-size="10" fill="white" font-weight="900" letter-spacing="1">VISITA / 26</text>
+    <text x="11" y="187" font-size="18" fill="white" font-weight="950">${title}</text>
+    <text x="11" y="205" font-size="12.5" fill="white" font-weight="850">LA CIUTAT</text>
+    <rect x="108" width="108" height="229" fill="${c.light}" opacity=".8"/>
+    <rect x="121" y="23" width="82" height="67" rx="4" fill="${c.secondary}" opacity=".7"/>
+    <path d="M122 79l23-36 22 24 20-17 16 25" fill="none" stroke="${c.dark}" stroke-width="3" opacity=".6"/>
+    <text x="121" y="117" font-size="14" font-weight="900" fill="${c.ink}">${lang==='ca'?'CULTURA':'CULTURA'}</text>
+    <text x="121" y="132" font-size="11" font-weight="900">&amp; COLORS</text>
+    ${[0,1,2,3,4].map(i=>`<rect x="121" y="${148+i*11}" width="${i===4?63:82}" height="3" fill="${c.ink}" opacity=".16" rx="2"/>`).join('')}
+    <rect x="216" width="108" height="229" fill="${bg}"/>
+    <text x="228" y="33" font-size="9" font-weight="900" letter-spacing="1.2" fill="${c.accent}">PROGRAMA</text>
+    <text x="228" y="59" font-size="19" font-weight="950" fill="${c.dark}">ART</text>
+    <text x="228" y="81" font-size="19" font-weight="950" fill="${c.dark}">LOCAL</text>
+    <rect x="228" y="95" width="76" height="1.5" fill="${c.accent}"/>
+    ${[0,1,2,3,4].map(i=>`<text x="228" y="${116+i*18}" font-size="7.4" font-weight="740" fill="${c.ink}">${['01   TALLERS','02   EXPOSICIÓ','03   DISSENY','04   CULTURA','05   VISITES'][i]}</text>`).join('')}
+    <line x1="108" y1="0" x2="108" y2="229" stroke="#7597a0" stroke-width="1.4" stroke-dasharray="3 4" opacity=".8"/>
+    <line x1="216" y1="0" x2="216" y2="229" stroke="#7597a0" stroke-width="1.4" stroke-dasharray="3 4" opacity=".8"/>
+    ${triadaOverlay(p,0,0,324,229)}</g>
+   </g>
+   <g transform="${mobileTri?'translate(235 120) rotate(5 54 114) scale(.56)':'translate(477 42) rotate(5 54 114)'}" filter="url(#triadaPaperShadow)">
+    <rect width="108" height="229" rx="4" fill="${bg}" stroke="#9bb1bb"/>
+    <rect width="108" height="105" rx="4" fill="${c.dark}"/>
+    <path d="M0 112q49-80 108-47v45H0" fill="${c.accent}"/>
+    <circle cx="72" cy="74" r="28" fill="${c.secondary}"/>
+    <text x="11" y="30" font-size="8" font-weight="900" fill="white" letter-spacing=".65">${lang==='ca'?'EXPLORA':'EXPLORA'}</text>
+    <text x="11" y="151" font-size="17" font-weight="950" fill="${c.ink}">${title}</text>
+    <text x="11" y="169" font-size="15" font-weight="950" fill="${c.accent}">${lang==='ca'?'MALLORCA':'MALLORCA'}</text>
+    <line x1="11" y1="184" x2="98" y2="184" stroke="${c.ink}" opacity=".22"/>
+    <text x="11" y="201" font-size="9" font-weight="800" fill="${c.ink}">${unfolded} · 2026</text>
+    ${triadaOverlay(p,0,0,108,229)}
+   </g>
+   ${triadaBadge(mobileTri?125:242,278, (lang==='ca'?'OBERT':'ABIERTO')+' '+unfolded)}
+   ${mobileTri?'':triadaBadge(475,278, (lang==='ca'?'PLEGAT':'PLEGADO')+' '+folded)}
+   ${mobileTri?'':triadaBadge(283,17, foldName)}`;
+ }else if(id==='posters'){
+  const size=.90; // Se evita fingir una escala real en la misma escena.
+  const act=lang==='ca'?'FESTIVAL':'FESTIVAL';
+  artwork=`<g transform="translate(333 155) rotate(-4) scale(${size}) translate(-96 -136)">
+   <rect width="192" height="272" rx="2" fill="${bg}" stroke="#aebfc4" filter="url(#triadaPaperShadow)"/>
+   <g clip-path="url(#triadaPosterClip)">
+    <rect width="192" height="272" fill="${bg}"/>
+    <rect width="192" height="48" fill="${c.dark}"/>
+    <text x="14" y="19" font-size="9" fill="white" font-weight="850" letter-spacing="1.4">CENTRE D'ART · ESTUDI</text>
+    <text x="14" y="38" font-size="9" fill="${c.secondary}" font-weight="850" letter-spacing="1.4">18 — 26 NOV / 2026</text>
+    <rect x="-8" y="48" width="208" height="113" fill="${c.light}"/>
+    <circle cx="100" cy="103" r="67" fill="${c.accent}"/>
+    <circle cx="132" cy="97" r="47" fill="${c.dark}" opacity=".91"/>
+    <path d="M-8 162L75 58L131 161z" fill="${c.secondary}" opacity=".94"/>
+    <circle cx="111" cy="106" r="19" fill="${c.light}"/>
+    <text x="14" y="194" font-size="14" font-weight="900" letter-spacing="1" fill="${c.ink}">${act} DE</text>
+    <text x="10" y="236" font-size="43" font-weight="950" letter-spacing="-2.4" fill="${c.accent}">COLOR</text>
+    <line x1="13" y1="244" x2="180" y2="244" stroke="${c.ink}" opacity=".24" stroke-width="1"/>
+    <text x="13" y="260" font-size="9" font-weight="750" fill="${c.ink}">ART · DISSENY · IMPRESSIÓ</text>
+    ${triadaOverlay(p,0,0,192,272)}
+   </g></g>
+   ${triadaBadge(30,24,p.format+' · '+(p.format==='A1'?'594 × 841':p.format==='A2'?'420 × 594':'297 × 420')+' mm')}
+   `;
+ }else if(id==='booklets'){
+  const binding=p.finish==='spiral'?'spiral':p.finish==='glue'?'glue':'staple';
+  const coverGsm=[200,250,300][p.cover]||200;
+  const pagesText=p.pages+' '+(lang==='ca'?'PÀGINES':'PÁGINAS');
+  artwork=`<g transform="translate(329 63) rotate(3 134 95)" filter="url(#triadaPaperShadow)">
+   <rect width="268" height="190" rx="5" fill="#f4f6f4" stroke="#9db4bb"/>
+   <rect x="4" y="4" width="130" height="182" rx="2" fill="#fdfdf9"/>
+   <rect x="134" y="4" width="130" height="182" rx="2" fill="#fffefa"/>
+   <line x1="134" x2="134" y1="3" y2="187" stroke="#9dabb5" stroke-width="2"/>
+   <text x="20" y="31" font-size="10" letter-spacing="1" font-weight="900" fill="${c.accent}">CAP. 01</text>
+   <text x="20" y="57" font-size="19" font-weight="950" fill="${c.dark}">${lang==='ca'?'PAPER':'PAPEL'}</text>
+   <text x="20" y="80" font-size="19" font-weight="950" fill="${c.dark}">&amp; COLOR</text>
+   ${[0,1,2,3,4,5].map(i=>`<rect x="20" y="${99+i*12}" width="${i%2?91:101}" height="3" rx="2" fill="${c.ink}" opacity=".16"/>`).join('')}
+   <rect x="151" y="18" width="95" height="76" rx="3" fill="${c.light}"/>
+   <circle cx="196" cy="54" r="31" fill="${c.accent}"/>
+   <path d="M151 87l39-57 57 63" fill="${c.secondary}" opacity=".75"/>
+   ${[0,1,2,3,4].map(i=>`<rect x="151" y="${108+i*12}" width="${i%2?74:94}" height="3" rx="2" fill="${c.ink}" opacity=".19"/>`).join('')}
+   ${binding==='staple'?`<path d="M131 57h5v10h-5M131 123h5v10h-5" fill="none" stroke="#8da3ae" stroke-width="1.7"/>`:''}
+   </g>
+   <g transform="translate(211 29) rotate(-6 86 121)" filter="url(#triadaPaperShadow)">
+    <rect x="7" y="5" width="172" height="242" rx="4" fill="#c5d0d3" stroke="#9dabb1"/>
+    <rect x="3" y="2" width="172" height="242" rx="4" fill="#f8f8f6" stroke="#a3b7bc"/>
+    <g clip-path="url(#triadaBookClip)" transform="translate(0,0)">
+     <rect width="172" height="242" fill="${bg}"/>
+     <rect width="172" height="53" fill="${c.dark}"/>
+     <text x="16" y="23" font-size="8" letter-spacing="1.3" font-weight="850" fill="white">ESTUDI · 026</text>
+     <text x="16" y="43" font-size="8" letter-spacing="1" font-weight="800" fill="${c.secondary}">${pagesText}</text>
+     <circle cx="141" cy="104" r="62" fill="${c.accent}"/>
+     <path d="M0 155L72 69l86 100H0" fill="${c.secondary}"/>
+     <circle cx="97" cy="111" r="33" fill="${c.dark}" opacity=".9"/>
+     <text x="15" y="181" font-size="24" font-weight="950" letter-spacing="-1.3" fill="${c.ink}">ATLES DE</text>
+     <text x="15" y="209" font-size="32" font-weight="950" letter-spacing="-1.6" fill="${c.accent}">COLOR</text>
+     <text x="15" y="227" font-size="8.5" font-weight="820" fill="${c.ink}">ARTS GRÀFIQUES · 2026</text>
+     ${triadaOverlay(p,0,0,172,242)}
+    </g>
+    ${binding==='spiral'?`<rect x="-6" y="0" width="16" height="242" fill="#e4ebed" opacity=".8"/>${Array.from({length:10},(_,i)=>`<path d="M3 ${17+i*21}h-11q-7 0-7 7v2q0 6 7 6h11" fill="none" stroke="#46616f" stroke-width="2.7"/>`).join('')}`:binding==='glue'?`<rect x="0" width="10" height="242" fill="#233e4d" opacity=".55"/>`:`<path d="M1 0v242" stroke="#697f84" stroke-width="3" opacity=".55"/>`}
+   </g>
+   `;
+ }
+ return triadaSvgShell(p,artwork,alt);
+}
+
+function newRenderProposal(){
+ oldRenderProposal();
+ const a=profiles[current];
+ const scene=$('previewScene');
+ scene.dataset.product=productType;
+ scene.querySelectorAll('.product-mock, .triada-product-svg').forEach(el=>el.remove());
+ $('stack').style.display=productType==='cards'?'':'none';
+ if(productType!=='cards')scene.insertAdjacentHTML('beforeend',visualMock(a));
+ refreshProductSelector();
+ if(productType!=='cards'){
+  const grid=$('specGrid');
+  const extra=productType==='booklets'?spec(lang==='ca'?'Pàgines':'Páginas',String(a.pages))+spec(lang==='ca'?'Coberta':'Cubierta',(lang==='ca'?'Coberta ':'Cubierta ')+[200,250,300][a.cover]+' g/m²'):productType==='trifold'?spec(lang==='ca'?'Tipus de plegat':'Tipo de plegado',displayFold(a.fold)):productType==='flyers'?spec(lang==='ca'?'Color':'Color',a.ink==='bw'?'B/N':'CMYK'):'';
+  grid.insertAdjacentHTML('beforeend',spec(lang==='ca'?'Format':'Formato',displayFormat(a))+extra);
+  $('whyText').textContent=description(a)+' '+(lang==='ca'?'El sistema escollit s’ajusta a la tirada, però s’hauria de confirmar el preu i la disponibilitat abans de prometre res al client.':'El sistema elegido se adapta a la tirada, pero habría que confirmar precio y disponibilidad antes de prometer nada al cliente.');
+ }
+}
+renderProposal=newRenderProposal;
+const triadaMobileMedia=window.matchMedia('(max-width:540px)');
+if(triadaMobileMedia.addEventListener)triadaMobileMedia.addEventListener('change',()=>renderProposal());
+function refreshProductSelectors(){
+ const labels={cards:tr('cards'),flyers:tr('flyers'),trifold:tr('trifold'),posters:tr('posters'),booklets:tr('booklets')};
+ ['product','quickProduct'].forEach(id=>{const sel=$(id);if(!sel)return;[...sel.options].forEach(opt=>{if(labels[opt.value])opt.textContent=labels[opt.value];});sel.value=productType;});
+ const qq=$('quickQuantity'); if(qq)qq.value=String(quantity);
+ const qo=$('quickQuantityOut'); if(qo)qo.textContent=F(quantity);
+}
+
+function updateProduct(type,quiet=false){
+ if(!PRODUCT_IDS.includes(type))return;
+ productType=type;
+ refreshProductSelectors();
+ profiles=zones.map(z=>profileFor(type,z,quantity));
+ selectedTerm='paper';
+ renderProposal();renderCompare();renderChallengeOptions();renderMission();
+ if(!quiet)persistLab();
+}
+setQuantity=function(q){
+ quantity=Math.max(100,Math.min(5000,Math.round(q/100)*100));
+ profiles=zones.map(z=>profileFor(productType,z,quantity));
+ $('quantityRange').value=String(quantity);
+ if($('quickQuantity')) $('quickQuantity').value=String(quantity);
+ if($('quickQuantityOut')) $('quickQuantityOut').textContent=F(quantity);
+ renderProposal();persistLab();
+};
+function missionForProduct(){
+ if(productType==='cards')return null;
+ const clientOptions=zones.map(z=>profileFor(productType,z,500));
+ const low=[...clientOptions].sort((a,b)=>a.price-b.price)[0],fast=[...clientOptions].sort((a,b)=>a.days-b.days)[0],best=[...clientOptions].sort((a,b)=>b.perceived-a.perceived)[0];
+ const c=CHALLENGES.find(x=>x.id===challenge);
+ if(challenge==='free')return {ch:c,budget:null,days:null,quality:null};
+ if(challenge==='event')return {ch:c,budget:Math.ceil(fast.price*1.32/5)*5,days:fast.days+1,quality:Math.max(30,fast.perceived-8)};
+ if(challenge==='lux')return {ch:c,budget:Math.ceil(best.price*1.20/5)*5,days:best.days+2,quality:Math.max(45,best.perceived-7)};
+ return {ch:c,budget:Math.ceil(low.price*1.20/5)*5,days:low.days+2,quality:Math.max(25,low.perceived-10)};
+}
+renderMission=function(){
+ if(productType==='cards'){
+  oldRenderMission();
+  if(challenge!=='free'){
+   const ok=quantity===500,criteria=$('missionResult').querySelector('.criteria');
+   if(criteria)criteria.insertAdjacentHTML('afterbegin',`<div class="criterion ${ok?'ok':'bad'}"><span class="dot">${ok?'✓':'⚠'}</span>${tr('quantityField')}: ${F(quantity)} / ${F(500)} ${tr('units')}</div>`);
+   if(!ok){const note=$('missionResult').lastElementChild;if(note&&note.tagName==='P')note.textContent=tr('consider');}
+  }
+  return;
+ }
+ const d=missionForProduct(),a=profiles[current],cond=[];
+ if(d.budget!==null)cond.push(`<span class="condition">${tr('conditionBudget')}: <b>${money(d.budget)}</b></span>`);
+ if(d.days!==null)cond.push(`<span class="condition">${tr('conditionDays')}: <b>${d.days} ${tr('workDays')}</b></span>`);
+ if(d.quality!==null)cond.push(`<span class="condition">${tr('conditionQuality')}: <b>${d.quality}/100</b></span>`);
+ $('missionConditions').innerHTML=cond.join('');
+ if(challenge==='free'){$('missionResult').innerHTML=`<strong>${tr(d.ch.name)}</strong><p>${tr(d.ch.body)}</p>`;return;}
+ const checks=[[quantity===500,`${tr('quantityField')}: ${F(quantity)} / ${F(500)} ${tr('units')}`],[a.price<=d.budget,`${tr('conditionBudget')}: ${money(a.price)} / ${money(d.budget)}`],[a.days<=d.days,`${tr('conditionDays')}: ${a.days} / ${d.days}`],[a.perceived>=d.quality,`${tr('conditionQuality')}: ${a.perceived} / ${d.quality}`]];
+ const productLower=productName().toLowerCase();
+ const brief=challenge==='event'?(lang==='ca'?`Una empresa necessita ${F(500)} ${productLower} per a una fira pròxima. La data és important, però també ha de ser útil per al client.`:`Una empresa necesita ${F(500)} ${productLower} para una feria próxima. La fecha importa, pero también debe ser útil para el cliente.`):challenge==='lux'?(lang==='ca'?`Una marca vol ${F(500)} ${productLower} amb una presentació molt cuidada. Té marge econòmic però no il·limitat.`:`Una marca quiere ${F(500)} ${productLower} con una presentación muy cuidada. Tiene presupuesto, pero no es ilimitado.`):(lang==='ca'?`Una associació vol ${F(500)} ${productLower} funcionals sense superar un pressupost modest.`:`Una asociación busca ${F(500)} ${productLower} funcionales sin superar un presupuesto modesto.`);
+ $('missionResult').innerHTML=`<strong>${tr(d.ch.name)} · ${productName()}</strong><p>${brief}</p><div class="criteria">${checks.map(([ok,txt])=>`<div class="criterion ${ok?'ok':'bad'}"><span class="dot">${ok?'✓':'⚠'}</span>${txt}</div>`).join('')}</div><p>${tr(checks.every(x=>x[0])?'allGood':'consider')}</p>`;
+};
+renderChallengeOptions=function(){oldRenderChallengeOptions();};
+saveSlot=function(which){oldSaveSlot(which);if(which==='A'&&selectedA)selectedA.productType=productType;if(which==='B'&&selectedB)selectedB.productType=productType;renderCompare();persistLab();};
+renderCompare=function(){
+ oldRenderCompare();
+ const el=$('comparisonContent');
+ if(selectedA||selectedB){const name=p=>p?(p.productType||'cards'):'',i=p=>p?productName(p.productType||'cards'):'—';
+  el.insertAdjacentHTML('afterbegin',`<div class="why" style="margin:0 0 12px"><b>${tr('contrast')} A/B</b><p>A: ${i(selectedA)} · B: ${i(selectedB)}${selectedA&&selectedB&&name(selectedA)!==name(selectedB)?'<br>⚠ '+tr('v3CompareWarning'):''}</p></div>`);
+  const tbody=el.querySelector('tbody');if(tbody){const pair=[selectedA,selectedB],fmt=p=>p?displayFormat(p):'—';
+   tbody.insertAdjacentHTML('afterbegin',`<tr><td>${lang==='ca'?'Format':'Formato'}</td>${pair.map(p=>`<td>${fmt(p)}</td>`).join('')}</tr>${pair.some(p=>p?.pages)?`<tr><td>${lang==='ca'?'Pàgines':'Páginas'}</td>${pair.map(p=>`<td>${p?.pages||'—'}</td>`).join('')}</tr>`:''}`);
+  }
+ }
+};
+changeLanguage=function(to){
+ oldChangeLanguage(to);refreshProductSelector();$('learnerName').placeholder=tr('v3Learner');renderNotebook();renderCompare();persistLab();
+};
+// Afinem les fitxes de nous materials i acabats perquè les dades no semblin propietats màgiques.
+for(const locale of ['ca','es']){
+ const ct=locale==='ca';
+ Object.assign(LAB_NOTES[locale],{
+ synthetic:ct?['Suport plàstic resistent a la humitat.','Per a alguns cartells d’exterior, quan la resistència és important.','Pot encarir material i preparació.']:['Soporte plástico resistente a la humedad.','Para algunos carteles exteriores, cuando importa la resistencia.','Puede encarecer el material y la preparación.'],
+ fold:ct?['Plegar el suport després d’imprimir-lo.','Permet organitzar la informació en panells.','Necessita una passada de plegadora.']:['Plegar el soporte tras imprimirlo.','Organiza la información en paneles.','Necesita un paso por la plegadora.'],
+ crease:ct?['Fendit previ al plegat.','Evita trencaments en suports gruixuts.','Afegeix una operació de preparació.']:['Hendido previo al plegado.','Evita roturas en soportes gruesos.','Añade una operación de preparación.'],
+ weather:ct?['Acabat protector per a exposició exigent.','Redueix el deteriorament; no tots els materials són aptes.','Afegeix temps de laminatge i comprovacions.']:['Acabado protector para exposición exigente.','Reduce el deterioro; no todos los materiales sirven.','Añade tiempo de laminado y comprobaciones.'],
+ staple:ct?['Grapat de plecs plegats.','Enquadernació senzilla i pràctica per a poques pàgines.','Necessita plegat, alçat i grapat.']:['Grapado de pliegos plegados.','Encuadernación sencilla para pocas páginas.','Necesita plegado, alzado y grapado.'],
+ spiral:ct?['Perforació i espiral que subjecta els fulls.','Permet obrir un manual completament.','Implica perforar i inserir l’espiral.']:['Perforación y espiral que sujeta las hojas.','Permite abrir un manual totalmente.','Implica perforar e insertar la espiral.'],
+ glue:ct?['Unió de les pàgines per adhesiu al llom.','Acabat adequat per a determinats catàlegs.','Necessita preparació i temps d’assecat o curat.']:['Unión de páginas mediante adhesivo en el lomo.','Acabado adecuado para ciertos catálogos.','Necesita preparación y secado o curado.']
+ });
+}
+const oldRenderLabV3=renderLab;
+renderLab=function(){
+ oldRenderLabV3();
+ if(activeTab==='digital')renderDigitalOffset();
+ if(activeTab==='map')renderVariantMap();
+ if(activeTab==='layers')renderLayers();
+};
+function costForMethod(i,q,method){
+ if(productType==='cards'){
+  const src=[...BLUEPRINTS[i]];
+  src[0]='comparison_'+i;src[5]=method;
+  return pricing(src,q);
+ }
+ const bp=makeFamilyBlueprint(productType,zones[i]);
+ return priceFamily(productType,bp,q,method);
+}
+function renderDigitalOffset(){
+ const nums=[100,200,350,500,750,1000,1500,2000,2500,3000,4000,5000],data=nums.map(q=>({q,d:costForMethod(current,q,'digital'),o:costForMethod(current,q,'offset')}));
+ const all=data.flatMap(r=>[r.d?.base,r.o?.base]).filter(Number.isFinite),max=Math.max(...all,1)*1.10;
+ const xx=q=>57+(q-100)/4900*496,yy=c=>248-c/max*184;
+ $('digitalLine').setAttribute('d',data.map((r,i)=>(i?'L':'M')+xx(r.q).toFixed(2)+' '+yy(r.d.base).toFixed(2)).join(' '));
+ $('offsetLine').setAttribute('d',data.filter(r=>r.o).map((r,i)=>(i?'L':'M')+xx(r.q).toFixed(2)+' '+yy(r.o.base).toFixed(2)).join(' '));
+ for(const [id,model] of [['digitalPoint',costForMethod(current,quantity,'digital')],['offsetPoint',costForMethod(current,quantity,'offset')]]){
+  const node=$(id);node.style.display=model?'':'none';if(model){node.setAttribute('cx',xx(quantity));node.setAttribute('cy',yy(model.base));let halo=$(id==='digitalPoint'?'digitalHalo':'offsetHalo');halo.setAttribute('cx',xx(quantity));halo.setAttribute('cy',yy(model.base));}
+ }
+ $('offsetGrid').innerHTML=[0,.25,.5,.75,1].map(v=>`<line x1="57" x2="553" y1="${yy(v*max)}" y2="${yy(v*max)}" stroke="#d4e5e5" stroke-dasharray="4 5"/><text x="48" y="${yy(v*max)+5}" text-anchor="end" fill="#76909a" font-size="12">${Math.round(v*max)} €</text>`).join('');
+ $('offsetLabels').innerHTML=[100,1000,2500,5000].map(v=>`<text x="${xx(v)}" y="282" text-anchor="middle" font-size="12" fill="#69838b">${F(v)}</text>`).join('');
+ $('offsetCursor').setAttribute('x1',xx(quantity));$('offsetCursor').setAttribute('x2',xx(quantity));$('offsetChart').setAttribute('aria-valuenow',String(quantity));const labelX=Math.min(446,Math.max(57,xx(quantity)-61));$('offsetBubble').innerHTML=`<rect class="graph-price-pill" x="${labelX}" y="32" width="124" height="25" rx="8"/><text class="graph-price-text" text-anchor="middle" x="${labelX+62}" y="49">${F(quantity)} ${tr('units')}</text>`;
+ const d=costForMethod(current,quantity,'digital'),o=costForMethod(current,quantity,'offset');
+ let crossing=null,last=null;
+ for(let q=100;q<=5000;q+=10){const a=costForMethod(current,q,'digital'),b=costForMethod(current,q,'offset');if(!a||!b)break;const diff=a.base-b.base;if(last!==null&&Math.sign(last)!==Math.sign(diff)){crossing=q;break;}last=diff;}
+ const cheaper=o?(o.base<d.base?'v3OffsetOffset':'v3OffsetDigital'):'v3OffsetDigital';
+ $('offsetResult').innerHTML=`<h3>${tr('v3OffsetCheaper')}</h3><div class="offset-metric"><small>${tr('v3OffsetDigital')} · ${F(quantity)} ${tr('units')}</small><b>${money(d.base)}</b></div><div class="offset-metric"><small>${tr('v3OffsetOffset')} · ${F(quantity)} ${tr('units')}</small><b>${o?money(o.base):'—'}</b></div><div class="offset-metric"><small>${tr('v3OffsetCheaper')}</small><b>${tr(cheaper)}</b></div><p>${o?(crossing?tr('v3OffsetEqual')+': ~'+F(crossing)+' '+tr('units'):tr('v3OffsetNoCross')):tr('v3OffsetNo')}</p><p>${tr('v3ReportOptional')}</p>`;
+}
+function renderVariantMap(){
+ const min=Math.min(...profiles.map(p=>p.price)),max=Math.max(...profiles.map(p=>p.price)),dmin=Math.min(...profiles.map(p=>p.days)),dmax=Math.max(...profiles.map(p=>p.days));
+ const xx=x=>67+(x-min)/Math.max(1,max-min)*493, yy=y=>260-(y-dmin)/Math.max(1,dmax-dmin)*190;
+ $('variantMapGrid').innerHTML=[0,.25,.5,.75,1].map(v=>`<line x1="67" x2="560" y1="${260-v*190}" y2="${260-v*190}" stroke="#d3e4e4" stroke-dasharray="4 5"/><text x="53" y="${264-v*190}" fill="#749198" font-size="11" text-anchor="end">${Math.round(dmin+v*(dmax-dmin))}</text><text x="${67+v*493}" y="287" fill="#749198" font-size="11" text-anchor="middle">${Math.round(min+v*(max-min))}€</text>`).join('')+`<text x="310" y="311" text-anchor="middle" font-size="13" fill="#607d83">${tr('price')} (€)</text>`;
+ $('variantMapDots').innerHTML=profiles.map(p=>`<circle class="map-dot ${current===p.id?'active':''}" cx="${xx(p.price).toFixed(1)}" cy="${yy(p.days).toFixed(1)}" r="${current===p.id?10:7}" fill="${regionColor(zones[p.id])}" data-zone-map="${p.id}" role="button" tabindex="0" aria-label="${descriptiveName(p)}, ${money(p.price)}, ${p.days} ${tr('workDays')}"><title>${descriptiveName(p)} · ${money(p.price)}</title></circle>`).join('');
+ const cheapest=[...profiles].sort((a,b)=>a.price-b.price)[0];
+ $('mapInsight').innerHTML=`<h3>${tr('v3MapTab')}</h3><div class="offset-metric"><small>${tr('selected')}</small><b>${descriptiveName(profiles[current])}</b></div><div class="offset-metric"><small>${tr('price')} · ${tr('days')}</small><b>${money(profiles[current].price)} · ${profiles[current].days} d</b></div><div class="offset-metric"><small>${tr('costShort')} · ${tr('price')}</small><b>${money(cheapest.price)}</b></div><p>${tr('v3MapHint')}</p>`;
+}
+let layerVisible={paper:true,ink:true,finish:true,special:true};
+function renderLayers(){
+ const a=profiles[current],layerData=[['paper','v3LayersPaper',`<b>${tr(a.paper.key)}</b>`,'#e9d7b8'],['ink','v3LayersPrint',productionName(a.print),'#d8f0f1'],['finish','v3LayersFinish',tr(FINISH[a.finish].key),'#bde3e8'],['special','v3LayersSpecial',a.finish==='none'?tr('none'):tr(FINISH[a.finish].key),'#f4d4a5']];
+ $('layerDisplay').innerHTML=`<div class="layer-stack">${layerData.filter(r=>layerVisible[r[0]]).map(([k,label,v,color])=>`<div class="layer-slab" style="background:${color}">${v}</div>`).join('')||'<div style="font-weight:800;color:#5d7d85">—</div>'}</div>`;
+ $('layerControls').innerHTML=layerData.map(([k,label,value])=>`<button type="button" class="layer-toggle" data-layer="${k}" aria-pressed="${layerVisible[k]}"><span>${layerVisible[k]?'☑':'☐'}</span><div><strong>${tr(label)}</strong><small>${value.replace(/<[^>]+>/g,'')}</small></div></button>`).join('')+`<p class="tiny">${tr('v3LayersExplain')}</p>`;
+}
+// El mapa es controla mitjançant pointer events; conserva l'ús amb teclat de cada punt.
+$('variantMap').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const el=e.target.closest('[data-zone-map]');if(el){e.preventDefault();const zone=zones[+el.dataset.zoneMap];setPoint({x:zone.x,y:zone.y});}}});
+$('layerControls').addEventListener('click',e=>{const el=e.target.closest('[data-layer]');if(!el)return;layerVisible[el.dataset.layer]=!layerVisible[el.dataset.layer];renderLayers();});
+$('product').addEventListener('change',e=>updateProduct(e.target.value));
+// Les pestanyes originals gestionen la visibilitat; aquestes regeneren el contingut quan es mostra.
+document.querySelectorAll('[data-tab]').forEach(tab=>tab.addEventListener('click',()=>{
+ if(tab.dataset.tab==='digital')renderDigitalOffset();if(tab.dataset.tab==='map')renderVariantMap();if(tab.dataset.tab==='layers')renderLayers();
+}));
+// TRIADA 0.3.3 — draggables on plots. The y-value comes from the same pricing engine;
+// students move quantity or choose a real proposal instead of inventing a budget.
+function graphLocalPoint(svg,event){
+ const p=svg.createSVGPoint();p.x=event.clientX;p.y=event.clientY;
+ const m=svg.getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:0,y:0};
+}
+function qtyFromGraph(svg,event,start,end){
+ const x=graphLocalPoint(svg,event).x;
+ const raw=100+Math.max(0,Math.min(1,(x-start)/(end-start)))*4900;
+ return Math.round(raw/100)*100;
+}
+function bindQuantityGraph(id,start,end){
+ const svg=$(id);let active=null;
+ function update(event){const next=qtyFromGraph(svg,event,start,end);if(next!==quantity)setQuantity(next);}
+ svg.addEventListener('pointerdown',event=>{
+  if(event.pointerType==='mouse'&&event.button!==0)return;
+  const p=graphLocalPoint(svg,event);if(p.x<start-22||p.x>end+22||p.y<25||p.y>276)return;
+  active=event.pointerId;try{svg.setPointerCapture(event.pointerId);}catch{}event.preventDefault();update(event);
+ });
+ svg.addEventListener('pointermove',event=>{if(active===event.pointerId){event.preventDefault();update(event);}});
+ for(const typ of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(typ,event=>{
+  if(active!==event.pointerId)return;
+  if(typ==='pointerup')update(event);active=null;
+ });
+ svg.addEventListener('keydown',event=>{
+  if(!['ArrowLeft','ArrowDown','ArrowUp','ArrowRight','Home','End','PageUp','PageDown'].includes(event.key))return;
+  event.preventDefault();const step=event.shiftKey?500:100;
+  const next=event.key==='Home'?100:event.key==='End'?5000:quantity+(event.key==='ArrowRight'||event.key==='ArrowUp'||event.key==='PageUp'?step:-step);
+  setQuantity(next);
+ });
+}
+function nearestMapProposal(event){
+ const svg=$('variantMap'),local=graphLocalPoint(svg,event),all=profiles;
+ const min=Math.min(...all.map(p=>p.price)),max=Math.max(...all.map(p=>p.price)),dmin=Math.min(...all.map(p=>p.days)),dmax=Math.max(...all.map(p=>p.days));
+ let candidate=0,best=Infinity;
+ for(const p of all){const x=67+(p.price-min)/Math.max(1,max-min)*493,y=260-(p.days-dmin)/Math.max(1,dmax-dmin)*190;
+  const dx=(local.x-x)/493,dy=(local.y-y)/190,dist=dx*dx+dy*dy;
+  if(dist<best){best=dist;candidate=p.id;}
+ }
+ return {id:candidate,local};
+}
+function bindMapDrag(){
+ const svg=$('variantMap');let active=null,lastId=null,dragged=false;
+ function update(event){
+  const {id,local}=nearestMapProposal(event);
+  $('mapDragGhost').setAttribute('cx',Math.max(67,Math.min(560,local.x)));
+  $('mapDragGhost').setAttribute('cy',Math.max(70,Math.min(260,local.y)));
+  $('mapDragGhost').setAttribute('opacity','.7');
+  if(id!==lastId){lastId=id;const p=zones[id];setPoint({x:p.x,y:p.y});}
+ }
+ svg.addEventListener('pointerdown',event=>{
+  if(event.pointerType==='mouse'&&event.button!==0)return;
+  const p=graphLocalPoint(svg,event);if(p.x<40||p.x>580||p.y<52||p.y>280)return;
+  active=event.pointerId;dragged=false;lastId=null;event.preventDefault();
+  try{svg.setPointerCapture(event.pointerId);}catch{}update(event);
+ });
+ svg.addEventListener('pointermove',event=>{if(active!==event.pointerId)return;event.preventDefault();dragged=true;update(event);});
+ for(const typ of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(typ,event=>{
+  if(event.pointerId!==active)return;
+  if(typ==='pointerup')update(event);
+  active=null;$('mapDragGhost').setAttribute('opacity','0');persistLab();
+ });
+ svg.addEventListener('keydown',event=>{
+  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key))return;
+  const sorted=[...profiles].sort((a,b)=>a.price-b.price),i=sorted.findIndex(p=>p.id===current);
+  const id=event.key==='Home'?sorted[0].id:event.key==='End'?sorted.at(-1).id:sorted[Math.max(0,Math.min(20,i+(['ArrowRight','ArrowUp'].includes(event.key)?1:-1)))].id;
+  event.preventDefault();const z=zones[id];setPoint({x:z.x,y:z.y});persistLab();
+ });
+}
+bindQuantityGraph('scaleChart',54,560);
+bindQuantityGraph('offsetChart',57,553);
+bindMapDrag();
+const TASKS=Array.from({length:6},(_,i)=>({id:i+1,title:'v3Q'+(i+1),body:'v3B'+(i+1)}));
+const STORAGE_V3='triada_lab_v03_state';
+let activeTask=1,taskData=Object.fromEntries(TASKS.map(t=>[t.id,{answer:'',evidence:null}]));
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function snapshot(p){if(!p)return null;return {product:p.productType||p.product||'cards',id:p.id,ca:p.names.ca,es:p.names.es,quantity:p.quantity,price:p.price,days:p.days,quality:p.perceived,paper:p.paper.key,method:p.print,finish:p.finish,format:p.format||'85 × 55 mm',pages:p.pages||0,unit:p.price/p.quantity};}
+function snapCurrent(){return snapshot({...profiles[current],product:productType});}
+function evidenceText(e){
+ if(!e)return '';
+ if(e.kind==='quantities')return e.rows.map(r=>`${F(r.qty)} ${tr('units')}: ${money(r.price)} · ${money(r.unit)}/${tr('units')}`).join('\n');
+ if(e.kind==='systems')return `${productName(e.product)} · ${F(e.qty)} ${tr('units')}\nDigital: ${money(e.digital)} · ${tr('printingOffset')}: ${e.offset===null?'—':money(e.offset)}${e.cross?' · ~'+F(e.cross)+' u.':''}`;
+ if(e.kind==='pair')return `A: ${e.a?e.a[lang]+' · '+money(e.a.price)+' · '+e.a.days+' d':'—'}\nB: ${e.b?e.b[lang]+' · '+money(e.b.price)+' · '+e.b.days+' d':'—'}`;
+ if(e.kind==='proposal')return `${productName(e.proposal.product)} · ${e.proposal[lang]} · ${F(e.proposal.quantity)} ${tr('units')}\n${money(e.proposal.price)} · ${e.proposal.days} d · ${tr('qualityLabel')} ${e.proposal.quality}/100 · ${tr('finish')}: ${tr(FINISH[e.proposal.finish].key)}`;
+ return JSON.stringify(e);
+}
+function evidenceForTask(id){
+ const now=snapCurrent();
+ if(id===1){let rows=[100,500,2000].map(q=>{const p=priceFor(current,q);return {qty:q,price:p.total,unit:p.unitPrice}});return {kind:'quantities',product:productType,zone:current,rows};}
+ if(id===2)return {kind:'pair',a:selectedA?snapshot(selectedA):null,b:selectedB?snapshot(selectedB):null};
+ if(id===5){const d=costForMethod(current,quantity,'digital'),o=costForMethod(current,quantity,'offset');let cross=null,last=null;for(let q=100;q<=5000;q+=10){const v=costForMethod(current,q,'offset');if(!v)break;let diff=costForMethod(current,q,'digital').base-v.base;if(last!==null&&Math.sign(last)!==Math.sign(diff)){cross=q;break;}last=diff;}return {kind:'systems',product:productType,qty:quantity,digital:d.base,offset:o?o.base:null,cross};}
+ return {kind:'proposal',proposal:now};
+}
+function renderNotebook(){
+ if(!$('taskList'))return;
+ $('notebookCount').textContent=TASKS.filter(t=>taskData[t.id].answer.trim()).length+' / 6';
+ $('taskList').innerHTML=TASKS.map(t=>`<button type="button" class="task-select ${activeTask===t.id?'active':''}" data-task="${t.id}"><span>${String(t.id).padStart(2,'0')}</span><div><strong>${esc(tr(t.title))}</strong><small>${tr(taskData[t.id].answer.trim()?'v3Answered':'v3Empty')}${taskData[t.id].evidence?' · ✓ '+tr('v3Evidence'):''}</small></div></button>`).join('');
+ const t=TASKS[activeTask-1],dat=taskData[t.id];
+ $('taskEditor').innerHTML=`<div class="section-kicker">${tr('v3AskClient')}</div><h3>${esc(tr(t.title))}</h3><p>${esc(tr(t.body))}</p><div class="task-actions"><button id="captureTask" type="button" class="action">${tr(t.id===1?'v3CaptureQty':t.id===2?'v3CapturePair':t.id===5?'v3CaptureOffset':'v3Capture')}</button></div><div class="task-evidence" id="taskEvidence"><strong>${tr('v3Evidence')}</strong><div style="white-space:pre-wrap">${esc(dat.evidence?evidenceText(dat.evidence):'—')}</div></div><label for="taskAnswer" style="font-size:12px;font-weight:850;display:block;margin-bottom:7px">${tr('v3Answer')}</label><textarea id="taskAnswer" maxlength="2500" placeholder="${esc(tr('v3AnswerPlace'))}">${esc(dat.answer)}</textarea><p class="tiny">${tr('v3ReportOptional')}</p>`;
+}
+$('taskList').addEventListener('click',e=>{const b=e.target.closest('[data-task]');if(!b)return;activeTask=+b.dataset.task;renderNotebook();persistLab();});
+$('taskEditor').addEventListener('input',e=>{if(e.target.id==='taskAnswer'){taskData[activeTask].answer=e.target.value;persistLab();const nav=$('taskList').querySelector(`[data-task="${activeTask}"] small`);if(nav)nav.textContent=tr(e.target.value.trim()?'v3Answered':'v3Empty')+(taskData[activeTask].evidence?' · ✓ '+tr('v3Evidence'):'');$('notebookCount').textContent=TASKS.filter(t=>taskData[t.id].answer.trim()).length+' / 6';}});
+$('taskEditor').addEventListener('click',e=>{if(e.target.closest('#captureTask')){if(activeTask===2&&(!selectedA||!selectedB)){alert(tr('v3NoSelection'));return;}taskData[activeTask].evidence=evidenceForTask(activeTask);persistLab();renderNotebook();}});
+$('learnerName').addEventListener('input',persistLab);
+$('clearNotebook').addEventListener('click',()=>{if(!confirm(tr('v3ClearAsk')))return;taskData=Object.fromEntries(TASKS.map(t=>[t.id,{answer:'',evidence:null}]));renderNotebook();persistLab();});
+function persistLab(){
+ try{const state={version:3,language:lang,product:productType,quantity,point,challenge,student:$('learnerName')?.value||'',selectedA:selectedA?snapshot(selectedA):null,selectedB:selectedB?snapshot(selectedB):null,activeTask,taskData};localStorage.setItem(STORAGE_V3,JSON.stringify(state));}catch(e){}
+}
+function restoreLab(){
+ let v=null;try{v=JSON.parse(localStorage.getItem(STORAGE_V3)||'null')}catch(e){}
+ if(!v||v.version!==3)return;
+ if(v.taskData&&typeof v.taskData==='object')for(const t of TASKS){const item=v.taskData[t.id];if(item&&typeof item.answer==='string'){taskData[t.id]={answer:item.answer.slice(0,2500),evidence:item.evidence||null};}}
+ if(v.student)$('learnerName').value=String(v.student).slice(0,95);
+ if(Number.isInteger(v.activeTask)&&v.activeTask>=1&&v.activeTask<=6)activeTask=v.activeTask;
+ if(typeof v.product==='string'&&PRODUCT_IDS.includes(v.product))productType=v.product;
+ if(Number.isFinite(v.quantity))quantity=Math.max(100,Math.min(5000,v.quantity));
+ profiles=zones.map(z=>profileFor(productType,z,quantity));$('quantityRange').value=String(quantity);
+ if(v.point&&Number.isFinite(v.point.x)&&Number.isFinite(v.point.y))point=clampTriangle(v.point);
+ current=nearestSite(point);
+ if(['free','event','lux','budget'].includes(v.challenge))challenge=v.challenge;
+ const revive=(snap)=>{
+  if(!snap||!PRODUCT_IDS.includes(snap.product)||!Number.isInteger(snap.id)||snap.id<0||snap.id>=21)return null;
+  const p=profileFor(snap.product,zones[snap.id],Number.isFinite(snap.quantity)?snap.quantity:500);
+  return savedCopy({...p,productType:snap.product});
+ };
+ selectedA=revive(v.selectedA);selectedB=revive(v.selectedB);
+}
+
+/* Generador de PDF local: sense CDNs, un PDF real amb text seleccionable, taules i evidències. */
+function pdfAscii(s){return String(s??'').replace(/[\u2013\u2014]/g,'-').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2022]/g,'-').replace(/[\u20ac]/g,'EUR').replace(/[^\x20-\x7e\xa0-\xff\n]/g,'');}
+function pdfTextLiteral(s){return '('+pdfAscii(s).replace(/[\\()]/g,c=>'\\'+c)+')';}
+function buildReportPdf(){
+ const pages=[];let ops=[],y=754;
+ const width=595,height=842,M=48,bottom=65;
+ function newPage(){if(ops.length)pages.push(ops.join('\n'));ops=[];y=754;ops.push('0.05 0.48 0.54 rg 48 798 499 4 re f');}
+ function ensure(h=16){if(y-h<bottom)newPage();}
+ function line(text,x=48,font=10,bold=false,colour=[.11,.25,.29],spacing=15){ensure(spacing);ops.push(`${colour.join(' ')} rg BT /${bold?'F2':'F1'} ${font} Tf 1 0 0 1 ${x} ${y} Tm ${pdfTextLiteral(text)} Tj ET`);y-=spacing;}
+ function wrap(text,max=95,font=10,bold=false){for(const paragraph of String(text||'').split('\n')){if(!paragraph.trim()){ensure(12);y-=10;continue;}const words=pdfAscii(paragraph).split(/\s+/);let row='';for(const word of words){if((row+' '+word).length>max&&row){line(row,48,font,bold);row=word;}else row+=(row?' ':'')+word;}if(row)line(row,48,font,bold);} }
+ function bars(entries){if(!entries?.length)return;ensure(28+entries.length*30);const mx=Math.max(1,...entries.map(x=>x[1]));for(const [label,value] of entries){line(`${label} - ${Number(value).toFixed(2)} EUR`,48,9,true,[.17,.38,.42],12);const w=Math.max(2,Math.min(430,430*value/mx));ops.push(`0.06 0.58 0.62 rg 48 ${y-6} ${w.toFixed(1)} 7 re f`);y-=18;}}
+ function heading(text){ensure(44);y-=13;line(text,48,14,true,[.02,.44,.48],24);}
+ function rule(){ensure(10);ops.push(`0.85 0.90 0.91 RG 48 ${y} m 547 ${y} l S`);y-=17;}
+ newPage();line('TRIADA / LABORATORI DE DECISIONS GRAFIQUES',48,18,true,[.03,.39,.44],30);
+ wrap(lang==='ca'?'QUADERN D ASSESSORAMENT - INFORME DE TREBALL':'CUADERNO DE ASESORAMIENTO - INFORME DE TRABAJO',90,11,true);
+ rule();
+ line(`${lang==='ca'?'Alumne/a':'Alumno/a'}: ${$('learnerName').value.trim()}`,48,11,true);
+ line(`${lang==='ca'?'Data':'Fecha'}: ${new Date().toLocaleString(lang==='ca'?'ca-ES':'es-ES')}`,48,10);
+ line(`${lang==='ca'?'Producte actual':'Producto actual'}: ${productName()} / ${F(quantity)} ${tr('units')}`,48,10);
+ wrap(lang==='ca'?'Preus, terminis i indexs de qualitat simulats. Les respostes es valoren pel professorat.':'Precios, plazos e indices de calidad simulados. El profesorado valora las respuestas.',90,9);rule();
+ heading(lang==='ca'?'PROPOSTES GUARDADES':'PROPUESTAS GUARDADAS');
+ for(const [label,p] of [['A',selectedA],['B',selectedB]]){
+  if(!p){line(`${label}: ${lang==='ca'?'no desada':'no guardada'}`);continue;}
+  line(`${label} - ${productName(p.productType||'cards')} - ${p.names[lang]}`,48,11,true);
+  wrap(`${F(p.quantity)} ${tr('units')} | ${money(p.price)} | ${p.days} ${tr('workDays')} | ${tr(p.paper.key)} | ${productionName(p.print)} | ${tr(FINISH[p.finish].key)}`,90,10);
+ }
+ rule();
+ heading(lang==='ca'?'QUADERN I RESPOSTES':'CUADERNO Y RESPUESTAS');
+ let any=false;
+ for(const task of TASKS){const data=taskData[task.id];if(!data.answer.trim()&&!data.evidence)continue;any=true;
+  ensure(72);line(tr(task.title),48,12,true,[.05,.42,.46],23);wrap(tr(task.body),97,9);
+  if(data.evidence){line(lang==='ca'?'DADES CAPTURADES':'DATOS CAPTURADOS',48,9,true,[.06,.46,.49]);wrap(evidenceText(data.evidence),95,9);if(data.evidence.kind==='quantities')bars(data.evidence.rows.map(r=>[`${r.qty} u · EUR/ud`,r.unit]));if(data.evidence.kind==='systems')bars([['Digital',data.evidence.digital],...(data.evidence.offset!==null?[['Offset',data.evidence.offset]]:[])]);}
+  if(data.answer.trim()){line(lang==='ca'?'RESPOSTA':'RESPUESTA',48,9,true,[.06,.46,.49]);wrap(data.answer,92,10);}rule();
+ }
+ if(!any)wrap(lang==='ca'?'No hi ha cap resposta ni prova desada en aquesta sessio.':'No hay respuestas ni datos capturados en esta sesion.',93,10);
+ ensure(34);wrap(lang==='ca'?'Informe elaborat localment per TRIADA v1.0. No certifica identitat ni corregeix automaticament la qualitat de les respostes.':'Informe generado localmente por TRIADA v1.0. No certifica identidad ni evalua automaticamente la calidad de las respuestas.',97,9);
+ if(ops.length)pages.push(ops.join('\n'));
+ const objects=[];
+ function add(s){objects.push(s);return objects.length;}
+ const catalog=add('<< /Type /Catalog /Pages 2 0 R >>'),root=add('<< /Type /Pages /Kids [] /Count 0 >>');
+ const font=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'),bold=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+ const ids=[];
+ for(const stream of pages){const bs=Array.from(stream,c=>c.charCodeAt(0)&255);const cid=add(`<< /Length ${bs.length} >>\nstream\n${stream}\nendstream`);const pid=add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${width} ${height}] /Resources << /Font << /F1 ${font} 0 R /F2 ${bold} 0 R >> >> /Contents ${cid} 0 R >>`);ids.push(pid);}
+ objects[1]=`<< /Type /Pages /Kids [${ids.map(i=>i+' 0 R').join(' ')}] /Count ${ids.length} >>`;
+ let buffer='%PDF-1.4\n';const offsets=[0];for(let i=0;i<objects.length;i++){offsets.push(buffer.length);buffer+=`${i+1} 0 obj\n${objects[i]}\nendobj\n`;}
+ const pos=buffer.length;buffer+=`xref\n0 ${objects.length+1}\n0000000000 65535 f \n`;
+ for(let i=1;i<offsets.length;i++)buffer+=`${String(offsets[i]).padStart(10,'0')} 00000 n \n`;
+ buffer+=`trailer\n<< /Size ${objects.length+1} /Root 1 0 R >>\nstartxref\n${pos}\n%%EOF`;
+ return new Blob([Uint8Array.from(buffer,c=>c.charCodeAt(0)&255)],{type:'application/pdf'});
+}
+$('downloadReport').addEventListener('click',()=>{
+ const name=$('learnerName').value.trim();if(name.length<2){alert(tr('v3ReportNeedName'));$('learnerName').focus();return;}
+ const pdf=buildReportPdf(),url=URL.createObjectURL(pdf),link=document.createElement('a');link.href=url;
+ link.download='TRIADA_informe_'+name.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'_').slice(0,48)+'.pdf';
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+});
+// Guardem les opcions A/B en acabar de modificar la quantitat o l'idioma.
+const originalSetPointV3=setPoint;
+setPoint=function(p){originalSetPointV3(p);if(!moving)persistLab();};
+$('triangle').addEventListener('pointerup',persistLab);
+$('triangle').addEventListener('pointercancel',persistLab);
+const originalSwitchLanguageV3=changeLanguage;
+changeLanguage=function(to){originalSwitchLanguageV3(to);refreshProductSelectors();renderDigitalOffset();renderVariantMap();renderLayers();persistLab();};
+$('challenge').addEventListener('change',persistLab);
+// Restaurar sense alterar la mateixa experiència inicial de la v0.2.
+restoreLab();updateProduct(productType,true);changeLanguage(lang);renderNotebook();
+</script>
+</body></html>
