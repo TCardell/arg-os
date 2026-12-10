@@ -1,4 +1,4 @@
-# Guía de incorporación del banco de casos — AtC/OS v0.9.2
+# Guía de incorporación del banco de casos — AtC/OS v0.10.0
 
 Esta es la **referencia para añadir contenido nuevo** sin alterar el escritorio ni el motor.
 
@@ -6,8 +6,8 @@ Esta es la **referencia para añadir contenido nuevo** sin alterar el escritorio
 
 ## Objetivo docente y estado
 
-- **Ahora:** cinco situaciones piloto de cuatro canales. Ningún banco nuevo está activado todavía.
-- **Objetivo futuro:** catálogo de unas 25–30 situaciones bilingües, con jornadas variadas de **10–12 casos** elegidos reproduciblemente. La capacidad predeterminada del motor es 12.
+- **Ahora:** cinco situaciones piloto conservadas y **30 casos nuevos activos en la colección A** (35 en total), a través de cuatro canales.
+- **Objetivo futuro:** consolidar la colección A con pilotaje didáctico y ampliarla progresivamente a 60–120 situaciones. Cada jornada selecciona **hasta 12 casos** de manera reproducible; la colección total no se asigna de golpe.
 - **Canales permitidos:** `email`, `messages`, `phone`, `social`. **No reintroducir atención presencial.**
 - Las respuestas del alumno se redactan libremente y se conservan literalmente en el informe. **No existe evaluación semántica automática.** El motor solo puede verificar acciones y estados explícitos.
 - La selección evita casos sin requisito previo y prefiere diversidad de canales; si el banco o el límite no permiten cubrir los cuatro, el sistema selecciona los que sean viables.
@@ -20,11 +20,17 @@ data/
   orders.js                # pedidos, plazos y producción
   received-files.js        # archivos recibidos ficticios, realmente presentes en el VFS
   scenarios/
-    pilot.js               # cinco casos actuales, mantener intactos
+    pilot.js               # cinco casos originales; conservar intactos
+    a-asesoramiento.js     # colección A, casos 01–10
+    a-produccion.js       # colección A, casos 11–20
+    a-incidencias.js      # colección A, casos 21–30
     consultas.js           # ejemplo de futuro paquete, aún no creado
     incidencias.js         # ejemplo de futuro paquete, aún no creado
     entregas.js            # ejemplo de futuro paquete, aún no creado
 ```
+
+
+**Expedientes y evidencias de la colección A:** `data/clients-casebank-a.js`, `data/orders-casebank-a.js` y `data/received-files-casebank-a.js`, cargados después de los datos piloto correspondientes. Ver [COLLECTION_A_EDITORIAL.md](COLLECTION_A_EDITORIAL.md) para el inventario completo, la distribución de casos y la guía de evaluación manual.
 
 Cada archivo de situaciones registra un **paquete versionado**. Al crear uno, añadir su `<script defer src="data/scenarios/..."></script>` en `index.html` **después de los datos de clientes/pedidos y antes de `js/scenario-selector.js`**. No es necesaria una API ni servicio externo.
 

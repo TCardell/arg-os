@@ -1,7 +1,9 @@
 # AtC/OS — Plan director del banco de casos
 *Propuesta pedagógica y editorial · Diciembre de 2026*
 
-> **Estado: planificación.** No se han añadido casos nuevos al simulador. Los cinco casos piloto permanecen intactos. Este documento amplía la visión de CASE_BANK.md; no sustituye los contratos técnicos de CASE_BANK.md, ARCHITECTURE.md ni PRODUCT_DECISIONS.md.
+> **Estado: planificación original con primera colección implementada en la rama de desarrollo.** Los 30 casos nuevos ya se han añadido en v0.10.0; las etapas posteriores siguen planificadas. Los cinco casos piloto permanecen intactos. Este documento amplía la visión de CASE_BANK.md; no sustituye los contratos técnicos de CASE_BANK.md, ARCHITECTURE.md ni PRODUCT_DECISIONS.md.
+
+> **Actualización 10-12-2026 — Primera colección implementada:** la rama de desarrollo de AtC/OS v0.10.0 ya contiene **30 casos nuevos (55 intervenciones en ES/CA)**, además de los cinco pilotos, distribuidos en tres paquetes. Hay **12 expedientes** con clientes, pedidos y fichas de archivo ficticios. El contenido sigue pendiente de pruebas didácticas en aula. Las 60–120 situaciones posteriores siguen siendo objetivos y NO están implementadas. Ver [COLLECTION_A_EDITORIAL.md](COLLECTION_A_EDITORIAL.md).
 
 ## 1. Objetivo
 
@@ -28,7 +30,7 @@ La calidad es prioritaria: **120 situaciones distintas** no significan 120 mensa
 | B · Ampliación | **60 acumulados** | Nuevos clientes, encargos y episodios multicanal. |
 | C · Colección extensa | **120 acumulados** | Diversidad suficiente para muchas jornadas y revisiones. |
 
-Los 120 son un horizonte editorial, no un requisito para lanzar la primera colección. Debemos decidir si los cinco casos piloto participan en jornadas de clase o permanecen en una colección de demostración.
+Los 120 son un horizonte editorial. La primera colección de 30 ya se ha codificado y debe probarse con docentes/alumnado antes de publicar o ampliar. Debemos decidir si los cinco casos piloto participan en jornadas de clase o permanecen en una colección de demostración.
 
 **Las jornadas siguen siendo de hasta doce situaciones:** así funciona actualmente el selector reproducible del motor. Aumentar el banco no significa aumentar el trabajo del alumno por jornada.
 
@@ -68,7 +70,7 @@ Antes de programar casos, preparar un **universo compartido**:
 
 ## 5. Primera colección A: 30 casos a redactar
 
-Los siguientes son **conceptos editoriales, no casos implementados**, con ocho de correo, siete de mensajería, ocho de teléfono y siete de Instagram. La clasificación de RA queda pendiente de revisar con la programación docente real.
+Los siguientes fueron **conceptos editoriales y hoy están implementados en la colección A** con guiones completos: ocho de correo, siete de mensajería, ocho de teléfono y siete de Instagram. La guía editorial recoge sus IDs técnicos y expedientes. La clasificación de RA queda pendiente de revisar con la programación docente real.
 
 | ID de trabajo | Canal | Nivel | Argumento y objetivo |
 |---|---|---:|---|
