@@ -2,7 +2,7 @@
 
 **Simulador educativo de atención al cliente en una empresa de artes gráficas.** El alumnado trabaja en un escritorio virtual con correo, mensajería, teléfono, comentarios de Instagram, archivos y tareas. Todas las respuestas son redactadas libremente y se recogen en un informe PDF para revisión del profesorado. No hay evaluación semántica automática.
 
-**Estado:** **v0.10.0**, primera colección del banco docente: **30 situaciones nuevas ES/CA** distribuidas en tres paquetes, junto con los **5 casos piloto originales** (35 situaciones en catálogo); 12 clientes, 12 pedidos y 12 documentos ficticios nuevos. Jornadas reproducibles de hasta 12 situaciones con correo, mensajería, teléfono e Instagram. La atención presencial sigue descartada. Se mantiene la redacción libre y la corrección docente: no existe evaluación semántica automática.
+**Estado:** **v0.11.0**, banco docente de **65 casos (5 piloto + 30 colección A + 30 colección B)**, con 24 nuevos expedientes completos (clientes, pedidos y documentos ficticios). Jornadas reproducibles de hasta doce situaciones en correo, mensajería, teléfono e Instagram. Sin atención presencial y sin evaluación semántica automática: las respuestas se redactan libremente y el profesorado las revisa en el informe PDF.
 
 **Vista de AtC/OS dentro de ARG/OS:** https://tcardell.github.io/arg-os/programs/atc-os/ (ruta publicada al integrar esta versión en `main`).
 
@@ -114,3 +114,17 @@ La primera colección contiene **30 situaciones nuevas bilingües** (ocho correo
 - **Plan de ampliación:** [docs/CASE_BANK_MASTERPLAN.md](docs/CASE_BANK_MASTERPLAN.md). El objetivo a largo plazo de 120 situaciones no está implementado.
 
 **Nota de implantación docente:** revisar el contenido y ejecutar una sesión de prueba con cada canal antes de utilizarlo en una actividad evaluable. Las fechas, empresas, documentos y pedidos son ficción didáctica.
+
+## Banco docente v0.11.0 — Segunda colección B
+
+La colección B añade **30 casos bilingües y 54 intervenciones** con temáticas de encuadernación, paginación, QR, tintas directas, hendido, lectura fácil, control de cantidades, logística y comunicación positiva. Incluye **12 nuevos clientes, 12 pedidos y 12 documentos simulados** dentro del VFS, además de siete nuevas fichas de consulta técnica para el alumnado.
+
+- **Casos B:** ocho correos, siete mensajerías, ocho llamadas y siete situaciones en Instagram, repartidos en tres paquetes independientes.
+- **Disponibilidad:** el banco ahora tiene 65 casos (cinco piloto + treinta A + treinta B), pero cada jornada contiene **hasta doce**; no se obliga al alumno a resolver todo el catálogo.
+- **Continuidad:** la saga B de lectura fácil encadena correo → teléfono → Instagram, sin afirmar que la nueva prueba se haya recibido ni aprobado cuando no consta.
+- **Calidad editorial:** se ha corregido una atribución errónea del encargo en la colección A, se han incorporado ilustraciones temáticas SVG originales y se han ampliado las comprobaciones de correspondencia entre datos y conversaciones.
+- **Metadatos:** casos B con `objective.es/ca` y `evidence[]` como referencias formativas; no son puntuaciones ocultas ni requisitos automáticos.
+- **Guía:** [Colección B y criterios de revisión docente](docs/COLLECTION_B_EDITORIAL.md). Los resultados de aprendizaje RA1–RA4 siguen sin mapearse oficialmente a la programación del módulo.
+- **Revisión:** esta versión está preparada para pilotaje manual en navegador y aula; superar CI no implica que la evaluación didáctica esté concluida.
+
+Como siempre, los archivos PDF simulados del VFS son fichas internas; **solo el informe del alumno** es una descarga real.

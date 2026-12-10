@@ -1,6 +1,6 @@
 # Hoja de ruta AtC/OS — estado vivo
 
-**Estado actual: v0.10.0 (10 de diciembre de 2026).** Para evitar regresiones, las decisiones vigentes se mantienen en [PRODUCT_DECISIONS.md](PRODUCT_DECISIONS.md) y el historial completo en [CHANGELOG.md](../CHANGELOG.md). Este documento recoge **qué existe y qué queda pendiente**, no promesas asociadas a versiones antiguas.
+**Estado actual: v0.11.0 (10 de diciembre de 2026), en rama de revisión.** Para evitar regresiones, las decisiones vigentes se mantienen en [PRODUCT_DECISIONS.md](PRODUCT_DECISIONS.md) y el historial completo en [CHANGELOG.md](../CHANGELOG.md). Este documento recoge **qué existe y qué queda pendiente**, no promesas asociadas a versiones antiguas.
 
 ## Funcionalidad entregada
 
@@ -12,12 +12,13 @@
 - **v0.9.1:** mantenimiento preventivo de copias de carpetas, adjuntos, dependencias de escenarios, validaciones CI y documentación. No cambia la interfaz ni el contenido piloto.
 - **v0.9.2:** registro atómico y auditoría de paquetes, selección de sesiones por cadenas completas, preservación de respuestas de casos temporalmente no disponibles, tests de catálogo ampliado sintético y [guía de incorporación](CASE_BANK.md). No cambia los cinco casos reales.
 - **v0.10.0:** primera colección de 30 casos nuevos (55 intervenciones bilingües), doce clientes, doce pedidos y doce documentos ficticios adicionales; tres paquetes temáticos, pruebas de integridad, compatibilidad del piloto y jornadas reproducibles. Sin valoración automática del texto libre.
+- **v0.11.0:** auditoría y correcciones de la colección A; 30 casos nuevos en la colección B (54 intervenciones bilingües), 12 expedientes nuevos, obras de Instagram diversificadas, guía editorial y tests de selección, versiones y restauración.
 
-**Ahora existen 35 casos: cinco piloto y treinta de la colección A, en cuatro canales.** Las decisiones de descartar atención presencial y de mantener las descargas físicas limitadas al informe final son obligatorias en próximos desarrollos.
+**Ahora existen 65 casos: cinco piloto y sesenta nuevos (colecciones A y B), en cuatro canales.** Las decisiones de descartar atención presencial y de mantener las descargas físicas limitadas al informe final son obligatorias en próximos desarrollos.
 
 ## Trabajo pendiente — sin asignar aún a versión
 
-1. **Banco docente y pilotaje:** colección A de 30 casos bilingües implementada y comprobada automáticamente; pendiente de revisión didáctica presencial, variedad de imágenes sociales y de extender el catálogo hacia las 60–120 situaciones del [plan director](CASE_BANK_MASTERPLAN.md). También falta probar con grupos reales el tiempo por jornada y afinar distribución de dificultad/RA.
+1. **Banco docente y pilotaje:** colecciones A y B, con 60 casos nuevos bilingües, implementadas y sometidas a comprobaciones automáticas. Pendiente de revisión didáctica presencial y de ampliar hacia las 120 situaciones del [plan director](CASE_BANK_MASTERPLAN.md). Probar con grupos reales los tiempos y afinar el equilibrio de dificultad/RA.
 2. **Validación en el aula:** ensayar en Google Sites y ordenadores reales, revisar tamaños de ventanas, descarga del informe, accesibilidad y comportamiento de almacenamiento local.
 3. **Motor y arquitectura de aplicaciones:** separar gradualmente `js/views.js` por canales, mejorar los presupuestos y los expedientes de pedidos sin romper sus identificadores.
 4. **Archivos más complejos:** estudiar IndexedDB y previsualizaciones auténticas con migración compatible; no almacenar binarios grandes en `localStorage`.
