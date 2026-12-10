@@ -9,13 +9,13 @@ AtCOS.FileApp=(()=>{
  function filePreview(n){if(!n||n.type!=='file')return '';
   const received=n.source==='customer-received' ? `<span class='vfs-received-tag'>${tr('Recibido','Rebut')}</span>` : '';
   const meta=n.orderId?`<p class='vfs-preview-meta'>${tr('Pedido','Comanda')}: ${h(n.orderId)} · ${h(n.receivedAt||'')}</p>`:'';
-  const disclaimer=n.mime==='application/pdf'?`<p class='vfs-preview-disclaimer'>${tr('PDF de práctica: representación del archivo recibido, no el arte final original.','PDF de pràctica: representació de l’arxiu rebut, no l’art final original.')}</p>`:'';
+  const disclaimer='';
   return `<div class='vfs-preview' id='vfsFilePreview'><div class='vfs-preview-header'><strong>${h(n.name)}</strong>${received}</div>${meta}${disclaimer}<pre>${h(F.fileContent(n))}</pre><button type='button' class='btn btn-primary btn-small' data-vfs-cmd='open'>${icon('fileSearch',16)} ${tr('Abrir archivo','Obrir arxiu')}</button></div>`;
  }
  function fileReader(n){
   const label=tr('Visor de documentos','Visor de documents');
   const type=n.mime==='application/pdf'?'PDF':n.mime?.startsWith('image/')?'IMAGEN':'TEXTO';
-  const description=n.mime==='application/pdf'?tr('Documento de práctica. Es una ficha consultable dentro de AtC/OS, no el arte final original.','Document de pràctica. És una fitxa consultable dins d’AtC/OS, no l’art final original.'):tr('Documento guardado en la oficina virtual.','Document desat a l’oficina virtual.');
+  const description=n.mime==='application/pdf'?tr('Vista previa del documento recibido.','Vista prèvia del document rebut.'):tr('Documento guardado en la oficina.','Document desat a l’oficina.');
   const meta=n.orderId?`<span>${tr('Pedido','Comanda')}: ${h(n.orderId)}</span>`:'';
   return `<section class='vfs-document-reader' role='region' aria-label='${label}'><header class='vfs-reader-toolbar'><button type='button' class='btn btn-small' data-vfs-cmd='closeviewer'>${icon('arrowLeft',17)} ${tr('Volver a los archivos','Tornar als arxius')}</button><span class='vfs-reader-mode'>${icon('fileSearch',17)} ${label}</span></header><div class='vfs-reader-sheet'><div class='vfs-reader-heading'><span class='vfs-reader-file-icon'>${icon('file',35)}</span><div><span class='vfs-reader-type'>${type}</span><h2>${h(n.name)}</h2></div></div><div class='vfs-reader-meta'>${meta}<span>${h(n.receivedAt||tr('Archivo interno','Arxiu intern'))}</span></div><p class='vfs-reader-description'>${description}</p><div class='vfs-reader-body'><pre>${h(F.fileContent(n))}</pre></div></div></section>`;
  }

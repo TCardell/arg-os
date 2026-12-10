@@ -1,6 +1,6 @@
 # Hoja de ruta AtC/OS — estado vivo
 
-**Estado actual: v0.11.1 (10 de diciembre de 2026).** Para evitar regresiones, las decisiones vigentes se mantienen en [PRODUCT_DECISIONS.md](PRODUCT_DECISIONS.md) y el historial completo en [CHANGELOG.md](../CHANGELOG.md). Este documento recoge **qué existe y qué queda pendiente**, no promesas asociadas a versiones antiguas.
+**Estado actual: v0.11.2 (10 de diciembre de 2026).** Para evitar regresiones, las decisiones vigentes se mantienen en [PRODUCT_DECISIONS.md](PRODUCT_DECISIONS.md) y el historial completo en [CHANGELOG.md](../CHANGELOG.md). Este documento recoge **qué existe y qué queda pendiente**, no promesas asociadas a versiones antiguas.
 
 ## Funcionalidad entregada
 
@@ -29,3 +29,8 @@
 ## Normas de publicación
 
 Trabajar desde el último `main` de [TCardell/atc-os](https://github.com/TCardell/atc-os) en una rama independiente, actualizar tests y documentación, exigir `npm run ci` y revisión de la pull request. La publicación de GitHub Pages ocurre al fusionar en `main`. No recuperar funciones descartadas solamente porque aparezcan en un historial antiguo.
+
+
+## Próxima iteración recomendada
+
+Tras depurar la recepción de archivos y el lenguaje de la oficina, desarrollar **estados reales de pedido** y un prototipo pequeño de documentos versionados antes de ampliar otros 30 casos. Ver [NEXT_MECHANICS.md](NEXT_MECHANICS.md). Evitar calificaciones automáticas de mensajes libres y conservar el almacenamiento local de partidas anteriores.

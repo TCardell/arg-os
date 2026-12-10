@@ -42,7 +42,7 @@ AtCOS.PDF=(()=>{
   const done=state.cases.filter(c=>c.complete).length,replies=state.cases.reduce((n,c)=>n+c.messages.filter(m=>m.role==='student').length,0);
   kv(state.lang==='ca'?'Gestiones acabades':'Gestiones completadas',`${done} / ${state.cases.length}`);
   kv(state.lang==='ca'?'Intervencions redactades':'Intervenciones redactadas',String(replies));
-  kv(state.lang==='ca'?'Hora simulada':'Hora simulada',String(Math.floor(state.simMinutes/60)).padStart(2,'0')+':'+String(state.simMinutes%60).padStart(2,'0'));
+  kv(state.lang==='ca'?'Hora registrada':'Hora registrada',String(Math.floor(state.simMinutes/60)).padStart(2,'0')+':'+String(state.simMinutes%60).padStart(2,'0'));
   y+=7;
   rect(margin,y,WIDTH-2*margin,49,'#edf3f5');
   text(state.lang==='ca'?'AVALUACIÓ PENDENT DEL PROFESSOR':'EVALUACIÓN PENDIENTE DEL PROFESOR',margin+15,y+10,10,true,brand);

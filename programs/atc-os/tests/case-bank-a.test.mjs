@@ -118,21 +118,22 @@ test('Deterministic 12-case sessions start immediately, balance four channels an
  assert.ok(signatures.size>=20,'insufficient day-to-day variety');
 });
 
-test('VFS receives the same 27 fictional documents on a new session and does not recreate deleted files',()=>{
+test('VFS receives only documents for active cases, and never recreates deleted originals',()=>{
  if(!sandbox.AtCOS.ScenarioSelector)load('js/scenario-selector.js');
  sandbox.AtCOS.Store={save:()=>true,validate:()=>true};
  load('js/engine.js');load('js/vfs.js');
  const E=sandbox.AtCOS.Engine,V=sandbox.AtCOS.VFS;
  const session=E.create({student:'Alumna de prueba',company:'Empresa ficticia',lang:'es',theme:'multi',mode:'dark'});
  V.init();
- assert.equal(V.list(V.RECEIVED).length,27);
- const doc=V.receivedForOrder('A-4103');
- assert.ok(doc&&doc.name==='fullets_ona_v1.pdf');
- assert.ok(V.fileContent(doc).includes('A-4103'));
- assert.equal(session.vfs.receivedSeedVersion,1);
- V.init();assert.equal(V.list(V.RECEIVED).length,27,'duplicate after second init');
- // Existing state must never be refilled just because new packages are loaded.
+ const expected=new Set(session.cases.filter(c=>c.revealed).map(c=>E.caseData(c.id)?.order).filter(Boolean));
+ const docs=V.list(V.RECEIVED);
+ assert.ok(docs.length>0&&docs.length<27);
+ assert.equal(docs.length,expected.size);
+ assert.ok(docs.every(d=>expected.has(d.orderId)));
+ assert.equal(session.vfs.receivedSeedVersion,2);
+ const doc=docs[0];assert.ok(V.fileContent(doc).includes(doc.orderId));
+ V.init();assert.equal(V.list(V.RECEIVED).length,docs.length,'duplicate after second init');
  session.vfs.nodes=session.vfs.nodes.filter(n=>n.id!==doc.id);
  V.init();
- assert.equal(V.receivedForOrder('A-4103'),null,'previous deletion should remain deleted');
+ assert.equal(V.receivedForOrder(doc.orderId),null,'previous deletion should remain deleted');
 });
