@@ -9,7 +9,7 @@ const scripts=[...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/g
 const sandbox={window:{},console};sandbox.AtCOS=sandbox.window.AtCOS={};
 for(const file of scripts.filter(s=>s.startsWith('data/')))vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),sandbox,{filename:file});
 const D=sandbox.AtCOS.Data;
-test('five untouched pilot and sixty new cases are available in four channels',()=>{assert.equal(D.cases.length,65);assert.equal(D.cases.filter(c=>c.pack==='pilot').length,5);assert.equal(D.cases.filter(c=>c.pack.startsWith('coleccion-a-')).length,30);assert.equal(D.cases.filter(c=>c.pack.startsWith('coleccion-b-')).length,30);assert.equal(new Set(D.cases.map(x=>x.channel)).size,4);assert.ok(!D.cases.some(x=>x.channel==='desk'))});
+test('100 cases: five intact pilots, 30 A, 30 B and 35 C in four channels',()=>{assert.equal(D.cases.length,100);assert.equal(D.cases.filter(c=>c.pack==='pilot').length,5);assert.equal(D.cases.filter(c=>c.pack.startsWith('coleccion-a-')).length,30);assert.equal(D.cases.filter(c=>c.pack.startsWith('coleccion-b-')).length,30);assert.equal(D.cases.filter(c=>c.pack.startsWith('coleccion-c-')).length,35);assert.equal(new Set(D.cases.map(x=>x.channel)).size,4);assert.ok(!D.cases.some(x=>x.channel==='desk'))});
 test('scenario ids are unique and cross-reference real clients and orders',()=>{
  assert.equal(new Set(D.cases.map(x=>x.id)).size,D.cases.length);
  for(const c of D.cases){assert.ok(D.clients[c.client],c.id);assert.ok(!c.order||D.orders[c.order],c.id)}

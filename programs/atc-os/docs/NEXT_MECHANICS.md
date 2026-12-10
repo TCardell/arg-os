@@ -1,7 +1,7 @@
-# AtC/OS · Próximas mecánicas y banco C (propuesta)
+# AtC/OS · Próximas mecánicas (banco principal completado)
 
-**Estado:** propuesta de diseño, sin programar. Revisión 10-12-2026.  
-**Base real:** 65 casos (cinco piloto + treinta A + treinta B), cuatro canales, jornadas de doce casos, redacción libre, PDF de actividad y archivos virtuales.
+**Estado:** propuestas de mecánicas para después de v0.12.0. La colección C de 35 casos ya está implementada, por lo que su planificación original figura abajo solo como referencia histórica.  
+**Base real:** 100 casos (cinco piloto + treinta A + treinta B + treinta y cinco C), cuatro canales, jornadas de doce casos, redacción libre, PDF de actividad y archivos virtuales.
 
 ## Principios
 
@@ -42,7 +42,7 @@ Estas acciones pueden dar retroalimentación automática **solo cuando el progra
 
 Evitar un cronómetro punitivo: los alumnos necesitan tiempo para leer, investigar y escribir bien.
 
-## Colección C — 30 ideas para ampliar a 95 casos (NO implementadas)
+## Archivo histórico: ideas antiguas de colección C (sustituidas por la colección real de 35 casos)
 
 Distribuir diez casos en cada bloque, ES/CA y cuatro canales:
 
@@ -63,4 +63,4 @@ La colección C debe combinar **decisiones técnicas**, interacción comercial y
 - Si los canales y niveles están bien equilibrados.
 - Si el informe permite al profesor comprender las decisiones y las respuestas.
 
-**Próxima entrega recomendada:** prototipo de flujo de estado y documentos versionados con tres casos; probarlo antes de escribir los 30 de la colección C. No ampliar el banco por cantidad a costa de la profundidad.
+**Próxima entrega recomendada:** pilotaje del banco de 100 casos y, solamente si resulta pedagógicamente útil, un prototipo pequeño de estados de pedido y documentos versionados. No ampliar el banco por cantidad.

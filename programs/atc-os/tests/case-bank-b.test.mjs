@@ -19,13 +19,13 @@ const packs=['coleccion-b-asesoramiento','coleccion-b-control','coleccion-b-expe
 const clientIds=new Set(['neus','berta','guillem','rosa','biel','salma','xisca','nil','gemma','adil','elia','bernatB']);
 
 test('Collection B adds thirty cases with no changes to original pilots or collection A',()=>{
- assert.equal(D.cases.length,65);
+ assert.equal(D.cases.length,100);
  assert.equal(D.cases.filter(c=>c.pack==='pilot').length,5);
  assert.equal(D.cases.filter(c=>c.pack.startsWith('coleccion-a-')).length,30);
  assert.equal(cases.length,30);
- assert.equal(D.packs.length,7);
+ assert.equal(D.packs.length,11);
  assert.deepEqual(Array.from(D.audit()),[]);
- assert.equal(new Set(D.cases.map(c=>c.id)).size,65);
+ assert.equal(new Set(D.cases.map(c=>c.id)).size,100);
  for(const p of packs)assert.equal(cases.filter(c=>c.pack===p).length,10,p);
  for(const id of ['email01','messages01','phone01','phone02','social01','a01-cartells-acabat','a21-unitats-no-conformes'])assert.ok(lookup.has(id),id);
 });

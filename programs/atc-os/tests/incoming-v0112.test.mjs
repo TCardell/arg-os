@@ -32,7 +32,7 @@ test('A new workday only receives documents for currently active orders',()=>{
  assert.equal(s.vfs.receivedSeedVersion,2);
  assert.ok(o.D.receivedFiles.length>=27);
  const docs=o.F.list(o.F.RECEIVED);
- assert.ok(docs.length>0&&docs.length<12);
+ assert.ok(docs.length>0&&docs.length<=12);
  assert.equal(docs.length,[...allowed].filter(order=>o.D.receivedFiles.some(x=>x.orderId===order)).length);
  assert.ok(docs.every(doc=>allowed.has(doc.orderId)), 'unassigned customer document in inbox');
  assert.equal(new Set(docs.map(x=>x.orderId)).size,docs.length);
@@ -107,7 +107,7 @@ test('Legacy documents are displayed without meta-disclaimers in ES and CA',()=>
   assert.ok(source.content[lang].length>70,source.id+' '+lang);
   assert.doesNotMatch(source.content[lang],/Ficha didáctica|Fitxa didàctica|Documento simulado|Document simulat|EXPEDIENTE DIDÁCTICO|ARXIU DIDÀCTIC/i,source.id+' '+lang);
  }
- assert.equal(o.D.receivedFiles.length,27);
+ assert.equal(o.D.receivedFiles.length,43);
 });
 
 test('In-world language and regression contracts remain valid',()=>{

@@ -1,7 +1,7 @@
 # AtC/OS — Plan director del banco de casos
 *Propuesta pedagógica y editorial · Diciembre de 2026*
 
-> **Estado: planificación con dos colecciones implementadas en ramas de revisión.** Ya existen 60 casos nuevos (30 A + 30 B), además de cinco pilotos. El objetivo de 120 nuevos continúa pendiente. Los cinco casos piloto permanecen intactos. Este documento amplía la visión de CASE_BANK.md; no sustituye los contratos técnicos de CASE_BANK.md, ARCHITECTURE.md ni PRODUCT_DECISIONS.md.
+> **Documento histórico:** el objetivo original de 120 casos nuevos quedó reemplazado por un banco definitivo de **100 casos totales** (5 piloto + 30 A + 30 B + 35 C), desarrollado en v0.12.0. El contenido siguiente describe la planificación anterior; **no** es la hoja de ruta vigente. Ver [COLLECTION_C_EDITORIAL.md](COLLECTION_C_EDITORIAL.md) y [ROADMAP.md](ROADMAP.md). Los cinco casos piloto permanecen intactos. Este documento amplía la visión de CASE_BANK.md; no sustituye los contratos técnicos de CASE_BANK.md, ARCHITECTURE.md ni PRODUCT_DECISIONS.md.
 
 > **Historial 10-12-2026 — Primera colección implementada:** la rama de desarrollo de AtC/OS v0.10.0 ya contiene **30 casos nuevos (55 intervenciones en ES/CA)**, además de los cinco pilotos, distribuidos en tres paquetes. Hay **12 expedientes** con clientes, pedidos y fichas de archivo ficticios. El contenido sigue pendiente de pruebas didácticas en aula. La colección B de otros 30 casos está implementada en la rama v0.11.0. El resto, hasta alcanzar 120 casos nuevos, sigue pendiente. Ver [COLLECTION_A_EDITORIAL.md](COLLECTION_A_EDITORIAL.md) y [COLLECTION_B_EDITORIAL.md](COLLECTION_B_EDITORIAL.md).
 

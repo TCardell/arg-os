@@ -1,6 +1,6 @@
 # Hoja de ruta AtC/OS — estado vivo
 
-**Estado actual: v0.11.2 (10 de diciembre de 2026).** Para evitar regresiones, las decisiones vigentes se mantienen en [PRODUCT_DECISIONS.md](PRODUCT_DECISIONS.md) y el historial completo en [CHANGELOG.md](../CHANGELOG.md). Este documento recoge **qué existe y qué queda pendiente**, no promesas asociadas a versiones antiguas.
+**Estado actual: v0.12.0 (10 de diciembre de 2026).** Para evitar regresiones, las decisiones vigentes se mantienen en [PRODUCT_DECISIONS.md](PRODUCT_DECISIONS.md) y el historial completo en [CHANGELOG.md](../CHANGELOG.md). Este documento recoge **qué existe y qué queda pendiente**, no promesas asociadas a versiones antiguas.
 
 ## Funcionalidad entregada
 
@@ -15,11 +15,11 @@
 - **v0.11.0:** auditoría y correcciones de la colección A; 30 casos nuevos en la colección B (54 intervenciones bilingües), 12 expedientes nuevos, obras de Instagram diversificadas, guía editorial y tests de selección, versiones y restauración.
 - **v0.11.1:** corrección de la presentación de los casos activos (los doce asignados y los pendientes se distinguen), preferencia por diez casos inicialmente visibles y cierre explícito tras solicitar la descarga del PDF, con regreso al inicio y borrado confirmado de la sesión local.
 
-**Ahora existen 65 casos: cinco piloto y sesenta nuevos (colecciones A y B), en cuatro canales.** Las decisiones de descartar atención presencial y de mantener las descargas físicas limitadas al informe final son obligatorias en próximos desarrollos.
+**Ahora existen 100 casos: cinco piloto y 95 nuevos (colecciones A, B y C), en cuatro canales.** Las decisiones de descartar atención presencial y de mantener las descargas físicas limitadas al informe final son obligatorias en próximos desarrollos.
 
 ## Trabajo pendiente — sin asignar aún a versión
 
-1. **Banco docente y pilotaje:** colecciones A y B, con 60 casos nuevos bilingües, implementadas y sometidas a comprobaciones automáticas. Pendiente de revisión didáctica presencial y de ampliar hacia las 120 situaciones del [plan director](CASE_BANK_MASTERPLAN.md). Probar con grupos reales los tiempos y afinar el equilibrio de dificultad/RA.
+1. **Banco docente cerrado y pilotaje:** las colecciones A, B y C suman 95 casos nuevos bilingües, más cinco pilotos. El objetivo definitivo es **100**; no hay expansión pendiente. Probar con grupos reales el tiempo por jornada, claridad lingüística, cobertura de RA y nuevos mecanismos de registro estructurado si resultan útiles.
 2. **Validación en el aula:** ensayar en Google Sites y ordenadores reales, revisar tamaños de ventanas, descarga del informe, accesibilidad y comportamiento de almacenamiento local.
 3. **Motor y arquitectura de aplicaciones:** separar gradualmente `js/views.js` por canales, mejorar los presupuestos y los expedientes de pedidos sin romper sus identificadores.
 4. **Archivos más complejos:** estudiar IndexedDB y previsualizaciones auténticas con migración compatible; no almacenar binarios grandes en `localStorage`.
@@ -34,3 +34,5 @@ Trabajar desde el último `main` de [TCardell/atc-os](https://github.com/TCardel
 ## Próxima iteración recomendada
 
 Tras depurar la recepción de archivos y el lenguaje de la oficina, desarrollar **estados reales de pedido** y un prototipo pequeño de documentos versionados antes de ampliar otros 30 casos. Ver [NEXT_MECHANICS.md](NEXT_MECHANICS.md). Evitar calificaciones automáticas de mensajes libres y conservar el almacenamiento local de partidas anteriores.
+
+- **v0.12.0:** se completa el banco de 100 casos con la colección C (35 nuevos, 16 expedientes), metadatos de práctica de criterios curriculares, dos sagas nuevas y pruebas de compatibilidad.

@@ -1,3 +1,13 @@
+## v0.12.0 — Banco final de 100 casos y cobertura del módulo 3005 (10-12-2026)
+
+- Colección C: **35 nuevos casos, 64 intervenciones ES/CA** en cuatro paquetes; total cerrado de **100 situaciones** (cinco piloto, treinta A, treinta B, treinta y cinco C).
+- 16 clientes, pedidos y expedientes documentales nuevos. Las fichas aparecen por expediente activo, no se precargan todas.
+- Peso especial en técnicas de comunicación y reclamaciones (RA1, RA4), además de venta/asistencia técnica (RA2) y entrega/posventa (RA3). Criterios de práctica curriculares específicos como metadatos de los 35 casos.
+- Dos sagas multicanal completas de 3 y 2 episodios con referencias y estados coherentes.
+- Pruebas automáticas de 100 casos, 11 paquetes versionados, 16 nuevos expedientes y 43 documentos totales, cobertura de criterios, 700 semillas de jornadas, traducciones, privacidad, recepción contextual, retrocompatibilidad y build estático.
+- Guía editorial y curricular de C; límites explícitos: lo oral y la imagen presencial requieren evaluación externa, y la cumplimentación oficial de reclamación no dispone de formulario interactivo específico.
+- Sin motor de puntuación de mensajes, PDF de arte final complejo ni atención presencial.
+
 ## v0.11.2 — Bandeja de entrada contextual y lenguaje inmersivo (10-12-2026)
 
 - Se corrige el exceso de documentos: únicamente se reciben archivos asociados a pedidos de casos visibles de la jornada. Los archivos de situaciones todavía no desbloqueadas llegan más tarde.
