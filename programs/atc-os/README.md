@@ -2,7 +2,7 @@
 
 **Simulador educativo de atención al cliente en una empresa de artes gráficas.** El alumnado trabaja en un escritorio virtual con correo, mensajería, teléfono, comentarios de Instagram, archivos y tareas. Todas las respuestas son redactadas libremente y se recogen en un informe PDF para revisión del profesorado. No hay evaluación semántica automática.
 
-**Estado:** **v0.11.0**, banco docente de **65 casos (5 piloto + 30 colección A + 30 colección B)**, con 24 nuevos expedientes completos (clientes, pedidos y documentos ficticios). Jornadas reproducibles de hasta doce situaciones en correo, mensajería, teléfono e Instagram. Sin atención presencial y sin evaluación semántica automática: las respuestas se redactan libremente y el profesorado las revisa en el informe PDF.
+**Estado:** **v0.11.1**, banco docente de **65 casos (5 piloto + 30 colección A + 30 colección B)**, con 24 nuevos expedientes completos (clientes, pedidos y documentos ficticios). Jornadas reproducibles de hasta doce situaciones en correo, mensajería, teléfono e Instagram. Sin atención presencial y sin evaluación semántica automática: las respuestas se redactan libremente y el profesorado las revisa en el informe PDF.
 
 **Vista de AtC/OS dentro de ARG/OS:** https://tcardell.github.io/arg-os/programs/atc-os/ (ruta publicada al integrar esta versión en `main`).
 
@@ -128,3 +128,12 @@ La colección B añade **30 casos bilingües y 54 intervenciones** con temática
 - **Revisión:** esta versión está preparada para pilotaje manual en navegador y aula; superar CI no implica que la evaluación didáctica esté concluida.
 
 Como siempre, los archivos PDF simulados del VFS son fichas internas; **solo el informe del alumno** es una descarga real.
+
+## v0.11.1 — Distribución de casos y cierre de jornada
+
+- Cada jornada nueva selecciona **12 casos**, de los cuales al menos **10 son visibles al comenzar** cuando el banco dispone de asuntos independientes suficientes. Los restantes aparecen al completar las situaciones previas, manteniendo las sagas.
+- El **escritorio muestra todos los casos activos** en lugar de limitar su lista a cinco, e indica cuántos están asignados, disponibles, completados y pendientes de llegada.
+- Las **jornadas antiguas reanudadas no se rellenan automáticamente** con casos nuevos: se conserva su contenido y se indica el número de casos en el perfil guardado.
+- **Apagar y generar informe** ahora conduce al informe en estado finalizado. El usuario debe **descargar el PDF** y, después, puede pulsar **Apagar y volver al inicio**; esta acción, previa confirmación, borra la jornada del almacenamiento del navegador. El archivo PDF descargado permanece en el equipo.
+- Las respuestas y notas de la jornada finalizada ya no pueden modificarse. No se borra ninguna sesión automáticamente al abrir o preparar el informe.
+- Se añaden pruebas automáticas de selección, visualización del escritorio, finalización, informe y restauración de una jornada anterior.

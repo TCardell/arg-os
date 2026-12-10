@@ -42,8 +42,18 @@ AtCOS.ScenarioSelector=(()=>{
   for(const channel of CHANNELS){
    if(chosen.some(c=>c.channel===channel))continue;
    const candidates=shuffle(all.filter(c=>c.channel===channel));
-   candidates.sort((a,b)=>(closure(a)?.length??Infinity)-(closure(b)?.length??Infinity));
+   candidates.sort((a,b)=>Number(a.arrival!==0)-Number(b.arrival!==0)||(closure(a)?.length??Infinity)-(closure(b)?.length??Infinity));
    for(const c of candidates)if(add(c))break;
+  }
+  // A working day must look busy at launch. Prefer enough immediately visible
+  // assignments before filling the remaining slots with later arrivals.
+  // Reserve at most two of twelve slots for scheduled/linked follow-ups when
+  // the catalogue offers enough independent starters.
+  const goal=Math.min(cap,Math.max(1,cap-2),all.filter(c=>c.arrival===0).length);
+  const initiallyVisible=()=>chosen.filter(c=>c.arrival===0).length;
+  for(const c of shuffle(all.filter(c=>c.arrival===0))){
+   if(initiallyVisible()>=goal)break;
+   add(c);
   }
   // Randomized filling keeps runs varied while preserving their prerequisites.
   for(const c of shuffle([...all])){if(chosen.length>=cap)break;add(c)}

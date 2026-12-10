@@ -20,3 +20,21 @@ test('includes prerequisites of dependent cases',()=>{
 test('excludes presencial scenarios',()=>{
  const got=selector.choose([...corpus,{id:'face-to-face',arrival:0,channel:'desk'}],{limit:16,seed:17});assert.ok(!got.includes('face-to-face'));
 });
+
+test('new 12-case sessions start with at least ten visible assignments when the bank allows it',()=>{
+ const catalogue=Array.from({length:64},(_,i)=>({id:'start-'+i,channel:channels[i%4],arrival:0}));
+ catalogue.push({id:'later-social',channel:'social',arrival:2});
+ catalogue.push({id:'next-call',channel:'phone',arrival:'start-0'});
+ catalogue.push({id:'final-email',channel:'email',arrival:'next-call'});
+ for(let seed=1;seed<=700;seed++){
+  const chosen=selector.choose(catalogue,{limit:12,seed});
+  assert.equal(chosen.length,12,'seed '+seed);
+  const visible=chosen.filter(id=>catalogue.find(c=>c.id===id).arrival===0);
+  assert.ok(visible.length>=10,'initially visible only '+visible.length+' cases for seed '+seed);
+  assert.equal(new Set(chosen.map(id=>catalogue.find(c=>c.id===id).channel)).size,4);
+  for(const id of chosen){
+   const dep=catalogue.find(c=>c.id===id).arrival;
+   if(typeof dep==='string')assert.ok(chosen.includes(dep),'missing '+dep+' for '+id);
+  }
+ }
+});

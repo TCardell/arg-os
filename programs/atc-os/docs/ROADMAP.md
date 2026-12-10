@@ -1,6 +1,6 @@
 # Hoja de ruta AtC/OS — estado vivo
 
-**Estado actual: v0.11.0 (10 de diciembre de 2026), en rama de revisión.** Para evitar regresiones, las decisiones vigentes se mantienen en [PRODUCT_DECISIONS.md](PRODUCT_DECISIONS.md) y el historial completo en [CHANGELOG.md](../CHANGELOG.md). Este documento recoge **qué existe y qué queda pendiente**, no promesas asociadas a versiones antiguas.
+**Estado actual: v0.11.1 (10 de diciembre de 2026).** Para evitar regresiones, las decisiones vigentes se mantienen en [PRODUCT_DECISIONS.md](PRODUCT_DECISIONS.md) y el historial completo en [CHANGELOG.md](../CHANGELOG.md). Este documento recoge **qué existe y qué queda pendiente**, no promesas asociadas a versiones antiguas.
 
 ## Funcionalidad entregada
 
@@ -13,6 +13,7 @@
 - **v0.9.2:** registro atómico y auditoría de paquetes, selección de sesiones por cadenas completas, preservación de respuestas de casos temporalmente no disponibles, tests de catálogo ampliado sintético y [guía de incorporación](CASE_BANK.md). No cambia los cinco casos reales.
 - **v0.10.0:** primera colección de 30 casos nuevos (55 intervenciones bilingües), doce clientes, doce pedidos y doce documentos ficticios adicionales; tres paquetes temáticos, pruebas de integridad, compatibilidad del piloto y jornadas reproducibles. Sin valoración automática del texto libre.
 - **v0.11.0:** auditoría y correcciones de la colección A; 30 casos nuevos en la colección B (54 intervenciones bilingües), 12 expedientes nuevos, obras de Instagram diversificadas, guía editorial y tests de selección, versiones y restauración.
+- **v0.11.1:** corrección de la presentación de los casos activos (los doce asignados y los pendientes se distinguen), preferencia por diez casos inicialmente visibles y cierre explícito tras solicitar la descarga del PDF, con regreso al inicio y borrado confirmado de la sesión local.
 
 **Ahora existen 65 casos: cinco piloto y sesenta nuevos (colecciones A y B), en cuatro canales.** Las decisiones de descartar atención presencial y de mantener las descargas físicas limitadas al informe final son obligatorias en próximos desarrollos.
 

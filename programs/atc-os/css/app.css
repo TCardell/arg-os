@@ -26,3 +26,11 @@ body[data-mode="dark"]{color-scheme:dark;--surface:#121b25;--page:#080e15;--side
 /* AtC/OS compact unbreakable wordmark */
 .welcome-brand .logo-mark{width:92px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:0;flex-shrink:0;font-size:24px;letter-spacing:-.08em}
 .welcome-brand .logo-mark span{white-space:nowrap;font-size:.68em;letter-spacing:-.04em}
+
+/* Session clarity and two-step end-of-day flow: cases -> PDF -> shutdown. */
+.stat-grid.os-case-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.report-close-panel{padding:18px 22px;margin:12px 0 23px;border:1px solid color-mix(in srgb,var(--brand) 35%,var(--border));border-radius:14px;background:color-mix(in srgb,var(--brand) 9%,var(--surface))}
+.report-close-panel strong{display:flex;align-items:center;gap:8px;font-size:15px}
+.report-close-panel p{font-size:12px;line-height:1.55;color:var(--muted);max-width:760px;margin:10px 0 15px}
+.report-close-panel [hidden]{display:none!important}
+@media(max-width:680px){.stat-grid.os-case-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}

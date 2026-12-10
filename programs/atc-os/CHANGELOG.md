@@ -1,3 +1,12 @@
+## v0.11.1 — Jornada visible y apagado con informe (10-12-2026)
+
+- Se corrige la impresión inicial de falta de casos: el dashboard ya no recorta la lista a cinco; muestra todos los asuntos activos y distingue 12 asignados, activos, finalizados y próximos.
+- El selector prioriza un mínimo de diez casos de arranque de doce cuando existe suficiente catálogo independiente, respetando canales y dependencias de sagas.
+- Flujo de fin de jornada en dos fases: finalizar y preparar PDF; solicitar descarga; **apagar y regresar al inicio** por confirmación. Solo entonces se borra la sesión del navegador, sin afectar al PDF descargado.
+- Se evita continuar editando respuestas y notas después de finalizar, y se evita duplicar el evento de finalización.
+- Se hace visible en el perfil guardado cuántos casos tenía la jornada anterior, sin sobrescribir ni completar automáticamente su contenido.
+- Tests de regresión para 700 semillas, 65 casos, dashboard, descarga y cierre, y partidas antiguas.
+
 ## v0.11.0 — Auditoría de calidad y segunda colección del banco (10-12-2026)
 
 - Revisión técnica y editorial de la colección A. Corrección de la atribución de un encargo en el diálogo de Taller Tramunt.
