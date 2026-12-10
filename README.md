@@ -34,3 +34,7 @@ Sustituir el escritorio provisional por una adaptación del motor de TC/OS; inco
 - 10 aplicacions al catàleg, incloent AtC/OS, TRIADA, PRISMA, SISFQ i els reptes de seguretat.
 - Fonts HTML incorporades amb hash idèntic al ZIP original; SISFQ copiat del TC-HQ.
 - Materials reservats de professorat i verificadors privats no publicats; el verificador MG1 continua pendent.
+
+## Pla de desenvolupament
+
+- [Pla tècnic i artístic d'ARG/OS](docs/PLAN_DESARROLLO_ARG_OS.md): visió, arquitectura reutilitzant TC/OS, fases i criteris d'acceptació. Document de planificació; no implica que les fases futures estiguin implementades.
