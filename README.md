@@ -27,3 +27,9 @@ En local se sirve la raíz con `python -m http.server 8000`. AtC/OS se puede abr
 ## Próximos pasos
 
 Sustituir el escritorio provisional por una adaptación del motor de TC/OS; incorporar aplicaciones y apuntes maquetados al catálogo; preparar descargas reutilizables para otros profesores. No mezclar el estado de AtC/OS ni sus archivos virtuales con el sistema anfitrión.
+
+## Recursos en desarrollo (diciembre de 2026)
+
+- [Catálogo de recursos e instrucciones](programs/recursos/README.md).
+- [SISFQ](programs/altres/SISFQ.html), [Central de Clients](programs/fpgm/atencio-client/Central_de_Clients.html) y AtC/OS ya están registrados como aplicaciones independientes.
+- Los demás recursos del ZIP entregado se conservan como material de importación pendiente y **no se sustituyen** por versiones antiguas de TC-HQ. Véase [inventario](programs/recursos/PENDENTS_IMPORTACIO.json).
