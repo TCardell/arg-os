@@ -154,7 +154,7 @@ test('Fresh VFS contains all 27 documents while saved pilot sessions are not exp
  // Reinitialize a prior pilot-only state: no new cases are inserted on restore.
  const legacy={...session,scenarioIds:['email01'],cases:[{id:'email01',messages:[{role:'student',text:'Respuesta previa intacta',at:'09:06'}],actions:[],step:1,draft:'',complete:false,revealed:true}],bankPacks:[{id:'pilot',version:4}],vfs:session.vfs};
  const restored=E.restore(legacy);
- assert.deepEqual(restored.scenarioIds,['email01']);
+ assert.deepEqual(Array.from(restored.scenarioIds),['email01']);
  assert.equal(restored.cases.length,1);
  assert.equal(restored.cases[0].messages[0].text,'Respuesta previa intacta');
 });
