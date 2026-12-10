@@ -1,6 +1,83 @@
 <!doctype html>
-<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5ecda"><meta name="description" content="ARG/OS — Escriptori educatiu d'Arts Gràfiques."><title>ARG/OS · IES Llompart</title><link rel="stylesheet" href="system/host.css"><script defer src="system/host.js"></script></head>
-<body><section class="boot" id="boot"><div class="boot-label">ARG/OS · SISTEMA GRÀFIC EDUCATIU</div><div class="boot-logo">ARG<span>/OS</span></div><p id="boot-label">Carregant l'entorn de treball…</p><div class="ink"><i></i><i></i><i></i><i></i></div><button id="skipBoot">Ometre ›</button></section>
-<div class="shell"><header><b class="brand">ARG<span>/</span>OS</b><span class="byline">ARTS GRÀFIQUES · IES LLOMPART</span><span class="grow"></span><span class="topnote" data-i18n="phase">ENTORN EN PREPARACIÓ</span><button id="language" aria-label="Canviar idioma">ES</button></header>
-<main id="desktop"><div class="intro"><small>01 / ESCRIPTORI</small><h1>CREA<span>.</span><br>EXPLORA<span>.</span><br>APRÈN<span>.</span></h1><p data-i18n="tagline">Els meus projectes i materials per a l'alumnat d'Arts Gràfiques.</p></div><div class="folders" id="folders"></div><div class="desktop-foot">CMYK / 2026 <span data-i18n="footer">Creativitat, tecnologia i aprenentatge.</span></div></main>
-<div class="window-layer" id="windowLayer"></div><footer><button id="home">✳ ARG/OS</button><span data-i18n="status">RECURSOS EDUCATIUS · ART GRÀFIC</span><span>2026</span></footer></div></body></html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#eee7d9">
+  <meta name="description" content="ARG/OS: escriptori creatiu amb aplicacions i recursos didàctics d'Arts Gràfiques de l'IES Llompart.">
+  <title>ARG/OS · Escriptori d'Arts Gràfiques</title>
+  <link rel="icon" href="system/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="system/host.css">
+  <script defer src="system/window-manager.js"></script>
+  <script defer src="system/host.js"></script>
+</head>
+<body>
+  <div id="boot" class="boot-screen" aria-label="Inici d'ARG/OS">
+    <div class="boot-noise" aria-hidden="true"></div>
+    <div class="boot-sheet">
+      <div class="boot-meta"><span>TC PRESENTA / ART GRAPHIC SYSTEM</span><span>2026 — REV. 01</span></div>
+      <div class="boot-wordmark">ARG<span>/OS</span><span class="boot-star" aria-hidden="true">✳</span></div>
+      <div class="boot-register" aria-hidden="true"><span>+</span><span>+</span><span>+</span><span>+</span></div>
+      <p class="boot-lead" data-i18n="bootLead">Un sistema operatiu per explorar les arts gràfiques.</p>
+      <div class="boot-terminal" aria-live="polite">
+        <p><span>01</span> <span data-i18n="bootStep1">Inicialitzant el taller digital...</span> <b>OK</b></p>
+        <p><span>02</span> <span data-i18n="bootStep2">Calibrant les tintes CMYK...</span> <b>OK</b></p>
+        <p><span>03</span> <span data-i18n="bootStep3">Preparant les aplicacions...</span> <b>OK</b></p>
+      </div>
+      <div class="boot-progress" aria-hidden="true"><span></span></div>
+      <button id="skipBoot" class="boot-skip" type="button" data-i18n="skipBoot">OMetre →</button>
+    </div>
+  </div>
+
+  <div id="shell" class="shell">
+    <header class="topbar">
+      <div class="topbar-left"><span class="top-swatch cyan"></span><span class="top-swatch magenta"></span><span class="top-swatch yellow"></span><span class="top-swatch black"></span><span class="topbar-label">ARG/OS <span>—</span> ARTS GRÀFIQUES</span></div>
+      <div class="topbar-right"><span class="issue-tag" data-i18n="edition">EDICIÓ 2026 / TC</span><button type="button" id="language" class="language" aria-label="Canviar idioma" title="Canviar idioma">ES</button></div>
+    </header>
+
+    <main id="workspace" class="workspace">
+      <div class="wallpaper" aria-hidden="true">
+        <div class="wallpaper-index">A/OS — 01<br>ESTUDI GRÀFIC</div>
+        <div class="wallpaper-ring"></div>
+        <div class="wallpaper-type">ARG<span>/</span><br>OS<span>✳</span></div>
+        <div class="wallpaper-strip"></div>
+        <div class="wallpaper-reg">✛</div>
+        <div class="wallpaper-bottom">DESIGN / PRINT / EXPERIMENT<br>IES LLOMPART — 2026</div>
+      </div>
+
+      <section class="desktop-panel" aria-label="Aplicacions d'ARG/OS">
+        <div class="desktop-heading">
+          <div class="heading-copy"><span class="eyebrow" data-i18n="labelDesktop">01 / ESCRIPTORI</span><h1 data-i18n="heading">LA TEVA TAULA DE TREBALL<span>.</span></h1></div>
+          <div class="heading-dot" aria-hidden="true">✳</div>
+        </div>
+        <p class="desktop-subtitle" data-i18n="intro">Aplicacions, experiments i recursos per a l'alumnat d'Arts Gràfiques.</p>
+        <nav class="category-nav" id="categoryNav" aria-label="Filtrar per matèria"></nav>
+        <div id="desktopIcons" class="desktop-icons" aria-live="polite"></div>
+        <div class="desktop-foot"><span data-i18n="desktopHint">SELECCIONA UN PROGRAMA PER VEURE LA SEVA FITXA ↗</span><span class="proof-label">CMYK / 96 / 26</span></div>
+      </section>
+
+      <div id="windowLayer" class="window-layer" aria-label="Finestres obertes"></div>
+    </main>
+
+    <aside id="startMenu" class="start-menu" hidden aria-label="Menú Inici">
+      <div class="start-banner"><strong>ARG/OS</strong><span>CREA / JUGA / APRÈN</span></div>
+      <label for="startSearch" data-i18n="searchLabel">Cerca un programa</label>
+      <input type="search" id="startSearch" autocomplete="off" placeholder="Nom del programa…">
+      <div id="startResults" class="start-results"></div>
+      <div class="start-actions">
+        <button id="startLibrary" type="button" data-i18n="library">▤ Biblioteca completa</button>
+        <button id="startTeacher" type="button" data-i18n="teacher">↓ Recursos per al professorat</button>
+        <button id="startAbout" type="button" data-i18n="about">ⓘ Sobre ARG/OS</button>
+        <button id="restartBoot" type="button" data-i18n="restart">↻ Reiniciar escriptori</button>
+      </div>
+    </aside>
+
+    <footer class="taskbar">
+      <button id="startButton" class="start-button" type="button" aria-expanded="false" aria-controls="startMenu"><span aria-hidden="true">✳</span><span data-i18n="start">INICI</span></button>
+      <div id="tasks" class="task-list" aria-label="Finestres obertes"></div>
+      <div class="taskbar-right"><button type="button" id="showDesktop" class="task-action" data-i18n="showDesktop" title="Mostrar escriptori">▣</button><span class="taskbar-edition">ARG/OS — 2026</span><time id="clock" class="clock">--:--</time></div>
+    </footer>
+  </div>
+  <div id="liveStatus" class="sr-only" aria-live="polite"></div>
+</body>
+</html>

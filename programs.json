@@ -21,7 +21,9 @@
             "es": "Práctica y prueba final de seguridad en el taller de acabados."
           },
           "entry": "programs/fpgb/acabats/Repte_Seguretat_Acabats_v8_ALUMNES.html",
-          "version": "v8"
+          "version": "v8",
+          "glyph": "AC8",
+          "download": "programs/fpgb/acabats/Repte_Seguretat_Acabats_v8_ALUMNES.html"
         },
         {
           "id": "munta-embalatge",
@@ -35,7 +37,9 @@
             "es": "Elige envases y embalajes adecuados para cada producto."
           },
           "entry": "programs/fpgb/magatzem/Monta_el_embalaje.html",
-          "version": "v2.6"
+          "version": "v2.6",
+          "glyph": "BOX",
+          "download": "programs/fpgb/magatzem/Monta_el_embalaje.html"
         },
         {
           "id": "repte-seguretat-magatzem",
@@ -49,7 +53,9 @@
             "es": "Test de seguridad en almacén con práctica y prueba final."
           },
           "entry": "programs/fpgb/magatzem/Repte_de_Seguretat_Magatzem.html",
-          "version": "MG1"
+          "version": "MG1",
+          "glyph": "MG1",
+          "download": "programs/fpgb/magatzem/Repte_de_Seguretat_Magatzem.html"
         }
       ]
     },
@@ -69,7 +75,12 @@
             "es": "AtC/OS · Oficina virtual"
           },
           "entry": "programs/atc-os/index.html",
-          "version": "0.9.2"
+          "version": "0.9.2",
+          "glyph": "AtC",
+          "description": {
+            "ca": "Simulador d'oficina gràfica amb correu, missatgeria, telèfon i xarxes socials.",
+            "es": "Simulador de oficina gráfica con correo, mensajería, teléfono y redes sociales."
+          }
         },
         {
           "id": "central-clients",
@@ -83,7 +94,9 @@
             "es": "Simulador de atención multicanal en una empresa gráfica."
           },
           "entry": "programs/fpgm/atencio-client/Central_de_Clients.html",
-          "version": "v9"
+          "version": "v9",
+          "glyph": "CL9",
+          "download": "programs/fpgm/atencio-client/Central_de_Clients.html"
         },
         {
           "id": "oficina-reclamaciones",
@@ -97,7 +110,9 @@
             "es": "Simulador de gestión de reclamaciones en artes gráficas."
           },
           "entry": "programs/fpgm/atencio-client/Oficina_de_Reclamaciones.html",
-          "version": "1.0"
+          "version": "1.0",
+          "glyph": "REC",
+          "download": "programs/fpgm/atencio-client/Oficina_de_Reclamaciones.html"
         },
         {
           "id": "oficina-reclamaciones-caos",
@@ -110,7 +125,9 @@
             "ca": "Expansió de documentació, burocràcia i incidències.",
             "es": "Expansión de documentación, burocracia e incidencias."
           },
-          "entry": "programs/fpgm/atencio-client/Oficina_de_Reclamaciones_CAOS.html"
+          "entry": "programs/fpgm/atencio-client/Oficina_de_Reclamaciones_CAOS.html",
+          "glyph": "CAO",
+          "download": "programs/fpgm/atencio-client/Oficina_de_Reclamaciones_CAOS.html"
         },
         {
           "id": "prisma",
@@ -124,7 +141,9 @@
             "es": "Simula presupuestos, materiales, costes y asesoramiento."
           },
           "entry": "programs/fpgm/atencio-client/PRISMA.html",
-          "version": "2.6"
+          "version": "2.6",
+          "glyph": "PRI",
+          "download": "programs/fpgm/atencio-client/PRISMA.html"
         },
         {
           "id": "triada",
@@ -137,7 +156,9 @@
             "ca": "Explora l'equilibri entre qualitat, cost i termini.",
             "es": "Explora el equilibrio entre calidad, coste y plazo."
           },
-          "entry": "programs/fpgm/atencio-client/TRIADA.html"
+          "entry": "programs/fpgm/atencio-client/TRIADA.html",
+          "glyph": "TRI",
+          "download": "programs/fpgm/atencio-client/TRIADA.html"
         }
       ]
     },
@@ -170,7 +191,9 @@
             "es": "Cuestionarios rápidos para memorizar nombres a partir de imágenes."
           },
           "entry": "programs/altres/SISFQ.html",
-          "version": "TC/HQ"
+          "version": "TC/HQ",
+          "glyph": "SFQ",
+          "download": "programs/altres/SISFQ.html"
         }
       ]
     }
