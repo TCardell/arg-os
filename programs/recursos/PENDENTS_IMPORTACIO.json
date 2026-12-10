@@ -1,0 +1,48 @@
+{
+  "source": "Programas.zip (aportado por el usuario el 10/12/2026)",
+  "status": "pendiente de importar sus bytes exactos desde el ZIP",
+  "resources": [
+    {
+      "area": "FPGB/Acabats",
+      "filename": "Repte_Seguretat_Acabats_v8_ALUMNES.html",
+      "target": "programs/fpgb/acabats/Repte_Seguretat_Acabats_v8_ALUMNES.html",
+      "description": "Repte de seguretat d'Acabats amb pràctica i prova final, carnet i codi AC8."
+    },
+    {
+      "area": "FPGB/Magatzem",
+      "filename": "Monta_el_embalaje.html",
+      "target": "programs/fpgb/magatzem/Monta_el_embalaje.html",
+      "description": "Simulador d'envasos i embalatges amb informe."
+    },
+    {
+      "area": "FPGB/Magatzem",
+      "filename": "Repte_de_Seguretat_Magatzem.html",
+      "target": "programs/fpgb/magatzem/Repte_de_Seguretat_Magatzem.html",
+      "description": "Repte de 145 preguntes de seguretat al magatzem, 30 a la prova final, codis MG1."
+    },
+    {
+      "area": "FPGM/Atenció al client",
+      "filename": "Oficina_de_Reclamaciones.html",
+      "target": "programs/fpgm/atencio-client/Oficina_de_Reclamaciones.html",
+      "description": "Simulador d'atenció i gestió de reclamacions en arts gràfiques."
+    },
+    {
+      "area": "FPGM/Atenció al client",
+      "filename": "Oficina_de_Reclamaciones_CAOS.html",
+      "target": "programs/fpgm/atencio-client/Oficina_de_Reclamaciones_CAOS.html",
+      "description": "Expansió Caos de papeleo y burocracia de l'Oficina de Reclamaciones."
+    },
+    {
+      "area": "FPGM/Atenció al client",
+      "filename": "PRISMA.html",
+      "target": "programs/fpgm/atencio-client/PRISMA.html",
+      "description": "Simulador PRISMA 2.6 de pressupostos gràfics i assessorament."
+    },
+    {
+      "area": "FPGM/Atenció al client",
+      "filename": "TRIADA.html",
+      "target": "programs/fpgm/atencio-client/TRIADA.html",
+      "description": "Laboratori de decisions gràfiques: equilibrar qualitat, cost i termini."
+    }
+  ]
+}

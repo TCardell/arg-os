@@ -27,6 +27,20 @@
           },
           "entry": "programs/atc-os/index.html",
           "version": "0.9.2"
+        },
+        {
+          "id": "central-clients",
+          "kind": "app",
+          "name": {
+            "ca": "Central de Clients",
+            "es": "Central de Clientes"
+          },
+          "description": {
+            "ca": "Simulador d'atenció multicanal en una empresa gràfica.",
+            "es": "Simulador de atención multicanal en una empresa gráfica."
+          },
+          "entry": "programs/fpgm/atencio-client/Central_de_Clients.html",
+          "version": "v9"
         }
       ]
     },
@@ -46,7 +60,22 @@
         "ca": "Altres / Informació",
         "es": "Otros / Información"
       },
-      "items": []
+      "items": [
+        {
+          "id": "sisfq",
+          "kind": "app",
+          "name": {
+            "ca": "SISFQ · Estudi visual",
+            "es": "SISFQ · Estudio visual"
+          },
+          "description": {
+            "ca": "Qüestionaris ràpids per memoritzar noms a partir d'imatges.",
+            "es": "Cuestionarios rápidos para memorizar nombres a partir de imágenes."
+          },
+          "entry": "programs/altres/SISFQ.html",
+          "version": "TC/HQ"
+        }
+      ]
     }
   ]
 }
