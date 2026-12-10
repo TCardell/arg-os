@@ -1,16 +1,16 @@
 # ARG/OS — Arts Gràfiques · IES Llompart
 
-ARG/OS es el futuro escritorio educativo de TC. **Estado: primera iteración artística en desarrollo (rama `feature/arg-os-riso-desktop`)**. Su diseño definitivo reutilizará el motor del proyecto [TC/OS](https://github.com/TCardell/tc-hq) y tendrá identidad editorial CMYK, risografía y elementos retro.
+ARG/OS es el futuro escritorio educativo de TC. **Estado: edición artística R2 — escritorio retro reestructurado, con nueve accesos visibles y CAOS integrado como modalidad difícil de Reclamaciones.**. Su diseño definitivo reutilizará el motor del proyecto [TC/OS](https://github.com/TCardell/tc-hq) y tendrá identidad editorial CMYK, risografía y elementos retro.
 
 ## Estructura
 
-- **index.html + system/**: ARG/OS visual retroeditorial, bootstrap simulado, diez iconos en el escritorio, catálogo CA/ES, gestor de ventanas, menú Inicio y barra de tareas.
+- **index.html + system/**: ARG/OS visual retroeditorial, bootstrap simulado, nueve iconos distribuidos por el escritorio (diez aplicaciones en total, con CAOS agrupado), catálogo CA/ES, gestor de ventanas, menú Inicio y barra de tareas.
 - **programs.json**: catálogo CA/ES de carpetas y aplicaciones.
 - **programs/atc-os/**: AtC/OS v0.9.2 completo e independiente, incluyendo sus CSS, JS, datos, documentación, tests y scripts.
 - **scripts/** y **tests/**: compilación y validación del portal.
 - **.github/workflows/**: CI y GitHub Pages.
 
-Áreas: FPGB Acabats i Magatzem; FPGM Atenció al client (AtC/OS); Certificat Professional en Serigrafia; Altres / Informació. Los **programas tienen iconos directos en el escritorio**; las áreas se usan como filtros y en la biblioteca.
+Áreas: FPGB Acabats i Magatzem; FPGM Atenció al client (AtC/OS); Certificat Professional en Serigrafia; Altres / Informació. Los **nueve programas principales tienen iconos directos en el escritorio**; las áreas se usan como filtros y en la biblioteca.
 
 ## Desarrollo
 
@@ -45,3 +45,11 @@ Continuar refinando el escritorio artístico a partir del modelo de TC/OS; incor
 - **No** subir exclusivamente `index.html`: el sitio necesita `programs.json`, `system/` y `programs/` con sus rutas. Ejecuta `npm run ci` y publica el **contenido de `dist/`**.
 - GitHub Pages y Neocities comparten el mismo paquete estático, sin rutas absolutas ni backend.
 - El portal público no contiene verificadores reservados.
+
+## Edició R2 — distribució, iconografia i CAOS
+
+- Les **nou aplicacions principals** es distribueixen en un escriptori més ampli i amb més espai; **Oficina de Reclamacions · CAOS** es conserva com a **dificultat difícil** a la fitxa d'Oficina de Reclamacions, amb execució i descàrrega HTML pròpies.
+- Icones il·lustrades amb SVG integrat: **CSA (Carnet de seguretat d'acabats)** en blau i **CSM (Carnet de seguretat de magatzem)** en marró; Atenció al client conserva el magenta.
+- Nova barra de tasques amb estètica Windows clàssic, cursor gràfic propi, signatura **T. Cardell** i bootstrap de 4,3 segons amb opció d'ometre.
+- L'arrencada ara mostra **«Mini apps d'idees per als alumnes.»**.
+- Tot continua sent HTML/CSS/JavaScript estàtic, amb rutes relatives compatibles amb Pages i Neocities. Els verificadors reservats continuen exclosos.

@@ -13,17 +13,18 @@
           "id": "repte-seguretat-acabats",
           "kind": "app",
           "name": {
-            "ca": "Repte de Seguretat · Acabats",
-            "es": "Reto de Seguridad · Acabados"
+            "ca": "Carnet de seguretat d'acabats",
+            "es": "Carné de seguridad de acabados"
           },
           "description": {
-            "ca": "Pràctica i prova final de seguretat al taller d'acabats.",
-            "es": "Práctica y prueba final de seguridad en el taller de acabados."
+            "ca": "Carnet interactiu de seguretat: practica els riscos i supera la prova final del taller d'acabats.",
+            "es": "Carné interactivo de seguridad: practica los riesgos y supera la prueba final del taller de acabados."
           },
           "entry": "programs/fpgb/acabats/Repte_Seguretat_Acabats_v8_ALUMNES.html",
           "version": "v8",
-          "glyph": "AC8",
-          "download": "programs/fpgb/acabats/Repte_Seguretat_Acabats_v8_ALUMNES.html"
+          "glyph": "CSA",
+          "download": "programs/fpgb/acabats/Repte_Seguretat_Acabats_v8_ALUMNES.html",
+          "accent": "blue"
         },
         {
           "id": "munta-embalatge",
@@ -39,23 +40,25 @@
           "entry": "programs/fpgb/magatzem/Monta_el_embalaje.html",
           "version": "v2.6",
           "glyph": "BOX",
-          "download": "programs/fpgb/magatzem/Monta_el_embalaje.html"
+          "download": "programs/fpgb/magatzem/Monta_el_embalaje.html",
+          "accent": "brown"
         },
         {
           "id": "repte-seguretat-magatzem",
           "kind": "app",
           "name": {
-            "ca": "Repte de Seguretat · Magatzem",
-            "es": "Reto de Seguridad · Almacén"
+            "ca": "Carnet de seguretat de magatzem",
+            "es": "Carné de seguridad de almacén"
           },
           "description": {
-            "ca": "Test de seguretat del magatzem amb pràctica i prova final.",
-            "es": "Test de seguridad en almacén con práctica y prueba final."
+            "ca": "Carnet interactiu de seguretat en magatzem, amb preguntes de pràctica i prova final.",
+            "es": "Carné interactivo de seguridad en almacén, con preguntas de práctica y prueba final."
           },
           "entry": "programs/fpgb/magatzem/Repte_de_Seguretat_Magatzem.html",
           "version": "MG1",
-          "glyph": "MG1",
-          "download": "programs/fpgb/magatzem/Repte_de_Seguretat_Magatzem.html"
+          "glyph": "CSM",
+          "download": "programs/fpgb/magatzem/Repte_de_Seguretat_Magatzem.html",
+          "accent": "brown"
         }
       ]
     },
@@ -80,7 +83,8 @@
           "description": {
             "ca": "Simulador d'oficina gràfica amb correu, missatgeria, telèfon i xarxes socials.",
             "es": "Simulador de oficina gráfica con correo, mensajería, teléfono y redes sociales."
-          }
+          },
+          "accent": "magenta"
         },
         {
           "id": "central-clients",
@@ -96,7 +100,8 @@
           "entry": "programs/fpgm/atencio-client/Central_de_Clients.html",
           "version": "v9",
           "glyph": "CL9",
-          "download": "programs/fpgm/atencio-client/Central_de_Clients.html"
+          "download": "programs/fpgm/atencio-client/Central_de_Clients.html",
+          "accent": "magenta"
         },
         {
           "id": "oficina-reclamaciones",
@@ -112,7 +117,8 @@
           "entry": "programs/fpgm/atencio-client/Oficina_de_Reclamaciones.html",
           "version": "1.0",
           "glyph": "REC",
-          "download": "programs/fpgm/atencio-client/Oficina_de_Reclamaciones.html"
+          "download": "programs/fpgm/atencio-client/Oficina_de_Reclamaciones.html",
+          "accent": "magenta"
         },
         {
           "id": "oficina-reclamaciones-caos",
@@ -122,12 +128,15 @@
             "es": "Oficina de Reclamaciones · CAOS"
           },
           "description": {
-            "ca": "Expansió de documentació, burocràcia i incidències.",
-            "es": "Expansión de documentación, burocracia e incidencias."
+            "ca": "Modalitat de dificultat difícil: més incidències, burocràcia i documentació.",
+            "es": "Modalidad de dificultad difícil: más incidencias, burocracia y documentación."
           },
           "entry": "programs/fpgm/atencio-client/Oficina_de_Reclamaciones_CAOS.html",
           "glyph": "CAO",
-          "download": "programs/fpgm/atencio-client/Oficina_de_Reclamaciones_CAOS.html"
+          "download": "programs/fpgm/atencio-client/Oficina_de_Reclamaciones_CAOS.html",
+          "variantOf": "oficina-reclamaciones",
+          "difficulty": "hard",
+          "accent": "magenta"
         },
         {
           "id": "prisma",
@@ -143,7 +152,8 @@
           "entry": "programs/fpgm/atencio-client/PRISMA.html",
           "version": "2.6",
           "glyph": "PRI",
-          "download": "programs/fpgm/atencio-client/PRISMA.html"
+          "download": "programs/fpgm/atencio-client/PRISMA.html",
+          "accent": "magenta"
         },
         {
           "id": "triada",
@@ -158,7 +168,8 @@
           },
           "entry": "programs/fpgm/atencio-client/TRIADA.html",
           "glyph": "TRI",
-          "download": "programs/fpgm/atencio-client/TRIADA.html"
+          "download": "programs/fpgm/atencio-client/TRIADA.html",
+          "accent": "magenta"
         }
       ]
     },
@@ -193,7 +204,8 @@
           "entry": "programs/altres/SISFQ.html",
           "version": "TC/HQ",
           "glyph": "SFQ",
-          "download": "programs/altres/SISFQ.html"
+          "download": "programs/altres/SISFQ.html",
+          "accent": "violet"
         }
       ]
     }

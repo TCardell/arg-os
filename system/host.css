@@ -149,3 +149,158 @@ a{color:inherit}
 @media(max-width:490px){.topbar-label{max-width:178px;overflow:hidden;text-overflow:ellipsis}.desktop-icons{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.desktop-panel{padding:14px 10px 40px}.desktop-heading h1{font-size:clamp(30px,8.4vw,44px)}.heading-dot{font-size:40px}.desktop-subtitle{font-size:12px;margin:8px 0 10px}.category-nav{gap:4px}.category-filter{font-size:9px;padding:7px 8px}.program-shortcut{min-height:109px}.program-art{height:56px;width:57px}.program-name{font-size:11px}.desktop-foot{font-size:8px}.taskbar{gap:5px;padding:5px}.start-button{padding:0 7px;font-size:12px}.taskbar-right{gap:3px}.clock{font-size:11px}.task-button{min-width:42px;padding:8px 5px;font-size:10px}.info-layout,.utility-page{padding:14px}.info-header{gap:12px}.info-logo{width:60px;height:60px;font-size:18px}.info-description{font-size:13px}}
 @media(max-height:700px) and (min-width:821px){.desktop-panel{padding-top:15px}.desktop-heading h1{font-size:37px;margin:4px 0}.desktop-subtitle{margin:8px 0 10px}.desktop-icons{gap:3px}.program-shortcut{min-height:105px}.program-art{width:54px;height:53px}.desktop-foot{margin-top:5px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* -------------------------------------------------------------------------
+   ARG/OS R2: a more spacious Windows-classic editorial desktop.
+   The underlying Win98-inspired geometry is retained, colors stay printable.
+   ------------------------------------------------------------------------- */
+:root{
+ --blue:#6bb5ea;
+ --brown:#c7986b;
+ --arg-cursor-default:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2236%22%20viewBox%3D%220%200%2032%2036%22%3E%3Cpath%20d%3D%22M3%203v27l8-8%206%2011%206-3-7-11%2013-2Z%22%20fill%3D%22%23faf6ea%22%20stroke%3D%22%23222538%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M3%203v27l8-8%22%20stroke%3D%22%23ed4691%22%20fill%3D%22none%22%20stroke-width%3D%222.6%22%2F%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%228%22%20r%3D%223%22%20fill%3D%22%2319c7d4%22%20stroke%3D%22%23222538%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E") 3 3, auto;
+ --arg-cursor-action:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2234%22%20height%3D%2235%22%20viewBox%3D%220%200%2034%2035%22%3E%3Cpath%20d%3D%22M3%202v28l9-8%205%2010%206-3-6-10%2014-1Z%22%20fill%3D%22%2319c7d4%22%20stroke%3D%22%23222538%22%20stroke-width%3D%222.7%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M3%202v28l9-8%22%20stroke%3D%22%23ec4691%22%20fill%3D%22none%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2227%22%20cy%3D%228%22%20r%3D%224%22%20fill%3D%22%23f6cb45%22%20stroke%3D%22%23222538%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E") 3 3, pointer;
+}
+body,.workspace,.desktop-panel,.os-window,.boot-screen,.taskbar{cursor:var(--arg-cursor-default)}
+button,a,[role="button"],.program-shortcut,.category-filter,.task-button{cursor:var(--arg-cursor-action)}
+input,textarea{cursor:text}
+.window-title{cursor:move}
+.window-title button{cursor:var(--arg-cursor-action)}
+.blue{--tile:var(--blue)}.brown{--tile:var(--brown)}
+.top-signature{font:italic 700 14px/1.1 Georgia,serif;letter-spacing:-.02em;color:#3e3a4c;padding:4px 7px;border-bottom:1px solid var(--magenta);white-space:nowrap;transform:rotate(-3deg)}
+/* Desk: spread the nine launchers across the canvas instead of one tight block. */
+.desktop-panel{width:100%;padding:clamp(22px,3.8vh,42px) clamp(22px,4.7vw,80px) 25px;align-items:flex-start}
+.desktop-heading{max-width:880px;align-items:center}
+.desktop-heading h1{max-width:880px;font-size:clamp(37px,3.6vw,57px);line-height:1.04;letter-spacing:-.067em;margin:10px 0 0}
+.heading-dot{font-size:clamp(43px,4.7vw,69px)}
+.desktop-subtitle{margin:12px 0 21px;max-width:610px;line-height:1.6}
+.category-nav{margin:0 0 22px;gap:8px;max-width:1120px}
+.category-filter{padding:9px 13px;font-size:11px;background:rgba(255,249,237,.94);box-shadow:2px 2px 0 #252536}
+.category-filter[data-active="true"]{box-shadow:3px 3px 0 var(--magenta)}
+.desktop-icons{
+ width:min(1130px,100%);max-width:1130px;
+ grid-template-columns:repeat(5,minmax(125px,1fr));
+ gap:clamp(22px,3.8vh,44px) clamp(18px,3vw,53px);
+ justify-items:center;align-content:start;
+ margin:7px 0 0;padding:14px 0 30px;
+}
+.program-shortcut{width:min(100%,160px);max-width:160px;min-height:149px;gap:12px;padding:8px 5px 12px;border-radius:4px}
+.program-art{width:86px;height:85px;display:grid;place-items:center;isolation:isolate;border-width:3px;border-radius:9px 3px 10px 4px;box-shadow:6px 6px 0 #21232e,9px 9px 0 rgba(237,70,145,.25);background:var(--tile);overflow:visible}
+.program-art::before{inset:5px;border:1px dashed rgba(33,35,46,.42);border-radius:4px}
+.program-art::after{top:-11px;right:-9px;font-size:14px;background:#fff9ed;border:1px solid var(--ink);height:19px;width:19px;display:grid;place-items:center;line-height:1}
+.program-art svg{position:absolute;left:15px;top:7px;width:55px;height:56px;display:block;stroke:#252637;filter:drop-shadow(1px 1px rgba(255,255,255,.25))}
+.program-code{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);min-width:40px;padding:4px 7px 3px;background:#fff9ed;color:#252637;font:900 12px/1 var(--mono);letter-spacing:.035em;text-align:center;border:2px solid #252637;box-shadow:2px 2px 0 #252637}
+.program-shortcut:hover .program-art,.program-shortcut:focus-visible .program-art{transform:translateY(-5px) rotate(0deg) scale(1.055);box-shadow:8px 11px 0 #21232e,10px 13px 0 rgba(237,70,145,.25)}
+.program-name{max-width:155px;font:800 13px/1.26 var(--font);letter-spacing:-.018em;overflow-wrap:normal;word-break:normal;text-wrap:pretty;padding:5px 4px 2px;text-shadow:0 1px 0 #fff9ed}
+.program-shortcut[data-selected="true"] .program-name{background:#242536;color:white;padding:5px 7px 3px;border-radius:2px}
+.desktop-foot{max-width:1130px;width:100%;padding:5px 0 27px;margin-top:8px}
+.wallpaper-type{opacity:.72;right:-1%;top:40%;font-size:clamp(90px,13vw,240px)}
+.wallpaper-ring{right:-125px;top:20%;opacity:.75}
+.wallpaper-strip{opacity:.55}
+.wallpaper-index{right:4.7%;top:5.7%}
+.signature{position:absolute;z-index:2;right:5.1%;bottom:9.5%;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none;transform:rotate(-5deg);background:rgba(255,249,237,.92);padding:10px 14px;border:1px solid #252637;box-shadow:5px 5px 0 rgba(37,38,53,.28)}
+.signature>span:first-child{font:900 9px var(--mono);letter-spacing:.13em;color:#8f496e}
+.signature strong{font:italic 800 clamp(25px,2.4vw,36px)/1.1 Georgia,serif;letter-spacing:-.055em;color:#252637}
+.signature-rule{height:6px;width:100%;background:linear-gradient(90deg,var(--cyan) 0 33%,var(--magenta) 33% 66%,var(--yellow) 66%);border:1px solid #252637}
+/* Application cards present a real illustrated app icon, not just a version number. */
+.info-header{gap:23px;margin:18px 0 26px}
+.info-art.program-art{width:103px;height:102px;flex-shrink:0;transform:rotate(-3deg)}
+.info-art.program-art svg{width:70px;height:70px;left:15px;top:8px}
+.info-art .program-code{font-size:13px;bottom:-13px}
+.info-layout h2{line-height:1.13}
+.variant-chooser{padding:18px 17px 17px;margin:17px 0 13px;background:#f7e9dd;border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(33,35,46,.17)}
+.variant-buttons{display:flex;flex-wrap:wrap;gap:12px;margin:13px 0 7px}
+.action-btn.hard{background:#ed4691;color:#181928}
+.variant-help{font:12px/1.5 var(--mono);margin:7px 0 0;color:#6b5260}
+.variant-downloads{border-top:1px dashed #80758a;margin:22px 0 0;padding-top:12px}
+.variant-download-item{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:7px 0}
+.variant-download-item strong{font:800 12px/1.3 var(--mono);min-width:135px}
+.variant-download-item .action-btn{font-size:10px;min-height:32px;padding:7px 9px;box-shadow:2px 2px 0 var(--ink)}
+.resource-card .mini-icon,.start-result-badge{background:var(--tile)}
+/* Taskbar: tactile, raised controls and dedicated inset system tray. */
+.taskbar{height:64px;min-height:64px;background:#d6d2c3;color:#20232d;border-top:3px solid #fff9e9;box-shadow:inset 0 1px 0 #4e5261,0 -2px 0 #21232e;gap:10px;padding:7px 11px}
+.start-button{height:42px;background:#f1e8ca;color:#242536;border:2px outset #fffdf5;box-shadow:2px 2px 0 #7b776d;padding:0 13px;font:900 15px var(--mono);gap:10px}
+.start-button span:first-child{display:grid;place-items:center;width:27px;height:27px;border:1px solid #252637;background:conic-gradient(var(--cyan) 0deg 90deg,var(--magenta) 90deg 180deg,var(--yellow) 180deg 270deg,#242536 270deg);color:white;text-shadow:1px 1px 0 #252637;font-size:20px}
+.start-button[aria-expanded="true"]{border-style:inset;background:#e4dae8}
+.task-list{gap:7px;height:44px}
+.task-button{height:39px;background:#eee9de;color:#252637;border:2px outset #fffefa;box-shadow:inset -1px -1px 0 #807d79,1px 1px 0 #afa89c;max-width:195px;min-width:74px;padding:8px 13px;font:800 11px var(--mono)}
+.task-button::before{content:"▣";font:900 14px var(--mono);color:#bf497f;margin-right:8px}
+.task-button[data-active="true"]{background:#fffaf0;color:#252637;border:2px inset #fffefa;box-shadow:inset 1px 1px 0 #6b6870}
+.task-button[data-minimized="true"]{opacity:.7}
+.taskbar-right{height:42px;padding:3px 7px;gap:9px;background:#c7c3b9;border:2px inset #faf7ee;box-shadow:inset 1px 1px 0 #89867f}
+.taskbar-edition{color:#3a3b48;font:800 10px var(--mono)}
+.task-action{height:28px;min-width:31px;background:#ece9df;border:2px outset #fff}
+.clock{font:900 13px var(--mono);min-width:50px;color:#242536;white-space:nowrap}
+.start-menu{bottom:64px;border-color:#262739;box-shadow:6px 7px 0 rgba(33,35,46,.38)}
+/* Slower choreography instead of an instant flash. */
+.boot-terminal p{opacity:0;animation:bootLine .45s ease-out forwards}
+.boot-terminal p:nth-child(1){animation-delay:.7s}
+.boot-terminal p:nth-child(2){animation-delay:1.55s}
+.boot-terminal p:nth-child(3){animation-delay:2.35s}
+.boot-progress>span{animation-duration:4.04s;animation-timing-function:cubic-bezier(.15,.55,.3,1)}
+.boot-lead{font-size:clamp(15px,1.7vw,22px);margin:28px 0 34px}
+.boot-skip{padding:11px 18px;font-size:13px}
+@keyframes bootLine{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:1550px){
+ .desktop-panel{padding-left:6vw}
+ .desktop-icons{max-width:1280px;gap:55px 45px}
+ .signature{right:5.3%;bottom:10%}
+}
+@media(max-width:1270px){
+ .desktop-icons{grid-template-columns:repeat(4,minmax(130px,1fr));max-width:870px;gap:25px 30px}
+ .program-shortcut{min-height:133px}
+ .wallpaper-type{opacity:.3;right:-4%}
+ .signature{right:3.2%;bottom:7%}
+}
+@media(max-width:900px){
+ .desktop-panel{padding:22px 28px 35px}
+ .desktop-icons{grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:790px;gap:22px 13px}
+ .program-shortcut{min-height:136px}
+ .wallpaper-type{opacity:.13}
+ .signature{position:relative;right:auto;bottom:auto;margin:15px 25px 30px auto;width:max-content;max-width:220px}
+ .workspace{overflow:auto}
+ .desktop-panel{height:auto;min-height:100%}
+ .window-layer{position:fixed;inset:43px 0 64px;z-index:8}
+ .os-window{height:100%!important;width:100%!important}
+ .start-menu{position:fixed;bottom:64px}
+}
+@media(max-width:580px){
+ .top-signature{font-size:12px}
+ .topbar-label{margin-left:5px;max-width:135px}
+ .desktop-panel{padding:24px 12px 26px}
+ .desktop-icons{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}
+ .program-shortcut{min-height:138px;max-width:126px}
+ .program-art{width:70px;height:69px}
+ .program-art svg{width:45px;height:45px;left:12px;top:5px}
+ .program-code{font-size:10px;bottom:-11px}
+ .program-name{font-size:12px;line-height:1.25;max-width:122px}
+ .desktop-heading h1{font-size:clamp(29px,7vw,43px)}
+ .desktop-subtitle{margin:11px 0 14px}
+ .category-nav{gap:5px;margin-bottom:12px}
+ .category-filter{font-size:9px;padding:7px 8px;box-shadow:none}
+ .taskbar{height:59px;min-height:59px;padding:5px 6px;gap:5px}
+ .start-button{height:38px;padding:0 7px;font-size:11px;gap:5px}
+ .start-button span:first-child{width:22px;height:23px;font-size:16px}
+ .taskbar-right{height:37px;padding:2px 4px;gap:3px}
+ .task-action{min-width:26px;height:25px}
+ .clock{font-size:11px;min-width:44px}
+ .task-button{min-width:40px;max-width:115px;padding:6px 4px}
+ .task-button::before{margin-right:3px}
+ .start-menu{bottom:59px}
+ .window-layer{bottom:59px}
+ .top-signature{display:none}
+ .signature{margin-top:5px}
+ .info-art.program-art{height:81px;width:81px}
+ .info-art.program-art svg{width:55px;height:55px;left:11px;top:5px}
+ .variant-chooser{padding:11px}
+}
+@media(max-height:700px) and (min-width:901px){
+ .desktop-icons{gap:12px 22px;margin-top:0}
+ .program-shortcut{min-height:113px}
+ .program-art{width:67px;height:67px}
+ .program-art svg{width:44px;height:44px;left:11px;top:5px}
+ .program-name{font-size:12px}
+ .desktop-subtitle{margin:8px 0 12px}
+ .category-nav{margin-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){.boot-terminal p{animation:none;opacity:1}.boot-progress>span{animation:none;transform:scaleX(1)}}
