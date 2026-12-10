@@ -1,3 +1,13 @@
+## v0.10.0 — Primera colección de casos de atención al cliente (10-12-2026)
+
+- **30 casos reales de contenido** (55 intervenciones bilingües) en tres paquetes temáticos; se mantienen los cinco pilotos sin editar.
+- **12 nuevos clientes**, doce pedidos y doce fichas de archivo ficticias, con expedientes consistentes y consulta interna mediante el sistema de archivos virtual.
+- Diversidad: **8 correos, 7 conversaciones de mensajería, 8 llamadas y 7 situaciones de Instagram**; niveles de dificultad 1–3 y RA1–RA4 como metadatos técnicos provisionales hasta cotejar programación.
+- Saga de tres episodios del Festival Relleu con dependencia completa y continuidad entre correo, llamada e Instagram.
+- Se preservan cuatro canales, selección de hasta 12 casos por jornada, semilla reproducible, sesiones anteriores, redacción libre, revisión docente manual y el informe PDF como única descarga física del VFS.
+- El nuevo banco se carga desde archivos independientes y conserva el registro atómico; se añaden pruebas de integridad de datos, traducciones, 160 semillas, archivos recibidos y no regeneración de documentos eliminados.
+- Nueva guía editorial para docentes en docs/COLLECTION_A_EDITORIAL.md. Pendiente de pilotaje manual en aula.
+
 ## v0.9.2 — Fundamentos del banco ampliado (20-11-2026)
 
 - Registro atómico de paquetes de situaciones versionados; metadatos normalizados de canal, RA, dificultad y etiquetas, y validación inicial de textos ES/CA.

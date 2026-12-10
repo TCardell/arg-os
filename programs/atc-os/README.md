@@ -2,9 +2,9 @@
 
 **Simulador educativo de atención al cliente en una empresa de artes gráficas.** El alumnado trabaja en un escritorio virtual con correo, mensajería, teléfono, comentarios de Instagram, archivos y tareas. Todas las respuestas son redactadas libremente y se recogen en un informe PDF para revisión del profesorado. No hay evaluación semántica automática.
 
-**Estado:** **v0.9.2**, base preparada para ampliar el banco de casos: registro seguro de paquetes, selección reproducible con dependencias completas, protección de partidas anteriores y documentación del formato. Sin cambios visuales ni nuevos casos publicados. Cinco casos piloto y **cuatro canales: correo, mensajería, teléfono e Instagram**. La atención presencial queda descartada. Todavía no es el banco definitivo.
+**Estado:** **v0.10.0**, primera colección del banco docente: **30 situaciones nuevas ES/CA** distribuidas en tres paquetes, junto con los **5 casos piloto originales** (35 situaciones en catálogo); 12 clientes, 12 pedidos y 12 documentos ficticios nuevos. Jornadas reproducibles de hasta 12 situaciones con correo, mensajería, teléfono e Instagram. La atención presencial sigue descartada. Se mantiene la redacción libre y la corrección docente: no existe evaluación semántica automática.
 
-**Web de pruebas:** https://tcardell.github.io/atc-os/
+**Vista de AtC/OS dentro de ARG/OS:** https://tcardell.github.io/arg-os/programs/atc-os/ (ruta publicada al integrar esta versión en `main`).
 
 ## Experiencia
 
@@ -97,3 +97,20 @@ Actualización de compatibilidad **sin cambios visuales ni nuevos canales**: blo
 - Se añaden pruebas con un banco simulado de 32 situaciones, sin insertar nuevas situaciones en la interfaz. **Seguimos con los cinco casos piloto.**
 
 Guía para crear el banco real: **[docs/CASE_BANK.md](docs/CASE_BANK.md)**.
+
+
+## Banco docente v0.10.0 — Primera colección A
+
+La primera colección contiene **30 situaciones nuevas bilingües** (ocho correos, siete mensajerías, ocho llamadas y siete episodios de Instagram), con 55 intervenciones y consignas abiertas. Se han añadido **12 empresas y expedientes** con documentación ficticia consultable dentro del gestor de archivos. Los cinco casos piloto de v0.9.2 siguen intactos.
+
+- **Paquetes:** data/scenarios/a-asesoramiento.js (10), a-produccion.js (10) y a-incidencias.js (10).
+- **Datos compartidos:** data/clients-casebank-a.js, data/orders-casebank-a.js, data/received-files-casebank-a.js.
+- **Secuencias relacionadas:** tres episodios enlazados del Festival Relleu, de correo a teléfono e Instagram, con dependencias verificadas.
+- **Disponibilidad:** el selector ofrece hasta 12 situaciones por jornada; no abre todas las situaciones ni las asigna en bloque. Las sesiones antiguas guardadas conservan su propio catálogo/estado.
+- **Limitación explícita:** el alumno redacta libremente; el programa registra acciones y respuestas, pero no interpreta su calidad. El informe PDF se revisa manualmente.
+- **Documentos:** el VFS recibe fichas didácticas ficticias de expediente; las pruebas de diseño originales no están incluidas. Solo el informe PDF del alumno puede descargarse del entorno virtual.
+- **Control de calidad:** \`npm run ci\` revisa scripts, relaciones, traducciones, dependencias, más de cien semillas de jornada, documentación y restauración sin regenerar archivos eliminados.
+- **Guía editorial y criterios docentes:** [docs/COLLECTION_A_EDITORIAL.md](docs/COLLECTION_A_EDITORIAL.md).
+- **Plan de ampliación:** [docs/CASE_BANK_MASTERPLAN.md](docs/CASE_BANK_MASTERPLAN.md). El objetivo a largo plazo de 120 situaciones no está implementado.
+
+**Nota de implantación docente:** revisar el contenido y ejecutar una sesión de prueba con cada canal antes de utilizarlo en una actividad evaluable. Las fechas, empresas, documentos y pedidos son ficción didáctica.
