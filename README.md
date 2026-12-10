@@ -1,22 +1,22 @@
 # ARG/OS — Arts Gràfiques · IES Llompart
 
-ARG/OS es el futuro escritorio educativo de TC. **Estado: preparación técnica, interfaz provisional**. Su diseño definitivo reutilizará el motor del proyecto [TC/OS](https://github.com/TCardell/tc-hq) y tendrá identidad editorial CMYK, risografía y elementos retro.
+ARG/OS es el futuro escritorio educativo de TC. **Estado: primera iteración artística en desarrollo (rama `feature/arg-os-riso-desktop`)**. Su diseño definitivo reutilizará el motor del proyecto [TC/OS](https://github.com/TCardell/tc-hq) y tendrá identidad editorial CMYK, risografía y elementos retro.
 
 ## Estructura
 
-- **index.html + system/**: escritorio provisional, cuatro carpetas, ventanas movibles y arranque simulado básico.
+- **index.html + system/**: ARG/OS visual retroeditorial, bootstrap simulado, diez iconos en el escritorio, catálogo CA/ES, gestor de ventanas, menú Inicio y barra de tareas.
 - **programs.json**: catálogo CA/ES de carpetas y aplicaciones.
 - **programs/atc-os/**: AtC/OS v0.9.2 completo e independiente, incluyendo sus CSS, JS, datos, documentación, tests y scripts.
 - **scripts/** y **tests/**: compilación y validación del portal.
 - **.github/workflows/**: CI y GitHub Pages.
 
-Carpetas: FPGB Acabats i Magatzem; FPGM Atenció al client (AtC/OS); Certificat Professional en Serigrafia; Altres / Informació.
+Áreas: FPGB Acabats i Magatzem; FPGM Atenció al client (AtC/OS); Certificat Professional en Serigrafia; Altres / Informació. Los **programas tienen iconos directos en el escritorio**; las áreas se usan como filtros y en la biblioteca.
 
 ## Desarrollo
 
 Node.js 20+: `npm run check`, `npm test`, `npm run build`, `npm run ci` desde la raíz. Los tests y el build de AtC/OS se ejecutan automáticamente desde sus carpetas internas.
 
-En local se sirve la raíz con `python -m http.server 8000`. AtC/OS se puede abrir directamente en `/programs/atc-os/` y dentro del escritorio mediante una ventana. Para publicar, GitHub Pages ejecuta el workflow que genera `dist/` con la raíz y los archivos públicos del simulador; los tests y la documentación no van al sitio publicado.
+En local se sirve la raíz con `python -m http.server 8000`. AtC/OS se puede abrir directamente en `/programs/atc-os/` y dentro del escritorio mediante una ventana. Para publicar, GitHub Pages ejecuta el workflow que genera `dist/` con la raíz y los archivos públicos del simulador; los tests y la documentación no van al sitio publicado. Los programas HTML individuales pueden descargarse desde sus fichas.
 
 - [ARG/OS](https://tcardell.github.io/arg-os/)
 - [AtC/OS directo](https://tcardell.github.io/arg-os/programs/atc-os/)
@@ -26,7 +26,7 @@ En local se sirve la raíz con `python -m http.server 8000`. AtC/OS se puede abr
 
 ## Próximos pasos
 
-Sustituir el escritorio provisional por una adaptación del motor de TC/OS; incorporar aplicaciones y apuntes maquetados al catálogo; preparar descargas reutilizables para otros profesores. No mezclar el estado de AtC/OS ni sus archivos virtuales con el sistema anfitrión.
+Continuar refinando el escritorio artístico a partir del modelo de TC/OS; incorporar apuntes maquetados al catálogo; preparar descargas completas para aplicaciones de múltiples archivos y validar en navegadores de aula. No mezclar el estado de AtC/OS ni sus archivos virtuales con el sistema anfitrión.
 
 ## Recursos didàctics incorporats (desembre de 2026)
 
@@ -38,3 +38,10 @@ Sustituir el escritorio provisional por una adaptación del motor de TC/OS; inco
 ## Pla de desenvolupament
 
 - [Pla tècnic i artístic d'ARG/OS](docs/PLAN_DESARROLLO_ARG_OS.md): visió, arquitectura reutilitzant TC/OS, fases i criteris d'acceptació. Document de planificació; no implica que les fases futures estiguin implementades.
+
+## Publicación en Neocities
+
+- [Guía de compilación y publicación estática en GitHub Pages y Neocities](docs/NEOCITIES.md).
+- **No** subir exclusivamente `index.html`: el sitio necesita `programs.json`, `system/` y `programs/` con sus rutas. Ejecuta `npm run ci` y publica el **contenido de `dist/`**.
+- GitHub Pages y Neocities comparten el mismo paquete estático, sin rutas absolutas ni backend.
+- El portal público no contiene verificadores reservados.
