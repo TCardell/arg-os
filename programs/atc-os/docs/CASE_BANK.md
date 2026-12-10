@@ -1,6 +1,8 @@
 # Guía de incorporación del banco de casos — AtC/OS v0.9.2
 
-Esta es la **referencia para añadir contenido nuevo** sin alterar el escritorio ni el motor. Consultar además [PRODUCT_DECISIONS.md](PRODUCT_DECISIONS.md) antes de introducir paquetes o canales.
+Esta es la **referencia para añadir contenido nuevo** sin alterar el escritorio ni el motor.
+
+**Plan editorial de ampliación:** [CASE_BANK_MASTERPLAN.md](CASE_BANK_MASTERPLAN.md) propone una colección inicial de 30 situaciones y un horizonte de 120, con una matriz de variedad, expedientes y control de calidad. Es una propuesta, no contenido activado. Consultar además [PRODUCT_DECISIONS.md](PRODUCT_DECISIONS.md) antes de introducir paquetes o canales.
 
 ## Objetivo docente y estado
 
