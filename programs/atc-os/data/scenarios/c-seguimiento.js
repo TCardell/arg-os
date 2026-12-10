@@ -3,7 +3,7 @@
  'use strict';
  const cases=[
   {
-    "id": "c19-traspàs-incidencia",
+    "id": "c19-traspas-incidencia",
     "channel": "email",
     "client": "silviaC",
     "order": "C-4307",

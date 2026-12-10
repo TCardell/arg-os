@@ -42,7 +42,7 @@ Cada caso nuevo tiene un **RA principal** y metadatos `criteria` de los criterio
 | 16 | `c16-alternatives-val-regal` | Mensajería | 3 | RA4 | RA4.a, RA4.f | ¿Reimprimir o revisar primero? |
 | 17 | `c17-queixa-sense-dades` | Instagram | 3 | RA4 | RA4.b, RA4.c | Una queja pública sin exponer el expediente |
 | 18 | `c18-discussio-garantia` | Teléfono | 3 | RA4 | RA4.a, RA4.b | Una clienta discrepa sobre la garantía |
-| 19 | `c19-traspàs-incidencia` | Correo | 3 | RA4 | RA4.d, RA4.f | Trasladar la incidencia al equipo técnico |
+| 19 | `c19-traspas-incidencia` | Correo | 3 | RA4 | RA4.d, RA4.f | Trasladar la incidencia al equipo técnico |
 | 20 | `c20-resum-escrit` | Teléfono | 2 | RA1 | RA1.b, RA1.d, RA1.i | Una llamada que necesita resumen por escrito |
 | 21 | `c21-canvi-interlocutor` | Mensajería | 2 | RA1 | RA1.c, RA1.e, RA1.i | Retomar una conversación que llevaba un compañero |
 | 22 | `c22-eleccio-material` | Correo | 2 | RA2 | RA2.d, RA2.f, RA2.h | Elegir el material de una etiqueta responsable |
@@ -57,7 +57,7 @@ Cada caso nuevo tiene un **RA principal** y metadatos `criteria` de los criterio
 | 31 | `c31-saga-primer-contacte` | Correo | 1 | RA1 | RA1.c, RA1.e | Saga: la primera consulta de Ona Viva |
 | 32 | `c32-saga-triar-paper` | Teléfono | 2 | RA2 | RA2.f, RA2.g, RA2.h | Saga: elegir el papel de las invitaciones |
 | 33 | `c33-saga-planificar-lliurament` | Mensajería | 2 | RA3 | RA3.b, RA3.c | Saga: preparar la entrega sin prometer fechas |
-| 34 | `c34-saga-primer-avís` | Teléfono | 3 | RA4 | RA4.a, RA4.f | Saga: primera llamada por vales defectuosos |
+| 34 | `c34-saga-primer-avis` | Teléfono | 3 | RA4 | RA4.a, RA4.f | Saga: primera llamada por vales defectuosos |
 | 35 | `c35-saga-reclamacio-escrita` | Correo | 3 | RA4 | RA4.c, RA4.d, RA4.e | Saga: dejar constancia escrita de la reclamación |
 
 **Cadenas con dependencias:** C31 → C32 → C33 (Ona Viva: primera consulta, elección de soporte, planificación de entrega); C34 → C35 (Llibreria Estiu: notificación telefónica y reclamación escrita). Las cadenas respetan un único pedido por historia, conservan la evidencia documental original y no modifican un estado de producción porque el alumnado escriba palabras determinadas.

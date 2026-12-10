@@ -323,7 +323,7 @@
     ]
   },
   {
-    "id": "c34-saga-primer-avís",
+    "id": "c34-saga-primer-avis",
     "channel": "phone",
     "client": "carmeC",
     "order": "C-4316",
@@ -380,7 +380,7 @@
     "channel": "email",
     "client": "carmeC",
     "order": "C-4316",
-    "arrival": "c34-saga-primer-avís",
+    "arrival": "c34-saga-primer-avis",
     "kind": "email",
     "ra": "RA4",
     "criteria": [

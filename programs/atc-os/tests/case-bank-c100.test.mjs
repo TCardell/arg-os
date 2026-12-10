@@ -109,7 +109,7 @@ test('16 consistent customer/order/evidence dossiers, with no training disclaime
 
 test('two sagas retain complete dependency chains and coherent single orders',()=>{
  const sage1=['c31-saga-primer-contacte','c32-saga-triar-paper','c33-saga-planificar-lliurament'];
- const sage2=['c34-saga-primer-avís','c35-saga-reclamacio-escrita'];
+ const sage2=['c34-saga-primer-avis','c35-saga-reclamacio-escrita'];
  for(const [chain,order,client] of [[sage1,'C-4304','juliaC'],[sage2,'C-4316','carmeC']]){
   for(let i=0;i<chain.length;i++){
    const c=byId.get(chain[i]);assert.ok(c,chain[i]);
