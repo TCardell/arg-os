@@ -6,9 +6,9 @@ import {runInNewContext,Script} from 'node:vm';
 const file=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 
 function officeFixture(){
- const state={student:'Alumno',company:'Gráfica Demo',lang:'es',simMinutes:540,taskChecks:{},fileActions:[],vfs:null};
+ const state={student:'Alumno',company:'Gráfica Demo',lang:'es',simMinutes:540,taskChecks:{},fileActions:[],vfs:null,cases:['email01','messages01','phone01'].map(id=>({id,revealed:true}))};
  const cases={email01:{id:'email01',complete:false,attachments:[]}};
- const schema={email01:{id:'email01',channel:'email',order:'P-1847'}};
+ const schema={email01:{id:'email01',channel:'email',order:'P-1847'},messages01:{id:'messages01',channel:'messages',order:'P-2081'},phone01:{id:'phone01',channel:'phone',order:'P-3042'}};
  const environment={window:{},console,Date,Math,TextEncoder,Blob};
  environment.AtCOS=environment.window.AtCOS={};
  for(const path of ['data/registry.js','data/clients.js','data/orders.js','data/received-files.js']) runInNewContext(file(path),environment,{filename:path});
@@ -40,8 +40,8 @@ test('actual received PDF records exist before students reply',()=>{
 
 test('received files survive repeated initialization and old-session migration',()=>{
  const {F,state}=officeFixture();
- state.vfs={version:1,nodes:[{id:'root',type:'folder',parent:null,name:'Este equipo'}]};
  F.init();assert.equal(F.list(F.RECEIVED).length,3);
+ state.vfs.receivedSeedVersion=1; // Emulate an older day with documents already received.
  const n=F.receivedForOrder('P-2081');
  F.move(n.id,F.TRASH);
  assert.equal(F.receivedForOrder('P-2081'),null);

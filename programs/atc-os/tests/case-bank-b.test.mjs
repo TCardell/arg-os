@@ -139,21 +139,22 @@ test('Seeded sessions select 12 cases with all prerequisites and useful diversit
  assert.ok(cases.every(c=>seen.has(c.id)),'all B cases must occur in some seeded day');
 });
 
-test('Fresh VFS contains all 27 documents while saved pilot sessions are not expanded',()=>{
+test('Fresh VFS shows relevant cases only; saved pilot sessions are not expanded',()=>{
  if(!sandbox.AtCOS.ScenarioSelector)run('js/scenario-selector.js');
  sandbox.AtCOS.Store={save:()=>true,validate:()=>true};
  run('js/engine.js');run('js/vfs.js');
  const E=sandbox.AtCOS.Engine,V=sandbox.AtCOS.VFS;
  const session=E.create({student:'Alumna de control',company:'Taller fictici',lang:'ca',theme:'multi',mode:'dark'});
  V.init();
- assert.equal(V.list(V.RECEIVED).length,27);
- const doc=V.receivedForOrder('B-4209');
- assert.ok(doc&&doc.name==='funda_terral_prova_transport.pdf');
- assert.ok(V.fileContent(doc).includes('B-4209'));
- V.init();assert.equal(V.list(V.RECEIVED).length,27);
- // Reinitialize a prior pilot-only state: no new cases are inserted on restore.
- const legacy={...session,scenarioIds:['email01'],cases:[{id:'email01',messages:[{role:'student',text:'Respuesta previa intacta',at:'09:06'}],actions:[],step:1,draft:'',complete:false,revealed:true}],bankPacks:[{id:'pilot',version:4}],vfs:session.vfs};
- const restored=E.restore(legacy);
+ const expected=new Set(session.cases.filter(c=>c.revealed).map(c=>E.caseData(c.id)?.order).filter(Boolean));
+ const docs=V.list(V.RECEIVED);
+ assert.ok(docs.length>0&&docs.length<27);
+ assert.equal(docs.length,expected.size);
+ assert.ok(docs.every(doc=>expected.has(doc.orderId)));
+ assert.ok(docs.every(doc=>V.fileContent(doc).includes(doc.orderId)));
+ V.init();assert.equal(V.list(V.RECEIVED).length,docs.length);
+ const old={...session,scenarioIds:['email01'],cases:[{id:'email01',messages:[{role:'student',text:'Respuesta previa intacta',at:'09:06'}],actions:[],step:1,draft:'',complete:false,revealed:true}],bankPacks:[{id:'pilot',version:4}],vfs:session.vfs};
+ const restored=E.restore(old);
  assert.deepEqual(Array.from(restored.scenarioIds),['email01']);
  assert.equal(restored.cases.length,1);
  assert.equal(restored.cases[0].messages[0].text,'Respuesta previa intacta');

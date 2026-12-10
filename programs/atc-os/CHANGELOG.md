@@ -1,3 +1,11 @@
+## v0.11.2 — Bandeja de entrada contextual y lenguaje inmersivo (10-12-2026)
+
+- Se corrige el exceso de documentos: únicamente se reciben archivos asociados a pedidos de casos visibles de la jornada. Los archivos de situaciones todavía no desbloqueadas llegan más tarde.
+- El historial de cada archivo recibido impide regenerarlo si el alumno lo ha eliminado. Las jornadas antiguas mantienen sus datos y solo se filtran del listado de recibidos los documentos no relacionados con los casos activos.
+- Se eliminan metarreferencias a prácticas, documentos ficticios, muestras no reales y a una evaluación automática dentro de la interfaz; se conservan los datos técnicos y el aviso real de almacenamiento local.
+- Nuevas pruebas de recepción progresiva, documentos antiguos, recuperación del guardado y limpieza bilingüe de textos heredados.
+- Hoja de ruta de nuevas mecánicas (fases de pedidos, decisiones verificables, llegada gradual y posible colección C), todavía no implementadas.
+
 ## v0.11.1 — Jornada visible y apagado con informe (10-12-2026)
 
 - Se corrige la impresión inicial de falta de casos: el dashboard ya no recorta la lista a cinco; muestra todos los asuntos activos y distingue 12 asignados, activos, finalizados y próximos.

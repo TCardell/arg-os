@@ -2,7 +2,7 @@
 
 **Simulador educativo de atención al cliente en una empresa de artes gráficas.** El alumnado trabaja en un escritorio virtual con correo, mensajería, teléfono, comentarios de Instagram, archivos y tareas. Todas las respuestas son redactadas libremente y se recogen en un informe PDF para revisión del profesorado. No hay evaluación semántica automática.
 
-**Estado:** **v0.11.1**, banco docente de **65 casos (5 piloto + 30 colección A + 30 colección B)**, con 24 nuevos expedientes completos (clientes, pedidos y documentos ficticios). Jornadas reproducibles de hasta doce situaciones en correo, mensajería, teléfono e Instagram. Sin atención presencial y sin evaluación semántica automática: las respuestas se redactan libremente y el profesorado las revisa en el informe PDF.
+**Estado:** **v0.11.2**, banco docente de **65 casos (5 piloto + 30 colección A + 30 colección B)**, con 24 nuevos expedientes completos (clientes, pedidos y documentos ficticios). Jornadas reproducibles de hasta doce situaciones en correo, mensajería, teléfono e Instagram. Sin atención presencial y sin evaluación semántica automática: las respuestas se redactan libremente y el profesorado las revisa en el informe PDF.
 
 **Vista de AtC/OS dentro de ARG/OS:** https://tcardell.github.io/arg-os/programs/atc-os/ (ruta publicada al integrar esta versión en `main`).
 
@@ -137,3 +137,14 @@ Como siempre, los archivos PDF simulados del VFS son fichas internas; **solo el 
 - **Apagar y generar informe** ahora conduce al informe en estado finalizado. El usuario debe **descargar el PDF** y, después, puede pulsar **Apagar y volver al inicio**; esta acción, previa confirmación, borra la jornada del almacenamiento del navegador. El archivo PDF descargado permanece en el equipo.
 - Las respuestas y notas de la jornada finalizada ya no pueden modificarse. No se borra ninguna sesión automáticamente al abrir o preparar el informe.
 - Se añaden pruebas automáticas de selección, visualización del escritorio, finalización, informe y restauración de una jornada anterior.
+
+
+## v0.11.2 — Archivo recibido por jornada y lenguaje de oficina
+
+- **Documentos relevantes:** las jornadas nuevas solo reciben fichas asociadas a casos actualmente visibles. El banco total conserva 27 archivos en sus recursos, pero no se inyectan los 27 a cada alumno.
+- **Llegada progresiva:** si una gestión dependiente se desbloquea y tiene su propio archivo, este aparece en «Archivos recibidos». Las pruebas evitan duplicaciones al abrir el Explorador varias veces.
+- **Persistencia respetada:** los archivos previamente movidos, eliminados o adjuntados no se reconstruyen automáticamente. Las jornadas creadas con versiones anteriores conservan sus documentos en el guardado; los documentos no relacionados con los casos activos dejan de saturar la bandeja de recibidos sin borrarse de la partida.
+- **Inmersión:** retirada de expresiones como «documento ficticio», «ficha didáctica», «PDF de práctica» o «no es el arte final real» de la experiencia de lectura de la oficina. Las fuentes y también las vistas de archivos heredados ocultan esos avisos; las comprobaciones técnicas del expediente se mantienen.
+- **Transparencia:** el aviso sobre almacenamiento **local** y la descarga de informe se conserva porque explica una característica real que el usuario debe conocer.
+- **Límites:** las vistas previas de estos documentos están basadas en contenido textual de la ficha; no se han generado nuevos artes finales gráficos PDF. El banco conserva 65 casos y el informe PDF descargable sigue funcionando.
+- **Próximas dinámicas:** [Plan de expansión de estados de pedido, pruebas, acciones y colección C](docs/NEXT_MECHANICS.md). Las mecánicas futuras están propuestas, no implementadas.

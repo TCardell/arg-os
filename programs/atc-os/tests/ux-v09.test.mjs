@@ -6,13 +6,13 @@ import {runInNewContext,Script} from 'node:vm';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 
 function setup(){
- const state={lang:'es',company:'Croma',student:'Alumno',fileActions:[],vfs:null};
+ const state={lang:'es',company:'Croma',student:'Alumno',fileActions:[],vfs:null,cases:['email01','messages01','phone01'].map(id=>({id,revealed:true}))};
  const env={window:{},console,Date,Math};env.AtCOS=env.window.AtCOS={};
  for(const path of ['data/registry.js','data/clients.js','data/orders.js','data/received-files.js'])
   runInNewContext(read(path),env,{filename:path});
  const E={
   get:()=>state,save:()=>{},stamp:()=> '09:00',loc:x=>x?.[state.lang]??String(x),
-  visibleCases:()=>[],caseState:()=>null,caseData:()=>null
+  visibleCases:()=>state.cases,caseState:()=>null,caseData:id=>({email01:{order:'P-1847',channel:'email'},messages01:{order:'P-2081',channel:'messages'},phone01:{order:'P-3042',channel:'phone'}})[id]||null
  };
  env.AtCOS.Engine=E;
  runInNewContext(read('js/vfs.js'),env,{filename:'js/vfs.js'});

@@ -12,7 +12,7 @@ const cases=[
   ]},
   {id:'phone01',channel:'phone',client:'bernat',order:'P-3042',title:L('Llamada sobre recogida de un pedido','Telefonada sobre recollida d’una comanda'),arrival:0,kind:'call',steps:[
    {incoming:L('Hola, buenos días. Soy Bernat, del Café Marès. Llamo por las 200 cartas que encargamos. ¿Podemos pasar a recogerlas hoy?','Hola, bon dia. Som en Bernat, del Cafè Marès. Telefon per les 200 cartes que vàrem encarregar. Podem passar a recollir-les avui?'),prompt:L('Escribe lo que dirías por teléfono.','Escriu què diries per telèfon.')},
-   {incoming:L('Ah, y probablemente las recogerá mi compañera, no yo. ¿Qué deberíamos llevar para que nos las entreguéis?','Ah, i probablement les recollirà la meva companya, no jo. Què hauríem de dur perquè ens les lliureu?'),prompt:L('Responde oralmente en la simulación.','Respon oralment en la simulació.')}
+   {incoming:L('Ah, y probablemente las recogerá mi compañera, no yo. ¿Qué deberíamos llevar para que nos las entreguéis?','Ah, i probablement les recollirà la meva companya, no jo. Què hauríem de dur perquè ens les lliureu?'),prompt:L('Escribe lo que dirías durante la llamada.','Escriu què diries durant la telefonada.')}
   ]},
   {id:'social01',channel:'social',client:'clara',order:null,title:L('Queja en un comentario público','Queixa en un comentari públic'),arrival:2,kind:'comment',post:'post-eco.svg',steps:[
    {incoming:L('Bonita publicación, pero llevo dos días intentando contactar con vosotros por un problema en un folleto. Nadie me responde. 😕','Molt maca la publicació, però fa dos dies que intent contactar amb vosaltres per un problema amb un fullet. Ningú em respon. 😕'),prompt:L('Redacta la respuesta pública al comentario.','Redacta la resposta pública al comentari.')},

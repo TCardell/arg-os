@@ -28,7 +28,7 @@ AtCOS.Engine=(()=>{
  function availableCount(channel){return visibleCases().filter(c=>!c.complete&&(!channel||caseData(c.id).channel===channel)).length}
  function checkArrivals(){let incoming=[];const done=completedCount();for(const c of state.cases){if(c.revealed)continue;const d=caseData(c.id);if((typeof d.arrival==='number'&&done>=d.arrival)||(typeof d.arrival==='string'&&caseState(d.arrival)?.complete)){
     c.revealed=true;incoming.push(d.id);event('arrival',loc(d.title),d.id);
-  }}return incoming}
+  }}if(incoming.length)AtCOS.VFS?.syncIncoming?.();return incoming}
  function advance(mins=2){state.simMinutes=Math.min(20*60,state.simMinutes+mins);save()}
  function select(id){const c=caseState(id),d=caseData(id);if(!c||!d||!c.revealed)return false;if(d.channel==='email')c.read=true;state.selectedCase=id;state.selectedByView=state.selectedByView||{};state.selectedByView[d.channel]=id;state.view=d.channel;if(!c.startedAt)c.startedAt=now();save();return true}
  function view(v){state.view=v;state.selectedCase=state.selectedByView?.[v]||null;save()}
@@ -41,7 +41,7 @@ AtCOS.Engine=(()=>{
   if(type==='consultProduction')info=d.order?{title:{es:'Producción',ca:'Producció'},description:AtCOS.Data.orders[d.order].production}:null;
   if(type==='viewClient')info=AtCOS.Data.clients[d.client];
   if(type==='catalog')info=AtCOS.Data.catalog;
-  if(type==='logIncident'){c.flags.incidentLogged=true;info={title:{es:'Incidencia registrada',ca:'Incidència registrada'},description:{es:'La incidencia ha quedado registrada en esta simulación. Aún debes explicar al cliente qué comprobarás.',ca:'La incidència ha quedat registrada en aquesta simulació. Encara has d’explicar al client què comprovaràs.'}}}
+  if(type==='logIncident'){c.flags.incidentLogged=true;info={title:{es:'Incidencia registrada',ca:'Incidència registrada'},description:{es:'La incidencia consta en el registro. Aún debes explicar al cliente qué comprobarás.',ca:'La incidència consta al registre. Encara has d’explicar al client què comprovaràs.'}}}
   if(type==='openPrivate'){c.flags.openPrivate=true;info={title:{es:'Canal privado preparado',ca:'Canal privat preparat'},description:{es:'Después de publicar la respuesta pública podrás redactar un mensaje privado.',ca:'Després de publicar la resposta pública podràs redactar un missatge privat.'}}}
   if(type==='consultOrder'&&!info)info={title:label('order'),description:label('noOrder')};
   if(type==='consultFile'&&!info)info={title:label('file'),description:label('noFile')};

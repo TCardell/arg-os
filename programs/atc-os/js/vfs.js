@@ -7,25 +7,58 @@ AtCOS.VFS=(()=>{
  const roots=[{id:ROOT,parent:null,name:'Este equipo',type:'folder'},{id:DESKTOP,parent:ROOT,name:'Escritorio',type:'folder'},{id:DOCS,parent:ROOT,name:'Documentos',type:'folder'},{id:ORDERS,parent:ROOT,name:'Pedidos',type:'folder'},{id:CLIENTS,parent:ROOT,name:'Clientes',type:'folder'},{id:DOWNLOADS,parent:ROOT,name:'Descargas',type:'folder'},{id:RECEIVED,parent:ROOT,name:'Archivos recibidos',type:'folder'},{id:TRASH,parent:ROOT,name:'Papelera',type:'folder'}];
  const get=()=>E.get()?.vfs;
  const node=id=>get()?.nodes?.find(n=>n.id===id)||null;
- const list=(parent=ROOT)=>get()?.nodes?.filter(n=>n.parent===parent).sort((a,b)=>(b.type==='folder')-(a.type==='folder')||a.name.localeCompare(b.name))||[];
+ // Received mail belongs to a customer's active case, not to the entire content bank.
+ const visibleOrders=()=>new Set((E.get()?.cases||[]).filter(c=>c.revealed).map(c=>E.caseData(c.id)?.order).filter(Boolean));
+ const list=(parent=ROOT)=>get()?.nodes?.filter(n=>n.parent===parent&&
+  (parent!==RECEIVED||n.source!=='customer-received'||visibleOrders().has(n.orderId)))
+  .sort((a,b)=>(b.type==='folder')-(a.type==='folder')||a.name.localeCompare(b.name))||[];
  const uid=()=>`vf-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}`;
  const persist=()=>E.save();
  const log=(type,name)=>{const s=E.get();if(!s)return;s.fileActions=s.fileActions||[];s.fileActions.push({type,name,at:E.stamp()});s.fileActions=s.fileActions.slice(-150);E.save()};
- function init(){const s=E.get();if(!s)return;let changed=false;
-  if(!s.vfs){s.vfs={version:2,nodes:roots.map(n=>({...n,createdAt:new Date().toISOString()}))};changed=true}
-  else for(const root of roots)if(!node(root.id)){s.vfs.nodes.push({...root,createdAt:new Date().toISOString()});changed=true}
-  // Migración idempotente: documentos de práctica recibidos ANTES de empezar la jornada.
-  // El marcador evita volver a crearlos si el alumno los mueve o elimina.
-  if(!s.vfs.receivedSeedVersion){
-   for(const item of AtCOS.Data.receivedFiles||[]){
-    if(s.vfs.nodes.some(n=>n.id===item.id))continue;
-    s.vfs.nodes.push({id:item.id,parent:RECEIVED,type:'file',name:item.name,mime:item.mime||'application/pdf',
-     content:item.content?.es||'',contentLocales:item.content,createdAt:new Date().toISOString(),
-     receivedAt:item.receivedAt,orderId:item.orderId,clientId:item.clientId,source:'customer-received'});
+ // New workdays receive only files for cases already in the inbox.
+ // Once received, an ID is recorded forever in that workday, even after trashing it.
+ // Existing v1 workdays are not rewritten or reseeded; their old bulk inventory is
+ // merely filtered by the current cases when viewing the Received folder.
+ function syncIncoming(){
+  const session=E.get(),vfs=session?.vfs;
+  if(!vfs||vfs.receivedSeedVersion!==2)return [];
+  const permitted=visibleOrders(),seen=new Set(vfs.receivedHistory||[]),arrived=[];
+  for(const item of AtCOS.Data.receivedFiles||[]){
+   if(!permitted.has(item.orderId)||seen.has(item.id))continue;
+   seen.add(item.id);
+   if(vfs.nodes.some(n=>n.id===item.id))continue; // moved/trashed existing files must stay moved/trashed
+   vfs.nodes.push({id:item.id,parent:RECEIVED,type:'file',name:item.name,mime:item.mime||'application/pdf',
+    content:item.content?.es||'',contentLocales:item.content,createdAt:new Date().toISOString(),
+    receivedAt:item.receivedAt,orderId:item.orderId,clientId:item.clientId,source:'customer-received'});
+   arrived.push(item.id);
+  }
+  if(seen.size!==(vfs.receivedHistory||[]).length||arrived.length){
+   vfs.receivedHistory=[...seen];persist();
+  }
+  return arrived;
+ }
+ function init(){
+  const session=E.get();if(!session)return;
+  let changed=false;
+  if(!session.vfs){
+   session.vfs={version:3,receivedSeedVersion:2,receivedHistory:[],
+    nodes:roots.map(n=>({...n,createdAt:new Date().toISOString()}))};
+   changed=true;
+  }else{
+   for(const root of roots)if(!node(root.id)){
+    session.vfs.nodes.push({...root,createdAt:new Date().toISOString()});changed=true;
    }
-   s.vfs.receivedSeedVersion=1;s.vfs.version=2;changed=true;
+   if(!session.vfs.receivedSeedVersion){
+    // Historical inventories must never be repopulated after a move/deletion.
+    session.vfs.receivedSeedVersion=1;changed=true;
+   }
+   if(session.vfs.receivedSeedVersion===2&&!Array.isArray(session.vfs.receivedHistory)){
+    session.vfs.receivedHistory=session.vfs.nodes.filter(n=>n.source==='customer-received').map(n=>n.id);
+    changed=true;
+   }
   }
   if(changed)persist();
+  syncIncoming();
  }
  function validName(s){const n=String(s||'').trim().replace(/[\\/:*?"<>|]/g,'-');if(!n||n.length>80)throw Error('Escribe un nombre de 1 a 80 caracteres');return n}
  function siblings(parent){return list(parent)}
@@ -46,13 +79,23 @@ AtCOS.VFS=(()=>{
  function removeForever(id){if(isProtected(id))throw Error('No se puede eliminar una carpeta del sistema');for(const child of list(id))removeForever(child.id);const i=get().nodes.findIndex(n=>n.id===id);if(i>=0)get().nodes.splice(i,1);persist()}
  function path(id){const parts=[];let p=node(id);let limit=0;while(p&&p.id!==ROOT&&limit++<100){parts.unshift(p.name);p=node(p.parent)}return '/'+parts.join('/')}
  function inTrash(id){let p=node(id),count=0;while(p&&count++<120){if(p.id===TRASH)return true;p=node(p.parent)}return false}
- function receivedForOrder(orderId){return get()?.nodes?.find(n=>n.type==='file'&&n.orderId===orderId&&n.source==='customer-received'&&!inTrash(n.id))||null}
- function fileContent(n){return n?.contentLocales?E.loc(n.contentLocales):n?.content||''}
+ function receivedForOrder(orderId){if(!visibleOrders().has(orderId))return null;return get()?.nodes?.find(n=>n.type==='file'&&n.orderId===orderId&&n.source==='customer-received'&&!inTrash(n.id))||null}
+ // Render legacy saved documents without instructional boilerplate; preserve the
+ // student's actual file contents in storage and only clean received-company text.
+ function fileContent(n){
+  const raw=n?.contentLocales?E.loc(n.contentLocales):n?.content||'';
+  if(n?.source!=='customer-received'&&!n?.receivedSource)return raw;
+  return String(raw)
+   .replace(/^EXPEDIENTE DIDÁCTICO DE IMPRESIÓN \/ ARXIU DIDÀCTIC D'IMPRESSIÓ/gm,
+    E.get()?.lang==='ca'?'EXPEDIENT DE PRODUCCIÓ':'EXPEDIENTE DE PRODUCCIÓN')
+   .split('\n').filter(line=>!/^(?:Ficha didáctica|Fitxa didàctica|Documento PDF didáctico|Document PDF didàctic|Documento simulado del sistema interno|Document simulat del sistema intern)\b/i.test(line.trim()))
+   .join('\n').trim();
+ }
  function saveAttachment(orderId){const original=receivedForOrder(orderId);if(!original)throw Error('No hay un archivo recibido disponible para este pedido');
   const duplicate=copy(original.id,DOWNLOADS);duplicate.source='download-copy';duplicate.receivedSource=original.id;log('download-copy',duplicate.name);persist();return duplicate}
 
  function attach(caseId,fileId){const s=E.caseState(caseId),n=node(fileId),d=E.caseData(caseId);if(!s||!n||n.type!=='file'||inTrash(n.id)||d?.channel!=='email'||s.complete||s.revealed===false||E.get()?.finalized)throw Error('Selecciona un correo pendiente y un archivo');s.attachments=s.attachments||[];if(!s.attachments.includes(fileId))s.attachments.push(fileId);log('attach',n.name+' → '+caseId);persist();return n}
  function detach(caseId,fileId){const s=E.caseState(caseId);if(s){s.attachments=(s.attachments||[]).filter(x=>x!==fileId);persist()}}
  function attachments(caseId){return (E.caseState(caseId)?.attachments||[]).map(node).filter(n=>n?.type==='file'&&!inTrash(n.id))}
- return {init,get,node,list,createFolder,createFile,rename,move,copy,restore,removeForever,path,saveAttachment,receivedForOrder,fileContent,inTrash,attach,detach,attachments,ROOT,DESKTOP,DOCS,ORDERS,CLIENTS,DOWNLOADS,RECEIVED,TRASH};
+ return {init,syncIncoming,get,node,list,createFolder,createFile,rename,move,copy,restore,removeForever,path,saveAttachment,receivedForOrder,fileContent,inTrash,attach,detach,attachments,ROOT,DESKTOP,DOCS,ORDERS,CLIENTS,DOWNLOADS,RECEIVED,TRASH};
 })();
