@@ -46,7 +46,7 @@ AtCOS.SettingsApp=(()=>{
   return '<div class="settings-app settings-v2">'+intro+visual+ambience+organization+later+
    '<div class="settings-actions"><button type="button" class="btn btn-primary" data-os-settings-save>'+
    h(tr('Guardar cambios','Desar els canvis'))+'</button><button type="button" class="btn" data-os-settings-reset>'+
-   h(tr('Restaurar opciones nuevas','Restaurar opcions noves'))+'</button></div></div>';
+   h(tr('Restaurar opciones','Restaurar opcions'))+'</button></div></div>';
  }
  function save(){
   const s=E.get(),changes={};

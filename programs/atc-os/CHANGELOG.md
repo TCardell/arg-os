@@ -1,3 +1,11 @@
+## v1.0.0 — Revisión de cierre y firma de autor (13-12-2026)
+
+- Renombrado «Restaurar opciones nuevas» a «Restaurar opciones» y traducción equivalente en catalán.
+- Firma discreta «T. Cardell» enlazada a ARG Llompart **solo en la pantalla inicial**; accesibilidad de teclado y enlace externo seguro.
+- Actualizado el texto del catálogo: jornadas configurables de 6, 9, 12 y 100 casos.
+- Versión estable de un banco cerrado de 100 situaciones, sin cambios de lógica ni datos de los casos; se mantienen historiales, canales, informes y ajustes.
+- Revisión automatizada de compilación y regresiones. Pendiente el pilotaje visual/docente para validar la experiencia en el aula.
+
 ## v0.13.0 — Ajustes ampliados y jornada completa de 100 casos (13-12-2026)
 
 - 12 opciones nuevas en Ajustes, por grupos, con restauración de preferencias: fondos CMYK, papel, riso y medianoche; tamaño; densidad; barra; sonidos; notificaciones; orden; resaltado; duración; reto; temática; cierre de jornada.

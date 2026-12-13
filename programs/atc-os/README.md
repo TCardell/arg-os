@@ -2,7 +2,7 @@
 
 **Simulador educativo de atención al cliente en una empresa de artes gráficas.** El alumnado trabaja en un escritorio virtual con correo, mensajería, teléfono, comentarios de Instagram, archivos y tareas. Todas las respuestas son redactadas libremente y se recogen en un informe PDF para revisión del profesorado. No hay evaluación semántica automática.
 
-**Estado:** **v0.13.0** — banco principal cerrado en **100 casos** (cinco piloto + treinta A + treinta B + treinta y cinco C), con 40 expedientes añadidos (clientes, pedidos y evidencias) y cuatro canales: correo, mensajería, teléfono e Instagram. La duración de las jornadas puede configurarse en 6, 9, 12 o, voluntariamente, los 100 casos del banco. Respuestas libres, sin evaluación semántica automática; informe PDF para revisión docente.
+**Estado:** **v1.0.0** — banco principal cerrado en **100 casos** (cinco piloto + treinta A + treinta B + treinta y cinco C), con 40 expedientes añadidos (clientes, pedidos y evidencias) y cuatro canales: correo, mensajería, teléfono e Instagram. La duración de las jornadas puede configurarse en 6, 9, 12 o, voluntariamente, los 100 casos del banco. Respuestas libres, sin evaluación semántica automática; informe PDF para revisión docente.
 
 **Vista de AtC/OS dentro de ARG/OS:** https://tcardell.github.io/arg-os/programs/atc-os/ (ruta publicada al integrar esta versión en `main`).
 
@@ -187,3 +187,13 @@ Al seleccionar **100 casos** el motor toma los 100 IDs del catálogo actual sin 
 Este modo **no está pensado para una sesión de clase ordinaria**; conviene guardar el progreso localmente y no borrar datos del navegador. La duración y las preferencias sobreviven al reinicio o apagado del simulador, pero el cierre completo de una jornada sigue eliminando sus datos locales una vez confirmado y descargado el PDF. La experiencia normal sigue configurada por defecto con **12 casos, dificultad equilibrada y todas las temáticas**.
 
 Todos los cambios se someten a `npm run ci` y pruebas específicas de configuración, selector, sesiones previas, historial de casos, PDF e interfaz.
+
+## v1.0.0 — Versión estable del banco de 100 casos (13-12-2026)
+
+- Se cierra el banco principal en **100 casos** y se conserva la experiencia bilingüe en cuatro canales, jornadas de 6/9/12/100, sagas, archivos recibidos, guardado local e informe PDF.
+- Etiqueta de Ajustes más clara: «**Restaurar opciones**» / «**Restaurar opcions**». La función sigue restableciendo únicamente las preferencias configurables, sin borrar una jornada guardada.
+- Firma discreta «**T. Cardell**» enlazada a `https://argllomparttc.neocities.org/`, exclusivamente en la pantalla de configuración inicial. El enlace abre otra pestaña y no altera el escritorio, su menú Inicio ni el cierre de jornadas.
+- Actualización del catálogo público: ya no indica incorrectamente que las jornadas se limitan a doce asuntos; incluye la opción voluntaria de cien casos.
+- Publicación sujeta a `npm run ci` y pruebas de regresión de presencia/ausencia de la firma, idioma, versión, 100 casos, historial de partidas, selector, VFS e informe PDF.
+
+El estado **estable** significa que la funcionalidad principal está cerrada y las comprobaciones automatizadas han pasado. No sustituye una revisión visual manual en diversos navegadores ni un pilotaje docente; las mejoras posteriores deben ser puntuales.
