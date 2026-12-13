@@ -38,7 +38,7 @@ test('balanced workdays: four curricular RAs, channels and beginner/advanced dif
   uniqueSignatures.add(ids.join(','));
  }
  assert.ok(uniqueSignatures.size>200,'little variation among days');
- assert.ok(D.cases.every(c=>seen.has(c.id)),'a case is unreachable in the sampled days');
+ assert.ok(D.cases.every(c=>seen.has(c.id)),'unseen: '+D.cases.filter(c=>!seen.has(c.id)).map(c=>c.id).join(', '));
 });
 
 const elements=new Map([

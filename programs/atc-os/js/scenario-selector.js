@@ -68,6 +68,18 @@ AtCOS.ScenarioSelector=(()=>{
   for(const difficulty of [1,3]){
    if(!chosen.some(c=>c.difficulty===difficulty))addStarter(c=>c.difficulty===difficulty);
   }
+  // Preserve multi-step story accessibility: where feasible, reserve the
+  // one or two later-arrival slots BEFORE the ten-starter fill consumes them.
+  // Never reserve a story if its prerequisite closure would leave fewer than
+  // ten immediately available cases in this 12-case working day.
+  for(const item of shuffle(all.filter(c=>c.arrival!==0))){
+   const chain=closure(item);
+   if(!chain?.length||chosen.length+chain.length>cap)continue;
+   const newStarters=chain.filter(c=>c.arrival===0).length;
+   const freeAfter=cap-chosen.length-chain.length;
+   if(initiallyVisible()+newStarters+freeAfter<goal)continue;
+   if(add(item))break;
+  }
   // First show different clients/orders; only then add other starters.
   for(const c of shuffle([...initialCases])){
    if(initiallyVisible()>=goal)break;

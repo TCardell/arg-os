@@ -136,7 +136,7 @@ test('Seeded sessions select 12 cases with all prerequisites and useful diversit
   signatures.add(chosen.join(','));
  }
  assert.ok(signatures.size>100,'journals insufficiently variable');
- assert.ok(cases.every(c=>seen.has(c.id)),'all B cases must occur in some seeded day');
+ assert.ok(cases.every(c=>seen.has(c.id)),'unseen B cases: '+cases.filter(c=>!seen.has(c.id)).map(c=>c.id).join(', '));
 });
 
 test('Fresh VFS shows relevant cases only; saved pilot sessions are not expanded',()=>{
