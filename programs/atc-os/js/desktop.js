@@ -88,16 +88,44 @@ AtCOS.Desktop=(()=>{
   $('startSearch').placeholder=text('Buscar aplicaciones, clientes, pedidos…','Cercar aplicacions, clients, comandes…');
   $('notificationsHeading').textContent=text('Centro de notificaciones','Centre de notificacions');
  }
- function updateSearch(){const inp=$('startSearch'),q=(inp?.value||'').trim().toLocaleLowerCase();const el=$('startResults');if(!q){el.hidden=true;el.innerHTML='';return}const matches=[];
-  apps.filter(id=>name(id).toLowerCase().includes(q)).forEach(id=>matches.push({app:id,title:name(id),sub:text('Aplicación','Aplicació')}));
-  Object.entries(D.clients).filter(([,c])=>(c.name+' '+c.company+' '+c.email).toLowerCase().includes(q)).forEach(([id,c])=>{const found=D.cases.find(x=>x.client===id&&E.caseState(x.id)?.revealed);matches.push({app:found?.channel||'directory',caseId:found?.id,title:c.name,sub:c.company})});
-  Object.entries(D.orders).filter(([id,o])=>(id+' '+E.loc(o.title)).toLowerCase().includes(q)).forEach(([id,o])=>{const found=D.cases.find(x=>x.order===id&&E.caseState(x.id)?.revealed);matches.push({app:found?.channel||'directory',caseId:found?.id,title:id,sub:E.loc(o.title)})});
-  D.cases.filter(c=>E.caseState(c.id)?.revealed&&(E.loc(c.title)+' '+E.loc(c.subject||'')).toLowerCase().includes(q)).forEach(c=>matches.push({app:c.channel,caseId:c.id,title:E.loc(c.title),sub:name(c.channel)}));
-  el.hidden=false;el.innerHTML=matches.slice(0,12).map(m=>`<button class="start-result-row" data-os-open="${m.app}" ${m.caseId?`data-os-case="${m.caseId}"`:''}>${tagIcon(m.app)}<span><strong>${h(m.title)}</strong><small>${h(m.sub)}</small></span>${glyph('arrowRight',15)}</button>`).join('')||`<div class="start-empty">${text('No se encontraron resultados.','No s’han trobat resultats.')}</div>`;
+ function updateSearch(){
+  const inp=$('startSearch'),el=$('startResults');
+  const fold=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase();
+  const q=fold(inp?.value||'').trim();
+  if(!q){el.hidden=true;el.innerHTML='';return}
+  const matches=[],active=E.visibleCases().map(c=>E.caseData(c.id)).filter(Boolean);
+  const clients=new Map(),orders=new Map();
+  // Search ONLY the customers and orders assigned to this working day.
+  // Revealing the 100-case bank here would expose unassigned jobs and their files.
+  for(const item of active){
+   if(item.client&&!clients.has(item.client))clients.set(item.client,item);
+   if(item.order&&!orders.has(item.order))orders.set(item.order,item);
+  }
+  apps.filter(id=>fold(name(id)).includes(q)).forEach(id=>matches.push({app:id,title:name(id),sub:text('Aplicación','Aplicació')}));
+  for(const [id,item] of clients){
+   const customer=D.clients[id];
+   if(customer&&fold(customer.name+' '+customer.company+' '+customer.email).includes(q))
+    matches.push({app:item.channel,caseId:item.id,title:customer.name,sub:customer.company});
+  }
+  for(const [id,item] of orders){
+   const order=D.orders[id];
+   if(order&&fold(id+' '+E.loc(order.title)).includes(q))
+    matches.push({app:item.channel,caseId:item.id,title:id,sub:E.loc(order.title)});
+  }
+  active.filter(c=>fold(E.loc(c.title)+' '+E.loc(c.subject||'')).includes(q))
+   .forEach(c=>matches.push({app:c.channel,caseId:c.id,title:E.loc(c.title),sub:name(c.channel)}));
+  el.hidden=false;
+  el.innerHTML=matches.slice(0,12).map(m=>`<button class="start-result-row" data-os-open="${m.app}" ${m.caseId?`data-os-case="${m.caseId}"`:''}>${tagIcon(m.app)}<span><strong>${h(m.title)}</strong><small>${h(m.sub)}</small></span>${glyph('arrowRight',15)}</button>`).join('')||`<div class="start-empty">${text('No se encontraron resultados.','No s’han trobat resultats.')}</div>`;
  }
- function drawNotifications(){const s=E.get();if(!s)return;const items=s.events.slice(0,14);
+ function drawNotifications(){
+  const s=E.get();if(!s)return;
+  const items=s.events.slice(0,14);
   $('notificationDot').hidden=!items.some(x=>x.type==='arrival');
-  $('notificationItems').innerHTML=items.length?items.map(e=>`<button class="notification-item" ${e.caseId?`data-os-open="${E.caseData(e.caseId).channel}" data-os-case="${e.caseId}"`:''}><span class="notification-symbol">${glyph(e.type==='arrival'?'email':e.type==='resolved'?'checkCircle':e.type==='action'?'file':'info',18)}</span><span><strong>${h(e.title)}</strong><small>${h(e.at)} · ${h(e.type)}</small></span></button>`).join(''):`<p class="start-empty">${text('Sin notificaciones todavía.','Encara no hi ha notificacions.')}</p>`;
+  $('notificationItems').innerHTML=items.length?items.map(e=>{
+   const linked=e.caseId?E.caseData(e.caseId):null;
+   const target=linked&&E.caseState(e.caseId)?.revealed?`data-os-open="${linked.channel}" data-os-case="${h(e.caseId)}"`:'';
+   return `<button class="notification-item" ${target}><span class="notification-symbol">${glyph(e.type==='arrival'?'email':e.type==='resolved'?'checkCircle':e.type==='action'?'file':'info',18)}</span><span><strong>${h(e.title)}</strong><small>${h(e.at)} · ${h(e.type)}</small></span></button>`;
+  }).join(''):`<p class="start-empty">${text('Sin notificaciones todavía.','Encara no hi ha notificacions.')}</p>`;
  }
  function refreshDecorations(){drawTaskbar();renderShortcuts();renderStart();drawNotifications()}
  function sync(){const s=E.get();if(!s)return;for(const v of win.values()){if(v.node){renderOne(v.id);position(v)}}refreshDecorations()}
