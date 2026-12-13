@@ -2,7 +2,7 @@
 
 **Simulador educativo de atención al cliente en una empresa de artes gráficas.** El alumnado trabaja en un escritorio virtual con correo, mensajería, teléfono, comentarios de Instagram, archivos y tareas. Todas las respuestas son redactadas libremente y se recogen en un informe PDF para revisión del profesorado. No hay evaluación semántica automática.
 
-**Estado:** **v1.0.0** — banco principal cerrado en **100 casos** (cinco piloto + treinta A + treinta B + treinta y cinco C), con 40 expedientes añadidos (clientes, pedidos y evidencias) y cuatro canales: correo, mensajería, teléfono e Instagram. La duración de las jornadas puede configurarse en 6, 9, 12 o, voluntariamente, los 100 casos del banco. Respuestas libres, sin evaluación semántica automática; informe PDF para revisión docente.
+**Estado:** **v1.0.1** — banco principal cerrado en **100 casos** (cinco piloto + treinta A + treinta B + treinta y cinco C), con 40 expedientes añadidos (clientes, pedidos y evidencias) y cuatro canales: correo, mensajería, teléfono e Instagram. La duración de las jornadas puede configurarse en 6, 9, 12 o, voluntariamente, los 100 casos del banco. Respuestas libres, sin evaluación semántica automática; informe PDF para revisión docente.
 
 **Vista de AtC/OS dentro de ARG/OS:** https://tcardell.github.io/arg-os/programs/atc-os/ (ruta publicada al integrar esta versión en `main`).
 
@@ -197,3 +197,7 @@ Todos los cambios se someten a `npm run ci` y pruebas específicas de configurac
 - Publicación sujeta a `npm run ci` y pruebas de regresión de presencia/ausencia de la firma, idioma, versión, 100 casos, historial de partidas, selector, VFS e informe PDF.
 
 El estado **estable** significa que la funcionalidad principal está cerrada y las comprobaciones automatizadas han pasado. No sustituye una revisión visual manual en diversos navegadores ni un pilotaje docente; las mejoras posteriores deben ser puntuales.
+
+## v1.0.1 — Ubicación corregida de la firma
+
+La firma «T. Cardell» enlaza a https://argllomparttc.neocities.org/ y aparece **exclusivamente en la pantalla inicial de acceso**, donde se introduce el nombre de usuario. Ya no se muestra en ninguna de las dos fases de configuración (empresa/colores) ni en el escritorio. No cambia la lógica de los 100 casos, partidas guardadas, ajustes, canales o generación del PDF.

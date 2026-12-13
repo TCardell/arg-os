@@ -1,6 +1,6 @@
 # Hoja de ruta AtC/OS — estado vivo
 
-**Estado actual: v1.0.0 (13 de diciembre de 2026).** Para evitar regresiones, las decisiones vigentes se mantienen en [PRODUCT_DECISIONS.md](PRODUCT_DECISIONS.md) y el historial completo en [CHANGELOG.md](../CHANGELOG.md). Este documento recoge **qué existe y qué queda pendiente**, no promesas asociadas a versiones antiguas.
+**Estado actual: v1.0.1 (13 de diciembre de 2026).** Para evitar regresiones, las decisiones vigentes se mantienen en [PRODUCT_DECISIONS.md](PRODUCT_DECISIONS.md) y el historial completo en [CHANGELOG.md](../CHANGELOG.md). Este documento recoge **qué existe y qué queda pendiente**, no promesas asociadas a versiones antiguas.
 
 ## Funcionalidad entregada
 
@@ -42,3 +42,5 @@ Tras depurar la recepción de archivos y el lenguaje de la oficina, desarrollar 
 - **v0.13.0:** Ajustes personalizables (fondos, escala, densidad, barra, sonidos, avisos, orden, destacado, duración, reto, tema) y resumen de cierre. Jornada opcional con los 100 casos y documentación/progreso separados de las preferencias. Se conservan los cuatro canales, el informe PDF y el banco de 100 casos.
 
 - **v1.0.0:** versión estable con 100 casos; firma de autor exclusivamente en la pantalla inicial, etiqueta de restauración simplificada y catálogo corregido. Mantenimiento posterior centrado en errores reales y accesibilidad.
+
+- **v1.0.1:** corrección de la firma de autor para que aparezca únicamente en la primera pantalla de acceso, no en la configuración posterior.
