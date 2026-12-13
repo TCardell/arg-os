@@ -66,3 +66,9 @@ No incloure verificadors interns, claus ni documents docents reservats al reposi
 ## Evolució
 
 Aquesta és la primera iteració artística funcional (fase 1 / 2). La interfície es perfeccionarà en etapes sense reescriure les aplicacions originals. El repositori TC-HQ original no s'ha modificat.
+
+## Ruta de Serigrafia v3.2.1
+
+L'aplicació `programs/serigrafia/Ruta_Serigrafia.html` s'inclou automàticament al build estàtic (no requereix llibreries ni connexió a internet). La documentació tècnica Markdown original es conserva a GitHub com a material de manteniment, però no forma part del build publicat. Des de la fitxa d'ARG/OS es pot executar l'HTML dins d'una finestra, obrir-lo en una pestanya o descarregar-lo.
+
+**Important en canviar de domini:** abans de passar de GitHub Pages a Neocities, exporta la sessió de Serigrafia i importa-la al nou domini. El `localStorage` no es comparteix entre orígens i el programa fa servir `serigrafia-ruta-v3.1`.

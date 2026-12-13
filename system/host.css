@@ -304,3 +304,56 @@ input,textarea{cursor:text}
  .category-nav{margin-bottom:8px}
 }
 @media(prefers-reduced-motion:reduce){.boot-terminal p{animation:none;opacity:1}.boot-progress>span{animation:none;transform:scaleX(1)}}
+
+
+/* ARG/OS 1.0: labels remain legible on overlapping CMYK wallpaper shapes. */
+.program-shortcut .program-name{
+  display:block;
+  width:fit-content;
+  max-width:min(100%,165px);
+  padding:6px 9px;
+  background:rgba(255,250,239,.97);
+  color:var(--ink);
+  text-shadow:none;
+  border:1px solid rgba(33,35,46,.55);
+  border-radius:3px;
+  box-shadow:2px 2px 0 rgba(33,35,46,.28);
+  text-wrap:pretty;
+  overflow-wrap:anywhere;
+  position:relative;
+  z-index:1;
+}
+.program-shortcut[data-selected="true"] .program-name{
+  background:var(--ink);
+  color:white;
+  text-shadow:none;
+  border-color:var(--ink);
+  box-shadow:2px 2px 0 var(--magenta);
+}
+.program-shortcut:hover .program-name,
+.program-shortcut:focus-visible .program-name{
+  border-color:var(--ink);
+  box-shadow:3px 3px 0 var(--cyan);
+}
+/* Signature now belongs to the actual desktop content, not a floating overlay. */
+.desktop-panel .signature{
+  position:relative;
+  inset:auto;
+  flex:0 0 auto;
+  align-self:flex-end;
+  right:auto;
+  bottom:auto;
+  z-index:1;
+  max-width:225px;
+  margin:16px clamp(4px,2vw,24px) 25px auto;
+  transform:rotate(-3deg);
+  pointer-events:none;
+}
+.desktop-panel .desktop-foot{margin-top:20px;flex-shrink:0;}
+@media(max-width:900px){
+ .desktop-panel .signature{margin:12px 12px 32px auto;width:max-content;max-width:215px;}
+}
+@media(max-width:580px){
+ .program-shortcut .program-name{max-width:124px;padding:5px 6px;font-size:11px;line-height:1.25}
+ .desktop-panel .signature{margin:10px 8px 26px auto;transform:rotate(-2deg);}
+}

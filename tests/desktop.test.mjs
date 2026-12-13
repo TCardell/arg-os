@@ -37,9 +37,9 @@ test('Desktop offers program descriptions, execution and optional HTML download'
  assert.match(js,/programs\.json/);
 });
 
-test('All nine single HTML applications have a real downloadable source',()=>{
- assert.equal(apps.length,10);
- assert.equal(apps.filter(x=>x.download).length,9);
+test('All ten single HTML applications have a real downloadable source',()=>{
+ assert.equal(apps.length,11);
+ assert.equal(apps.filter(x=>x.download).length,10);
  for(const app of apps){
   assert.ok(app.name?.ca&&app.name?.es&&app.description?.ca&&app.description?.es,app.id);
   assert.ok(app.glyph,app.id);
