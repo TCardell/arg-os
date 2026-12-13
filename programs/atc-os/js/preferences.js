@@ -31,7 +31,13 @@ AtCOS.Preferences=(()=>{
   catch{return {...defaults}}
  }
  function save(changes){
-  const values=normalize({...get(),...changes});
+  const current=get(),updates={...current};
+  for(const [key,value] of Object.entries(changes||{})){
+   if(!Object.prototype.hasOwnProperty.call(allowed,key))continue;
+   const candidate=key==='duration'?Number(value):value;
+   if(allowed[key].includes(candidate))updates[key]=candidate;
+  }
+  const values=normalize(updates);
   try{localStorage.setItem(KEY,JSON.stringify(values));return {ok:true,values}}
   catch{return {ok:false,values}}
  }
