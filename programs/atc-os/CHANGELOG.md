@@ -1,3 +1,12 @@
+## v0.13.0 — Ajustes ampliados y jornada completa de 100 casos (13-12-2026)
+
+- 12 opciones nuevas en Ajustes, por grupos, con restauración de preferencias: fondos CMYK, papel, riso y medianoche; tamaño; densidad; barra; sonidos; notificaciones; orden; resaltado; duración; reto; temática; cierre de jornada.
+- Preferencias locales persistentes aisladas del historial de cada partida. Los cambios en duración/reto/tema solo afectan a nuevas jornadas; el resto se aplica al guardar.
+- Jornadas de 6, 9, 12 y **100 casos**. El modo de 100 incluye todas las dependencias y no reescribe los 100 casos ni las jornadas antiguas. Los modos cortos mantienen canales y criterios cuando resulta viable.
+- Resumen visual de cierre por canales, progreso y acciones consultadas. En modo extra largo, el escritorio dosifica la lista sin impedir acceder a cualquier asunto activo.
+- Sonidos locales mediante WebAudio tras una interacción; sin recursos remotos ni reproducción automática. Desactivados inicialmente.
+- Regresiones cubiertas mediante tests de selección, persistencia, compatibilidad de partidas guardadas, ajustes, representación HTML y generación de PDF para jornadas largas.
+
 ## v0.12.1 — Diversidad de jornadas y protección de la información (13-12-2026)
 
 - Selector de jornadas equilibrado por RA, canales y dificultad, priorizando pedidos/clientes distintos cuando hay suficientes. Conservar 12 asignados, al menos 10 visibles y dependencias completas.

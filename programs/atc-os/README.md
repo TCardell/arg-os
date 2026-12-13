@@ -2,7 +2,7 @@
 
 **Simulador educativo de atención al cliente en una empresa de artes gráficas.** El alumnado trabaja en un escritorio virtual con correo, mensajería, teléfono, comentarios de Instagram, archivos y tareas. Todas las respuestas son redactadas libremente y se recogen en un informe PDF para revisión del profesorado. No hay evaluación semántica automática.
 
-**Estado:** **v0.12.1** — banco principal cerrado en **100 casos** (cinco piloto + treinta A + treinta B + treinta y cinco C), con 40 expedientes añadidos (clientes, pedidos y evidencias) y cuatro canales: correo, mensajería, teléfono e Instagram. Cada jornada asigna hasta doce gestiones. Respuestas libres, sin evaluación semántica automática; informe PDF para revisión docente.
+**Estado:** **v0.13.0** — banco principal cerrado en **100 casos** (cinco piloto + treinta A + treinta B + treinta y cinco C), con 40 expedientes añadidos (clientes, pedidos y evidencias) y cuatro canales: correo, mensajería, teléfono e Instagram. La duración de las jornadas puede configurarse en 6, 9, 12 o, voluntariamente, los 100 casos del banco. Respuestas libres, sin evaluación semántica automática; informe PDF para revisión docente.
 
 **Vista de AtC/OS dentro de ARG/OS:** https://tcardell.github.io/arg-os/programs/atc-os/ (ruta publicada al integrar esta versión en `main`).
 
@@ -173,3 +173,17 @@ La aplicación continúa con **cuatro canales**; no se ha introducido atención 
 - **Pruebas:** nuevas comprobaciones de selección equilibrada mediante 800 semillas, búsqueda restringida, notificaciones de partidas antiguas, guardado y textos bilingües.
 
 La aplicación sigue siendo una oficina local con cien casos, cuatro canales y evaluación docente de la expresión libre. Una prueba humana en navegador y aula sigue siendo necesaria.
+
+## v0.13.0 — Opciones de personalización de la oficina
+
+Se incorporan **12 nuevas opciones en Ajustes**: cuatro fondos adicionales de escritorio (CMYK, papel, risografía y medianoche); tamaño de interfaz; densidad visual; alineación de la barra de tareas; sonidos discretos generados localmente; estilo de avisos; orden de los asuntos; destacado de los nuevos; duración (6, 9, 12 y **todos los 100 casos**); nivel de reto; preferencia temática (RA1–RA4); y un resumen de cierre con actividad por canal y progreso.
+
+**Principio de seguridad:** los ajustes se guardan en una clave local separada (`atc-os-preferences-v1`), no sustituyen ni reformatean las partidas anteriores y se pueden restablecer. Los cambios visuales se aplican al guardar. Duración, dificultad y temática se aplican **solo al crear una jornada nueva**: no cambian los casos ni las respuestas de una partida abierta. La preferencia temática aumenta la frecuencia de un RA pero **no excluye los demás**; la dificultad también es una preferencia, no un filtro absoluto. Los sonidos están apagados por defecto y solo suenan tras una acción del usuario; no se utilizan archivos de audio externos.
+
+### Jornada extra larga (100 casos)
+
+Al seleccionar **100 casos** el motor toma los 100 IDs del catálogo actual sin alterar contenidos ni crear duplicados. Los casos con llegada dependiente permanecen bloqueados hasta completar sus predecesores; los de llegada por número de gestiones mantienen esa condición. El dashboard muestra un grupo inicial y un botón para desplegar toda la lista, para que una jornada larga no haga inmanejable el escritorio. El informe y el PDF incluyen la **totalidad de los casos**, también los no atendidos si se finaliza antes de tiempo.
+
+Este modo **no está pensado para una sesión de clase ordinaria**; conviene guardar el progreso localmente y no borrar datos del navegador. La duración y las preferencias sobreviven al reinicio o apagado del simulador, pero el cierre completo de una jornada sigue eliminando sus datos locales una vez confirmado y descargado el PDF. La experiencia normal sigue configurada por defecto con **12 casos, dificultad equilibrada y todas las temáticas**.
+
+Todos los cambios se someten a `npm run ci` y pruebas específicas de configuración, selector, sesiones previas, historial de casos, PDF e interfaz.

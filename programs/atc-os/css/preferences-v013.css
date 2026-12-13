@@ -1,0 +1,76 @@
+/* AtC/OS v0.13 · Opt-in personalisation. Defaults retain the v0.12 layout. */
+.os-shell[data-wallpaper="cmyk"] .desktop-wallpaper{
+ background:radial-gradient(circle at 18% 23%,#eac441ac 0 14%,transparent 34%),
+ radial-gradient(circle at 82% 25%,#ec4f9899 0 15%,transparent 39%),
+ radial-gradient(circle at 63% 82%,#31bed4aa 0 19%,transparent 45%),
+ linear-gradient(140deg,#17263e,#1f304e 55%,#151f32)!important;
+}
+.os-shell[data-wallpaper="paper"] .desktop-wallpaper{
+ background:repeating-linear-gradient(0deg,#00000008 0 1px,transparent 1px 5px),
+ repeating-linear-gradient(90deg,#00000006 0 1px,transparent 1px 8px),
+ linear-gradient(130deg,#d9d4c6,#f3ecdb 48%,#c9d6cb)!important;
+}
+.os-shell[data-wallpaper="riso"] .desktop-wallpaper{
+ background:radial-gradient(circle at 28% 38%,#e7516280 0 22%,transparent 45%),
+ radial-gradient(circle at 70% 72%,#357edc88 0 17%,transparent 46%),
+ radial-gradient(#26252729 1px,transparent 1.5px),
+ linear-gradient(130deg,#f4cba3,#d6d3b3)!important;
+ background-size:auto,auto,10px 10px,auto!important;
+}
+.os-shell[data-wallpaper="midnight"] .desktop-wallpaper{
+ background:radial-gradient(ellipse at 75% 15%,#223857 0%,transparent 63%),
+ radial-gradient(ellipse at 12% 89%,#171d45 0%,transparent 58%),
+ linear-gradient(125deg,#070c18,#0b1528 70%,#060b15)!important;
+}
+.os-shell[data-wallpaper="paper"] .desktop-identity,
+.os-shell[data-wallpaper="riso"] .desktop-identity{color:#293a3e;text-shadow:0 1px #fff9}
+.os-shell[data-taskbar-align="left"] .taskbar-center{display:flex;align-items:center;justify-content:flex-start;min-width:0;flex:1;gap:6px}
+.os-shell[data-taskbar-align="left"] .taskbar-apps{margin:0;justify-content:flex-start}
+.os-shell[data-taskbar-align="left"] .taskbar-right{margin-left:auto}
+.os-shell[data-ui-size="small"] .os-app-area{font-size:12px}
+.os-shell[data-ui-size="small"] .dash-row strong,.os-shell[data-ui-size="small"] .item-row strong{font-size:11px}
+.os-shell[data-ui-size="small"] .os-app-area .main-area .view-heading h2{font-size:22px}
+.os-shell[data-ui-size="large"] .os-app-area{font-size:15px}
+.os-shell[data-ui-size="large"] .os-app-area .main-area .view-heading h2{font-size:29px}
+.os-shell[data-ui-size="large"] .dash-row strong,.os-shell[data-ui-size="large"] .item-row strong{font-size:15px}
+.os-shell[data-ui-size="large"] .dash-row p,.os-shell[data-ui-size="large"] .item-row small{font-size:13px}
+.os-shell[data-ui-size="large"] .os-app-area .btn,.os-shell[data-ui-size="large"] .os-app-area input,
+.os-shell[data-ui-size="large"] .os-app-area textarea,.os-shell[data-ui-size="large"] .os-app-area select{font-size:15px}
+.os-shell[data-density="compact"] .dash-row{padding:7px 0}
+.os-shell[data-density="compact"] .item-row{padding:8px;gap:8px}
+.os-shell[data-density="compact"] .email-row-new{padding:8px 7px}
+.os-shell[data-density="compact"] .os-app-area>.main-area{padding:13px}
+.os-shell[data-density="compact"] .dash-card{padding:13px}
+.os-shell[data-density="spacious"] .dash-row{padding:18px 0}
+.os-shell[data-density="spacious"] .item-row{padding:18px;gap:16px}
+.os-shell[data-density="spacious"] .email-row-new{padding:19px 13px}
+.os-shell[data-density="spacious"] .os-app-area>.main-area{padding:30px}
+.os-shell[data-density="spacious"] .dash-card{padding:27px}
+.os-shell[data-notifications="subtle"] #notificationDot{opacity:.35}
+.os-shell[data-notifications="subtle"] .notification-panel{box-shadow:0 2px 8px #0001}
+.os-shell[data-notifications="prominent"] #notificationDot{box-shadow:0 0 0 5px #f4c66544}
+.os-shell[data-notifications="prominent"] .notification-panel{outline:2px solid color-mix(in srgb,var(--brand) 60%,transparent)}
+.os-shell[data-notifications="silent"] #notificationDot{display:none!important}
+.os-shell[data-highlight-new="on"] .case-is-new{box-shadow:inset 3px 0 0 var(--brand);background:color-mix(in srgb,var(--brand) 6%,var(--surface))}
+.os-shell[data-highlight-new="on"] .dash-row.case-is-new{padding-left:9px}
+.os-shell[data-highlight-new="on"] .case-is-new .item-body strong::after{
+ content:"·";font-weight:900;color:var(--brand);padding-left:5px}
+.settings-v2 .settings-section{border:1px solid var(--border);border-radius:14px;padding:17px 19px;margin:17px 0;background:var(--surface)}
+.settings-v2 .settings-section h4{font-size:15px;margin:0 0 8px;color:var(--ink)}
+.settings-v2 .settings-section>p{font-size:12px;line-height:1.55}
+.settings-v2 .settings-section .settings-grid{margin:13px 0 0;gap:15px 20px}
+.settings-v2 .settings-field{min-width:0}
+.settings-v2 .settings-actions{display:flex;flex-wrap:wrap;gap:9px;justify-content:flex-start;margin:22px 0}
+.dashboard-more{margin:15px 0 2px}
+.report-recap{margin:15px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.report-recap .report-recap-item{border:1px solid var(--border);background:var(--surface);padding:14px;border-radius:12px;min-width:0}
+.report-recap-item strong{display:block;font-size:21px;color:var(--brand);margin-bottom:4px}
+.report-recap-item span{font-size:11px;color:var(--muted)}
+.report-channel-recap{margin:12px 0 18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.report-channel-recap>div{border:1px solid var(--border);padding:10px;border-radius:10px;font-size:11px}
+.report-channel-recap strong{display:block;font-size:15px;margin-top:3px}
+@media(max-width:680px){
+ .report-recap,.report-channel-recap{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .settings-v2 .settings-section{padding:11px}
+ .os-shell[data-density="spacious"] .os-app-area>.main-area{padding:17px}
+}

@@ -7,7 +7,9 @@ AtCOS.Engine=(()=>{
  function stamp(){return String(Math.floor(state.simMinutes/60)).padStart(2,'0')+':'+String(state.simMinutes%60).padStart(2,'0')}
  function event(type,title,caseId){state.events.unshift({type,title,caseId:caseId||null,at:stamp()});state.events=state.events.slice(0,60)}
  function create({student,company,lang,theme,mode,emoji}){
-  const start=Date.now(),picked=AtCOS.ScenarioSelector.choose(AtCOS.Data.cases,{limit:12,seed:start}),newState={version:2,scenarioIds:picked,bankPacks:AtCOS.Data.packs.map(({id,version})=>({id,version})),taskChecks:{},wallpaper:'aurora',session:`ATC-${start.toString(36).toUpperCase().slice(-6)}`,student:student.trim(),company:company.trim(),lang,theme,mode,emoji:emoji||'△',selectedByView:{},startedAt:now(),endedAt:null,finalized:false,reportDownloadRequested:false,simMinutes:540,view:'dashboard',selectedCase:null,events:[],cases:AtCOS.Data.cases.filter(data=>picked.includes(data.id)).map(data=>({id:data.id,revealed:data.arrival===0,read:false,complete:false,step:0,messages:[{role:'client',text:data.steps[0].incoming,at:'09:00',kind:data.kind}],draft:'',actions:[],note:'',flags:{},lastLookup:null,startedAt:null,finishedAt:null})),openedManual:[],lastTick:Date.now()};
+  const start=Date.now(),prefs=AtCOS.Preferences?.get?.()||{},duration=[6,9,12,100].includes(prefs.duration)?prefs.duration:12;
+  const challenge=['balanced','gentle','hard'].includes(prefs.challenge)?prefs.challenge:'balanced',topic=['all','RA1','RA2','RA3','RA4'].includes(prefs.topic)?prefs.topic:'all';
+  const picked=AtCOS.ScenarioSelector.choose(AtCOS.Data.cases,{limit:duration,seed:start,challenge,topic}),newState={version:2,dayOptions:{duration,challenge,topic},scenarioIds:picked,bankPacks:AtCOS.Data.packs.map(({id,version})=>({id,version})),taskChecks:{},wallpaper:prefs.wallpaper||'aurora',session:`ATC-${start.toString(36).toUpperCase().slice(-6)}`,student:student.trim(),company:company.trim(),lang,theme,mode,emoji:emoji||'△',selectedByView:{},startedAt:now(),endedAt:null,finalized:false,reportDownloadRequested:false,simMinutes:540,view:'dashboard',selectedCase:null,events:[],cases:AtCOS.Data.cases.filter(data=>picked.includes(data.id)).map(data=>({id:data.id,revealed:data.arrival===0,seen:false,read:false,complete:false,step:0,messages:[{role:'client',text:data.steps[0].incoming,at:'09:00',kind:data.kind}],draft:'',actions:[],note:'',flags:{},lastLookup:null,startedAt:null,finishedAt:null})),openedManual:[],lastTick:Date.now()};
   state=newState;event('start',lang==='ca'?'Comença la jornada':'Comienza la jornada');save();return state;
  }
  function restore(s){if(!AtCOS.Store.validate(s))throw Error('Invalid session');const supported=new Set(AtCOS.Data.cases.map(c=>c.id));
@@ -30,7 +32,7 @@ AtCOS.Engine=(()=>{
     c.revealed=true;incoming.push(d.id);event('arrival',loc(d.title),d.id);
   }}if(incoming.length)AtCOS.VFS?.syncIncoming?.();return incoming}
  function advance(mins=2){state.simMinutes=Math.min(20*60,state.simMinutes+mins);save()}
- function select(id){const c=caseState(id),d=caseData(id);if(!c||!d||!c.revealed)return false;if(d.channel==='email')c.read=true;state.selectedCase=id;state.selectedByView=state.selectedByView||{};state.selectedByView[d.channel]=id;state.view=d.channel;if(!c.startedAt)c.startedAt=now();save();return true}
+ function select(id){const c=caseState(id),d=caseData(id);if(!c||!d||!c.revealed)return false;if(d.channel==='email')c.read=true;c.seen=true;state.selectedCase=id;state.selectedByView=state.selectedByView||{};state.selectedByView[d.channel]=id;state.view=d.channel;if(!c.startedAt)c.startedAt=now();save();return true}
  function view(v){state.view=v;state.selectedCase=state.selectedByView?.[v]||null;save()}
  function draft(id,text){const c=caseState(id);if(c&&!c.complete&&!state.finalized){c.draft=String(text).slice(0,3200);save()}}
  function note(id,text){const c=caseState(id);if(c&&!state.finalized){c.note=String(text).slice(0,1400);save()}}
