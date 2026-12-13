@@ -34,3 +34,8 @@ body[data-mode="dark"]{color-scheme:dark;--surface:#121b25;--page:#080e15;--side
 .report-close-panel p{font-size:12px;line-height:1.55;color:var(--muted);max-width:760px;margin:10px 0 15px}
 .report-close-panel [hidden]{display:none!important}
 @media(max-width:680px){.stat-grid.os-case-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Persistent alert when browser storage is blocked/full; critical for student work. */
+.storage-warning{position:fixed;z-index:19990;left:16px;right:16px;bottom:79px;max-width:760px;margin:auto;padding:13px 17px;border-radius:10px;border:2px solid #d59b3d;background:#fff2d6;color:#4e3010;box-shadow:0 6px 25px #0005;font-size:13px;line-height:1.55;font-weight:650}
+.storage-warning[hidden]{display:none!important}
+body[data-os-theme="retro98"] .storage-warning{border-radius:0}

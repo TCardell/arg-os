@@ -1,3 +1,12 @@
+## v0.12.1 — Diversidad de jornadas y protección de la información (13-12-2026)
+
+- Selector de jornadas equilibrado por RA, canales y dificultad, priorizando pedidos/clientes distintos cuando hay suficientes. Conservar 12 asignados, al menos 10 visibles y dependencias completas.
+- Buscador del menú Inicio limitado a encargos y clientes activos; coincidencias sin tildes; no exponer datos del banco global.
+- Panel de notificaciones tolerante con eventos de casos retirados o temporalmente ausentes al restaurar partidas antiguas.
+- Aviso persistente cuando el navegador no consigue guardar localmente; sin export/import de partidas por decisión de producto.
+- Limpieza de ayuda y mensajes finales que aún hablaban de «simulador» y «situaciones piloto».
+- Pruebas automáticas de 800 semillas, equilibrio, aislamiento de la búsqueda, notificaciones y fallos de guardado.
+
 ## v0.12.0 — Banco final de 100 casos y cobertura del módulo 3005 (10-12-2026)
 
 - Colección C: **35 nuevos casos, 64 intervenciones ES/CA** en cuatro paquetes; total cerrado de **100 situaciones** (cinco piloto, treinta A, treinta B, treinta y cinco C).

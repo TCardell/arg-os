@@ -45,17 +45,40 @@ AtCOS.ScenarioSelector=(()=>{
    candidates.sort((a,b)=>Number(a.arrival!==0)-Number(b.arrival!==0)||(closure(a)?.length??Infinity)-(closure(b)?.length??Infinity));
    for(const c of candidates)if(add(c))break;
   }
-  // A working day must look busy at launch. Prefer enough immediately visible
-  // assignments before filling the remaining slots with later arrivals.
-  // Reserve at most two of twelve slots for scheduled/linked follow-ups when
-  // the catalogue offers enough independent starters.
-  const goal=Math.min(cap,Math.max(1,cap-2),all.filter(c=>c.arrival===0).length);
+  // A session must practise varied professional skills, not merely four
+  // communication channels. This changes selection only for NEW sessions;
+  // saved scenarioIds are never reshuffled by the engine.
+  // Prefer independent starters so at least 10 of 12 are usable immediately.
+  const starters=all.filter(c=>c.arrival===0);
   const initiallyVisible=()=>chosen.filter(c=>c.arrival===0).length;
-  for(const c of shuffle(all.filter(c=>c.arrival===0))){
+  const goal=Math.min(cap,Math.max(1,cap-2),starters.length);
+  const distinctClients=()=>new Set(chosen.map(c=>c.client).filter(Boolean));
+  function addStarter(predicate){
+   const pool=shuffle(starters.filter(c=>!selected.has(c.id)&&predicate(c)));
+   // Prefer another customer for breadth while keeping the seeded order random.
+   pool.sort((a,b)=>Number(!!a.client&&distinctClients().has(a.client))-Number(!!b.client&&distinctClients().has(b.client)));
+   for(const c of pool)if(add(c))return true;
+   return false;
+  }
+  // Cover every available learning outcome when the full bank permits it.
+  for(const ra of ['RA1','RA4','RA3','RA2']){
+   if(!chosen.some(c=>c.ra===ra))addStarter(c=>c.ra===ra);
+  }
+  // Keep the daily entry point accessible while including a challenging task.
+  for(const difficulty of [1,3]){
+   if(!chosen.some(c=>c.difficulty===difficulty))addStarter(c=>c.difficulty===difficulty);
+  }
+  // First show different clients/orders; only then add other starters.
+  for(const c of shuffle([...starters])){
+   if(initiallyVisible()>=goal)break;
+   if(!c.client||!distinctClients().has(c.client))add(c);
+  }
+  for(const c of shuffle([...starters])){
    if(initiallyVisible()>=goal)break;
    add(c);
   }
-  // Randomized filling keeps runs varied while preserving their prerequisites.
+  // The final slots can hold follow-up episodes, with their full prerequisite
+  // chain, or another independent starter. Keep both outcomes possible.
   for(const c of shuffle([...all])){if(chosen.length>=cap)break;add(c)}
   return chosen.map(c=>c.id);
  }

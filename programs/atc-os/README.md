@@ -2,7 +2,7 @@
 
 **Simulador educativo de atención al cliente en una empresa de artes gráficas.** El alumnado trabaja en un escritorio virtual con correo, mensajería, teléfono, comentarios de Instagram, archivos y tareas. Todas las respuestas son redactadas libremente y se recogen en un informe PDF para revisión del profesorado. No hay evaluación semántica automática.
 
-**Estado:** **v0.12.0** — banco principal cerrado en **100 casos** (cinco piloto + treinta A + treinta B + treinta y cinco C), con 40 expedientes añadidos (clientes, pedidos y evidencias) y cuatro canales: correo, mensajería, teléfono e Instagram. Cada jornada asigna hasta doce gestiones. Respuestas libres, sin evaluación semántica automática; informe PDF para revisión docente.
+**Estado:** **v0.12.1** — banco principal cerrado en **100 casos** (cinco piloto + treinta A + treinta B + treinta y cinco C), con 40 expedientes añadidos (clientes, pedidos y evidencias) y cuatro canales: correo, mensajería, teléfono e Instagram. Cada jornada asigna hasta doce gestiones. Respuestas libres, sin evaluación semántica automática; informe PDF para revisión docente.
 
 **Vista de AtC/OS dentro de ARG/OS:** https://tcardell.github.io/arg-os/programs/atc-os/ (ruta publicada al integrar esta versión en `main`).
 
@@ -162,3 +162,14 @@ Como siempre, los archivos PDF simulados del VFS son fichas internas; **solo el 
 - **Control de calidad:** `npm run ci` en la raíz y en AtC/OS, auditoría de datos, traducciones, dependencias, 700 semillas reproducibles, archivos vinculados y restauración de guardados anteriores.
 
 La aplicación continúa con **cuatro canales**; no se ha introducido atención presencial ni un sistema que pretenda comprender automáticamente respuestas libres.
+
+## v0.12.1 — Calidad de las jornadas, búsquedas y guardado
+
+- **Variedad curricular de cada jornada nueva:** cuando el banco lo permite, el selector representa los cuatro RA, los cuatro canales, al menos un caso de iniciación y uno avanzado, y prefiere clientes distintos. Continúan los doce casos por jornada, con al menos diez disponibles al comenzar y las sagas completas; no altera sesiones guardadas.
+- **Búsqueda contextual:** el menú Inicio solo muestra clientes, pedidos y casos asignados **y ya visibles** en esa jornada. No revela encargos ajenos del banco de cien casos. La búsqueda admite nombres sin tildes para encontrar nombres con tildes.
+- **Restauración segura:** las notificaciones que apunten a un caso histórico ya ausente del catálogo no provocan errores al abrir el panel.
+- **Protección del trabajo:** si el almacenamiento local está bloqueado o lleno, aparece un aviso persistente en la oficina. No se incorpora exportación/importación de partidas, conforme a las decisiones de producto previas.
+- **Limpieza:** ayuda sin metarreferencias innecesarias y mensaje correcto al completar los asuntos de la jornada, en catalán y castellano.
+- **Pruebas:** nuevas comprobaciones de selección equilibrada mediante 800 semillas, búsqueda restringida, notificaciones de partidas antiguas, guardado y textos bilingües.
+
+La aplicación sigue siendo una oficina local con cien casos, cuatro canales y evaluación docente de la expresión libre. Una prueba humana en navegador y aula sigue siendo necesaria.

@@ -46,3 +46,9 @@ Este documento recoge decisiones explícitas de diseño para evitar regresiones 
 
 - **Excepción a la prohibición de descargas:** el informe PDF de la jornada sí se descarga, porque es el entregable académico. La carpeta virtual «Descargas» no exporta archivos al ordenador real.
 - El icono de Ajustes/Configuración debe ser un engranaje vectorial bien formado y comprobable a tamaños de barra de tareas, Inicio y escritorio.
+
+## Consolidación del banco (v0.12.1)
+
+- Las doce situaciones nuevas de cada jornada deben presentar variedad de **RA, canal y dificultad** siempre que haya suficientes casos independientes en el banco; conservar las sagas y las jornadas antiguas.
+- El buscador del escritorio, igual que Archivos recibidos, solo mostrará clientes, pedidos y casos asignados y **ya activos**. No revelar el catálogo entero al alumnado por la interfaz de la oficina.
+- Si falla el guardado local, mostrar un **aviso persistente**. Mantener la decisión anterior de no añadir exportación/importación de progreso.
