@@ -4,11 +4,14 @@ window.AtCOS=window.AtCOS||{};
 AtCOS.ScenarioSelector=(()=>{
  const CHANNELS=['email','messages','phone','social'];
  function random(seed){let x=seed>>>0||34241;return ()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296}}
- function choose(catalogue,{limit=12,seed=Date.now()}={}){
+ function choose(catalogue,{limit=12,seed=Date.now(),challenge='balanced',topic='all'}={}){
   if(!Array.isArray(catalogue))throw Error('Scenario catalogue must be an array');
   const cap=Math.max(0,Math.floor(Number(limit)||0));
   if(!cap)return [];
   const rand=random(seed),all=catalogue.filter(c=>c&&CHANNELS.includes(c.channel));
+  // Voluntary extra-long day: all registered cases, including all dependencies.
+  // Catalogue order is intentional and stable; previously saved days are never reselected.
+  if(cap>=100&&cap>=all.length)return all.map(c=>c.id);
   const byId=new Map(all.map(c=>[c.id,c])),chosen=[],selected=new Set();
   const shuffle=items=>{for(let i=items.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[items[i],items[j]]=[items[j],items[i]]}return items};
   // Compute the WHOLE dependency chain before accepting a case. Never add
@@ -51,7 +54,7 @@ AtCOS.ScenarioSelector=(()=>{
   // Prefer independent starters so at least 10 of 12 are usable immediately.
   const initialCases=all.filter(c=>c.arrival===0);
   const initiallyVisible=()=>chosen.filter(c=>c.arrival===0).length;
-  const goal=Math.min(cap,Math.max(1,cap-2),initialCases.length);
+  const goal=Math.min(cap,Math.max(1,cap-(cap<=6?1:2)),initialCases.length);
   const distinctClients=()=>new Set(chosen.map(c=>c.client).filter(Boolean));
   function addStarter(predicate){
    const pool=shuffle(initialCases.filter(c=>!selected.has(c.id)&&predicate(c)));
@@ -79,6 +82,22 @@ AtCOS.ScenarioSelector=(()=>{
    const freeAfter=cap-chosen.length-chain.length;
    if(initiallyVisible()+newStarters+freeAfter<goal)continue;
    if(add(item))break;
+  }
+  // Optional biases influence only free slots after the mandatory channel,
+  // curriculum and dependency coverage. A preference is not an exclusion filter.
+  if(topic!=='all'&&['RA1','RA2','RA3','RA4'].includes(topic)){
+   const target=Math.min(3,Math.max(1,Math.floor(cap/4)));
+   for(let tries=0;tries<target&&chosen.length<cap&&initiallyVisible()<goal;tries++){
+    if(chosen.filter(c=>c.ra===topic).length>=target)break;
+    if(!addStarter(c=>c.ra===topic))break;
+   }
+  }
+  if(challenge==='gentle'||challenge==='hard'){
+   const level=challenge==='gentle'?1:3,target=Math.min(5,Math.max(2,Math.floor(cap/2)));
+   for(let tries=0;tries<target&&chosen.length<cap&&initiallyVisible()<goal;tries++){
+    if(chosen.filter(c=>c.difficulty===level).length>=target)break;
+    if(!addStarter(c=>c.difficulty===level))break;
+   }
   }
   // First show different clients/orders; only then add other starters.
   for(const c of shuffle([...initialCases])){

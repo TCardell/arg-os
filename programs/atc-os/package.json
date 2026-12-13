@@ -1,6 +1,6 @@
 {
   "name": "atc-os",
-  "version": "0.12.1",
+  "version": "0.13.0",
   "private": true,
   "description": "AtC/OS — oficina virtual de atención al cliente en artes gráficas, banco de 100 casos bilingües",
   "scripts": {
