@@ -1,3 +1,9 @@
+## v1.0.1 — Corrección de ubicación de firma (13-12-2026)
+
+- La firma «T. Cardell» se traslada desde el asistente de configuración a la primera pantalla de acceso con nombre de usuario, centrada en el pie de la pantalla.
+- El enlace y su accesibilidad se mantienen; no aparece en los pasos de configuración ni en el escritorio.
+- Tests actualizados para comprobar el aislamiento de la firma y la continuidad del banco de 100 casos, preferencias e informe.
+
 ## v1.0.0 — Revisión de cierre y firma de autor (13-12-2026)
 
 - Renombrado «Restaurar opciones nuevas» a «Restaurar opciones» y traducción equivalente en catalán.
