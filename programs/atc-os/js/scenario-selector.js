@@ -49,12 +49,12 @@ AtCOS.ScenarioSelector=(()=>{
   // communication channels. This changes selection only for NEW sessions;
   // saved scenarioIds are never reshuffled by the engine.
   // Prefer independent starters so at least 10 of 12 are usable immediately.
-  const starters=all.filter(c=>c.arrival===0);
+  const initialCases=all.filter(c=>c.arrival===0);
   const initiallyVisible=()=>chosen.filter(c=>c.arrival===0).length;
-  const goal=Math.min(cap,Math.max(1,cap-2),starters.length);
+  const goal=Math.min(cap,Math.max(1,cap-2),initialCases.length);
   const distinctClients=()=>new Set(chosen.map(c=>c.client).filter(Boolean));
   function addStarter(predicate){
-   const pool=shuffle(starters.filter(c=>!selected.has(c.id)&&predicate(c)));
+   const pool=shuffle(initialCases.filter(c=>!selected.has(c.id)&&predicate(c)));
    // Prefer another customer for breadth while keeping the seeded order random.
    pool.sort((a,b)=>Number(!!a.client&&distinctClients().has(a.client))-Number(!!b.client&&distinctClients().has(b.client)));
    for(const c of pool)if(add(c))return true;
@@ -69,11 +69,11 @@ AtCOS.ScenarioSelector=(()=>{
    if(!chosen.some(c=>c.difficulty===difficulty))addStarter(c=>c.difficulty===difficulty);
   }
   // First show different clients/orders; only then add other starters.
-  for(const c of shuffle([...starters])){
+  for(const c of shuffle([...initialCases])){
    if(initiallyVisible()>=goal)break;
    if(!c.client||!distinctClients().has(c.client))add(c);
   }
-  for(const c of shuffle([...starters])){
+  for(const c of shuffle([...initialCases])){
    if(initiallyVisible()>=goal)break;
    add(c);
   }
