@@ -35,3 +35,11 @@ body[data-setup-page="1"] .os-first-run .welcome-actions{display:none}
 @media(max-width:600px){.os-first-run.welcome{padding:60px 10px 28px;align-items:flex-start}.os-first-run .welcome-form{padding:20px 16px}.os-first-run .os-setup-step .emoji-swatches{grid-template-columns:repeat(6,1fr)}.os-first-run .company-name-control{grid-template-columns:minmax(0,1fr)}}
 @media(max-height:720px){.os-first-run .welcome-form{padding-top:15px;padding-bottom:15px}.os-setup-avatar{width:60px;height:60px;margin-bottom:7px}.os-setup-avatar svg{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){.boot-screen .boot-progress-fill{transition:none!important}}
+
+/* Firma de autor: solo en la pantalla inicial, nunca en el escritorio. */
+.os-first-run.welcome{padding-bottom:80px}
+.os-first-run .welcome-signature{position:absolute;left:16px;right:16px;bottom:19px;text-align:center;z-index:1;font-size:11px;font-weight:650;letter-spacing:.11em;line-height:1.5;color:#dbe5f6}
+.os-first-run .welcome-signature a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;padding:3px 4px;transition:border-color .15s ease,color .15s ease}
+.os-first-run .welcome-signature a:hover{color:#fff;border-bottom-color:currentColor}
+.os-first-run .welcome-signature a:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:2px}
+@media(max-width:600px){.os-first-run.welcome{padding-bottom:75px}}
