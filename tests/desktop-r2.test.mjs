@@ -11,9 +11,9 @@ const get=id=>apps.find(item=>item.id===id);
 const host=read('system/host.js');
 const css=read('system/host.css');
 const html=read('index.html');
-test('Nine desktop launchers plus CAOS as the difficult Reclamaciones variant',()=>{
- assert.equal(apps.length,10,'preserve all original apps');
- assert.equal(apps.filter(a=>!a.variantOf).length,9);
+test('Ten desktop launchers plus CAOS as the difficult Reclamaciones variant',()=>{
+ assert.equal(apps.length,11,'preserve all original apps plus Serigrafia');
+ assert.equal(apps.filter(a=>!a.variantOf).length,10);
  assert.equal(apps.filter(a=>a.variantOf).length,1);
  assert.equal(get('oficina-reclamaciones-caos').variantOf,'oficina-reclamaciones');
  assert.equal(get('oficina-reclamaciones-caos').difficulty,'hard');

@@ -4,9 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'..');
 const catalog=JSON.parse(fs.readFileSync(path.join(root,'programs.json'),'utf8'));
-test('educational catalog holds ten independent apps with unique IDs',()=>{
+test('educational catalog holds eleven independent apps with unique IDs',()=>{
  const items=catalog.folders.flatMap(x=>x.items);
- assert.equal(items.length,10);
+ assert.equal(items.length,11);
  assert.equal(new Set(items.map(x=>x.id)).size,items.length);
  for(const item of items){assert.ok(item.name.ca&&item.name.es);assert.ok(fs.existsSync(path.join(root,item.entry)),item.entry);}
 });

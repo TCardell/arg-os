@@ -99,7 +99,7 @@
           },
           "entry": "programs/fpgm/atencio-client/Central_de_Clients.html",
           "version": "v9",
-          "glyph": "CL9",
+          "glyph": "CCl",
           "download": "programs/fpgm/atencio-client/Central_de_Clients.html",
           "accent": "magenta"
         },
@@ -180,7 +180,25 @@
         "ca": "Certificat Professional en Serigrafia",
         "es": "Certificado Profesional en Serigrafía"
       },
-      "items": []
+      "items": [
+        {
+          "id": "serigrafia-ruta",
+          "kind": "app",
+          "name": {
+            "ca": "Serigrafia · Ruta d'aprenentatge",
+            "es": "Serigrafía · Ruta de aprendizaje"
+          },
+          "description": {
+            "ca": "Recorregut interactiu de serigrafia: 14 lliçons i 210 preguntes, quatre reptes temàtics i un repte final. Sessions exportables i informes de progrés.",
+            "es": "Recorrido interactivo de serigrafía: 14 lecciones y 210 preguntas, cuatro retos temáticos y un reto final. Sesiones exportables e informes de progreso."
+          },
+          "entry": "programs/serigrafia/Ruta_Serigrafia.html",
+          "download": "programs/serigrafia/Ruta_Serigrafia.html",
+          "version": "v3.2.1",
+          "glyph": "SRG",
+          "accent": "yellow"
+        }
+      ]
     },
     {
       "id": "altres",

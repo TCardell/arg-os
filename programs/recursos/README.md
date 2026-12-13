@@ -9,11 +9,14 @@ Els recursos estan organitzats per matèria. Són aplicacions web independents: 
 
 ## FPGM · Atenció al client
 - [AtC/OS](../atc-os/) — simulador de jornada d'atenció en un entorn d'oficina.
-- [Central de Clients v9](../fpgm/atencio-client/Central_de_Clients.html) — atenció multicanal. [README](../fpgm/atencio-client/README_Central_de_Clients.md).
+- [Central de Clients (CCl, v9)](../fpgm/atencio-client/Central_de_Clients.html) — atenció multicanal. [README](../fpgm/atencio-client/README_Central_de_Clients.md).
 - [Oficina de Reclamacions 1.0](../fpgm/atencio-client/Oficina_de_Reclamaciones.html) — gestió de reclamacions. [README](../fpgm/atencio-client/README_Oficina_de_Reclamaciones_v1.0.md).
 - [Oficina de Reclamacions · CAOS](../fpgm/atencio-client/Oficina_de_Reclamaciones_CAOS.html) — expansió de burocràcia i documentació.
 - [PRISMA 2.6](../fpgm/atencio-client/PRISMA.html) — pressuposts i assessorament gràfic. [README](../fpgm/atencio-client/README_PRISMA.md).
 - [TRIADA](../fpgm/atencio-client/TRIADA.html) — equilibri de qualitat, cost i termini. [README tècnic](../fpgm/atencio-client/README_TRIADA.md).
+
+## Certificat Professional en Serigrafia
+- [Serigrafia · Ruta d'aprenentatge v3.2.1](../serigrafia/Ruta_Serigrafia.html) — 14 lliçons, 210 preguntes, repassos, reptes i informes. [README tècnic original](../serigrafia/README_TECNIC_Serigrafia_Ruta_v3.2.1.md) · [Nota d'integració](../serigrafia/INTEGRACIO_ARG_OS.md). Es pot executar i descarregar com a HTML autònom.
 
 ## Altres
 - [SISFQ](../altres/SISFQ.html) — Simple Image Study Fast Quiz. Eina de memorització visual: relacionar imatges amb noms i repassar errors. [Descripció](../altres/README_SISFQ.md).

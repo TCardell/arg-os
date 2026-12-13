@@ -1,55 +1,69 @@
-# ARG/OS — Arts Gràfiques · IES Llompart
+# ARG/OS · Mini apps d'idees per als alumnes
 
-ARG/OS es el futuro escritorio educativo de TC. **Estado: edición artística R2 — escritorio retro reestructurado, con nueve accesos visibles y CAOS integrado como modalidad difícil de Reclamaciones.**. Su diseño definitivo reutilizará el motor del proyecto [TC/OS](https://github.com/TCardell/tc-hq) y tendrá identidad editorial CMYK, risografía y elementos retro.
+**Versió 1.0 — edició definitiva del portal (desembre de 2026).**  
+**T. Cardell · Arts Gràfiques · IES Llompart**
+
+ARG/OS és un escriptori web artístic inspirat en la interacció de Windows 98 i TC/OS, amb estètica editorial CMYK, risografia i programes didàctics independents. Una biblioteca pública, bilingüe (CA per defecte / ES) i preparada per funcionar tant a GitHub Pages com a Neocities.
+
+## Què hi trobaràs?
+
+- **10 accessos al desktop**, distribuïts amb espai, iconografia personalitzada i categories; **11 aplicacions HTML** en total perquè *Oficina de Reclamacions · CAOS* és la modalitat difícil de la seva aplicació principal.
+- Finestres arrossegables i redimensionables, barra de tasques, menú Inici, buscador, biblioteca de recursos, firma T. Cardell, cursor personalitzat i arrencada simulada.
+- **Fitxes per a cada aplicació**: descripció, executar a una finestra, obrir en una pestanya i descarregar l'HTML quan l'aplicació és un fitxer autònom.
+- **AtC/OS v1.0.1** amb 100 casos en quatre canals i jornades configurables, mantingut com a programa independent de diversos fitxers.
+- **Serigrafia · Ruta d'aprenentatge v3.2.1**, amb 14 lliçons, 210 preguntes, quatre reptes temàtics i un repte final. L'HTML original i el seu README tècnic s'han incorporat sense cap modificació.
+- **CSA**, **CSM**, *Munta l'embalatge*, *Central de Clients (CCl)*, *Oficina de Reclamacions*, *PRISMA*, *TRIADA* i *SISFQ*.
 
 ## Estructura
 
-- **index.html + system/**: ARG/OS visual retroeditorial, bootstrap simulado, nueve iconos distribuidos por el escritorio (diez aplicaciones en total, con CAOS agrupado), catálogo CA/ES, gestor de ventanas, menú Inicio y barra de tareas.
-- **programs.json**: catálogo CA/ES de carpetas y aplicaciones.
-- **programs/atc-os/**: AtC/OS v1.0.1, banco principal de 100 casos (piloto + colecciones A, B y C), incluyendo sus CSS, JS, datos, documentación, tests y scripts.
-- **scripts/** y **tests/**: compilación y validación del portal.
-- **.github/workflows/**: CI y GitHub Pages.
+| Ruta | Funció |
+| --- | --- |
+| `index.html` | Escriptori i arrencada ARG/OS. |
+| `programs.json` | Catàleg canònic de les quatre àrees i les onze aplicacions. |
+| `system/` | Estils, gestió de finestres, icones i interfície (sense dependències externes). |
+| `programs/atc-os/` | Simulador independent, CSS, JS, dades, documentació i tests propis. |
+| `programs/fpgb/` | Aplicacions d'Acabats i Magatzem. |
+| `programs/fpgm/` | Aplicacions d'Atenció al client. |
+| `programs/serigrafia/` | Ruta d'aprenentatge v3.2.1 i documentació tècnica. |
+| `programs/altres/` | SISFQ. |
+| `programs/recursos/` | [Índex de recursos](programs/recursos/README.md) i inventari. |
+| `scripts/` i `tests/` | Validació, test de regressió, integritat de continguts i compilació per Neocities. |
 
-Áreas: FPGB Acabats i Magatzem; FPGM Atenció al client (AtC/OS); Certificat Professional en Serigrafia; Altres / Informació. Los **nueve programas principales tienen iconos directos en el escritorio**; las áreas se usan como filtros y en la biblioteca.
+### Serigrafia v3.2.1
 
-## Desarrollo
+- [Executar / descarregar l'HTML original](programs/serigrafia/Ruta_Serigrafia.html).
+- [README tècnic v3.2.1 original](programs/serigrafia/README_TECNIC_Serigrafia_Ruta_v3.2.1.md).
+- [Nota d'integració al portal](programs/serigrafia/INTEGRACIO_ARG_OS.md).
 
-Node.js 20+: `npm run check`, `npm test`, `npm run build`, `npm run ci` desde la raíz. Los tests y el build de AtC/OS se ejecutan automáticamente desde sus carpetas internas.
+La ruta és autònoma, no requereix servidor ni internet, desa el progrés en el navegador i permet exportar/importar sessions. La clau de `localStorage` es manté com a `serigrafia-ruta-v3.1`; el progrés d'un origen web no apareix automàticament en un altre. Exporta la sessió abans de canviar de domini o d'ordinador.
 
-En local se sirve la raíz con `python -m http.server 8000`. AtC/OS se puede abrir directamente en `/programs/atc-os/` y dentro del escritorio mediante una ventana. Para publicar, GitHub Pages ejecuta el workflow que genera `dist/` con la raíz y los archivos públicos del simulador; los tests y la documentación no van al sitio publicado. Los programas HTML individuales pueden descargarse desde sus fichas.
+## Desenvolupament i proves
 
-- [ARG/OS](https://tcardell.github.io/arg-os/)
-- [AtC/OS directo](https://tcardell.github.io/arg-os/programs/atc-os/)
-- [Documentación AtC/OS](programs/atc-os/README.md)
+Requisits de manteniment: Node.js 20+ (només per preparar i verificar la publicació).
 
-**Advertencia:** la antigua URL pública de AtC/OS se cambia al renombrar el repositorio. La clave de sesión del navegador del simulador permanece intacta, pero hay que verificar en la nueva ruta la reanudación de partidas antes de usarlo con alumnos.
+```bash
+npm run check
+npm test
+npm run ci
+```
 
-## Próximos pasos
+Per previsualitzar a l'ordinador:
 
-Continuar refinando el escritorio artístico a partir del modelo de TC/OS; incorporar apuntes maquetados al catálogo; preparar descargas completas para aplicaciones de múltiples archivos y validar en navegadores de aula. No mezclar el estado de AtC/OS ni sus archivos virtuales con el sistema anfitrión.
+```bash
+python -m http.server 8000
+```
 
-## Recursos didàctics incorporats (desembre de 2026)
+Visita `http://localhost:8000/`, en lloc d'obrir `index.html` mitjançant `file://`, perquè el catàleg es carrega amb `fetch`.
 
-- [Inventari complet i enllaços](programs/recursos/README.md).
-- 10 aplicacions al catàleg, incloent AtC/OS, TRIADA, PRISMA, SISFQ i els reptes de seguretat.
-- Fonts HTML incorporades amb hash idèntic al ZIP original; SISFQ copiat del TC-HQ.
-- Materials reservats de professorat i verificadors privats no publicats; el verificador MG1 continua pendent.
+## Publicació estàtica
 
-## Pla de desenvolupament
+- **GitHub Pages:** [https://tcardell.github.io/arg-os/](https://tcardell.github.io/arg-os/) des de **`main` / `(root)`**. El portal i les apps són accessibles directament al repositori sense compilar prèviament, encara que la CI verifica el build.
+- **Neocities:** executa `npm run ci` i puja **el contingut de `dist/`**, respectant els directoris i les rutes relatives. No es necessita Node ni base de dades a Neocities.
+- [Guia de desplegament i compatibilitat](docs/NEOCITIES.md).
+- [Pla de desenvolupament original](docs/PLAN_DESARROLLO_ARG_OS.md) — històric, anterior a la versió definitiva.
 
-- [Pla tècnic i artístic d'ARG/OS](docs/PLAN_DESARROLLO_ARG_OS.md): visió, arquitectura reutilitzant TC/OS, fases i criteris d'acceptació. Document de planificació; no implica que les fases futures estiguin implementades.
+## Conservació, privadesa i llicències
 
-## Publicación en Neocities
+Els verificadors interns docents i els materials reservats **no estan inclosos** en aquest repositori públic. Els codis de comprovació dels reptes no són signatures criptogràfiques. Les aplicacions són client-side i poden emmagatzemar dades de l'alumnat (p. ex., noms en una sessió de Serigrafia): exporta i conserva aquests fitxers privadament.
 
-- [Guía de compilación y publicación estática en GitHub Pages y Neocities](docs/NEOCITIES.md).
-- **No** subir exclusivamente `index.html`: el sitio necesita `programs.json`, `system/` y `programs/` con sus rutas. Ejecuta `npm run ci` y publica el **contenido de `dist/`**.
-- GitHub Pages y Neocities comparten el mismo paquete estático, sin rutas absolutas ni backend.
-- El portal público no contiene verificadores reservados.
-
-## Edició R2 — distribució, iconografia i CAOS
-
-- Les **nou aplicacions principals** es distribueixen en un escriptori més ampli i amb més espai; **Oficina de Reclamacions · CAOS** es conserva com a **dificultat difícil** a la fitxa d'Oficina de Reclamacions, amb execució i descàrrega HTML pròpies.
-- Icones il·lustrades amb SVG integrat: **CSA (Carnet de seguretat d'acabats)** en blau i **CSM (Carnet de seguretat de magatzem)** en marró; Atenció al client conserva el magenta.
-- Nova barra de tasques amb estètica Windows clàssic, cursor gràfic propi, signatura **T. Cardell** i bootstrap de 4,3 segons amb opció d'ometre.
-- L'arrencada ara mostra **«Mini apps d'idees per als alumnes.»**.
-- Tot continua sent HTML/CSS/JavaScript estàtic, amb rutes relatives compatibles amb Pages i Neocities. Els verificadors reservats continuen exclosos.
+No s'ha establert una llicència de reutilització global per a tots els materials. Consulta els drets de cada programa abans de redistribuir-ne el codi. La secció de professorat és una biblioteca pública, no un sistema d'accés restringit.
